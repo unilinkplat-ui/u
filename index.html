@@ -332,6 +332,9 @@ textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0
 .ob-prog i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .28s var(--ease)}
 .ob-bar{position:fixed;bottom:0;inset-inline:0;margin-inline:auto;max-width:560px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--bg);z-index:20}
 .gc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#col-g.gc{display:flex;flex-wrap:wrap;gap:12px}
+#col-g .chip{width:fit-content;max-width:100%;min-height:48px;height:auto;padding:6px 16px;justify-content:flex-start;white-space:normal;text-align:start;line-height:1.35}
+#col-g .chip .ck-s{flex:none}
 .gcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--card);font-weight:600;transition:border-color .18s,background-color .18s}
 .gcard .tick{position:absolute;top:10px;inset-inline-end:10px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:none;place-items:center}
 .gcard .tick svg{width:14px;height:14px}
@@ -2687,7 +2690,7 @@ function onboard(step=4,dir="fwd"){
       const cols=CATALOG?.colleges||[];
       body=`<h1 class="disp">${t("ob.study_t")}</h1>
         <span class="sec-lbl">${t("ob.college")}</span>
-        <div class="gc" id="col-g">${cols.map(c=>`<button type="button" class="chip" style="width:100%;height:48px;justify-content:flex-start" data-cid="${esc(c.id)}" aria-pressed="${D.collegeId===c.id||D.college===getColName(c)}"><span class="ck-s">${ic("check","sm")}</span><span class="clamp1">${esc(getColName(c))}</span></button>`).join("")}</div>
+        <div class="gc" id="col-g">${cols.map(c=>`<button type="button" class="chip" data-cid="${esc(c.id)}" aria-pressed="${D.collegeId===c.id||D.college===getColName(c)}"><span class="ck-s">${ic("check","sm")}</span><span>${esc(getColName(c))}</span></button>`).join("")}</div>
         <div id="maj-sec" style="margin-top:16px;${D.college?"":"opacity:.5;pointer-events:none"}">
           <span class="sec-lbl">${t("ob.major")}</span>
           <button type="button" class="fp" id="maj-btn" style="width:100%;justify-content:space-between;color:var(--ink)"><span>${esc(D.major||t("ob.major"))}</span>${ic("back","flip sm")}</button>
