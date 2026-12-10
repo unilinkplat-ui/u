@@ -118,6 +118,7 @@ svg.lg{width:28px;height:28px}
 #app.wide{max-width:960px}
 #app.welc{max-width:none;background:var(--welcome-bg);color:var(--welcome-ink)}
 body.kb-open nav{transform:translateY(110%);opacity:0;pointer-events:none}
+body.chatting nav{display:none!important}
 
 /* 3) Typography */
 .disp{font-size:32px;line-height:1.25;font-weight:700;margin:0 0 8px}
@@ -351,7 +352,7 @@ textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0
 
 /* 8) Photo Grid (6 slots) */
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.pgrid.strip{grid-template-columns:repeat(6,minmax(88px,1fr));overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pgrid.strip{grid-template-columns:repeat(3,minmax(88px,1fr));overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .pgrid.strip::-webkit-scrollbar{display:none}
 .pslot{position:relative;aspect-ratio:4/5;border-radius:var(--r-photo);background:var(--bg-2);border:1.5px dashed var(--line);display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;transition:transform .18s var(--ease),opacity .18s}
 .pslot.filled{border-style:solid;border-color:var(--line)}
@@ -436,6 +437,22 @@ textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0
 .udot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-inline-start:6px}
 .chatting .page{padding:0}
 .chatw{display:flex;flex-direction:column;height:100dvh}
+.chatw.chatw-fixed{position:fixed;left:0;right:0;top:0;height:100dvh;max-width:560px;margin:0 auto;z-index:20;background:var(--bg);overflow:hidden}
+body.kb-open .chatw.chatw-fixed .comp-wrap,body.kb-open .chatw.chatw-fixed .comp{padding-bottom:8px}
+.call-ov{position:fixed;inset:0;z-index:95;background:rgba(12,16,24,.96);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(24px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+.call-top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
+.call-sub{font-size:14px;color:rgba(255,255,255,.78)}
+.call-timer{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.9)}
+.call-stage{position:relative;flex:1;width:100%;max-width:720px;display:grid;place-items:center;margin:14px 0;border-radius:var(--r-lg);overflow:hidden;background:rgba(255,255,255,.06)}
+.call-rem-vid{width:100%;height:100%;object-fit:cover;display:none}
+.call-rem-vid.on{display:block}
+.call-loc-vid{position:absolute;bottom:12px;inset-inline-end:12px;width:108px;height:152px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.35);background:#111;display:none;z-index:3}
+.call-loc-vid.on{display:block}
+.call-ctrls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;z-index:2}
+.call-btn{width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.call-btn.off{background:rgba(255,255,255,.9);color:#111}
+.call-btn.end{background:#E53935;color:#fff}
+.call-btn.acc{background:#16A34A;color:#fff}
 .chath{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}.chath .nm{font-weight:600;color:var(--ink);display:inline-flex;align-items:center;min-width:0;min-height:0;padding:0;line-height:1.3}.sp{flex:1}
 .chatw>#ss{padding:0 12px}
 .msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column}
@@ -456,7 +473,7 @@ textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0
 .msgs.group-chat .m.me .b{margin-left:auto;margin-right:0;border-bottom-right-radius:6px;border-bottom-left-radius:20px}
 .msgs.group-chat .m small{margin-right:auto;margin-left:0}
 .msgs.group-chat .m.me small{margin-left:auto;margin-right:0}
-.creator-pill{display:inline-flex;align-items:center;padding:1px 8px;border-radius:var(--r-full);color:#FFFFFF;font-size:11px;font-weight:700;line-height:1.4}
+.creator-pill{display:inline-flex;align-items:center;padding:1px 8px;border-radius:var(--r-full);background:var(--primary);color:var(--on-primary);font-size:11px;font-weight:700;line-height:1.4}
 .grp-timer{font-size:12px;font-weight:700;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-soft);color:var(--link);font-variant-numeric:tabular-nums;white-space:nowrap}
 .grp-timer.ended{background:var(--danger-bg);color:var(--danger)}
 .grp-sub{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
@@ -636,7 +653,7 @@ nav button[aria-current=page] svg{animation:navPop .22s var(--ease)}
   #app.wide{max-width:1280px}
   .page{padding:20px 28px calc(96px + env(safe-area-inset-bottom))}
   .hs,.stories{margin-inline:-28px;padding-inline:28px}
-  .pgrid{grid-template-columns:repeat(6,1fr)}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
   .int-grid{grid-template-columns:repeat(3,1fr)}
   .ob-shell{max-width:580px;margin-inline:auto}
   .ob-bar{max-width:580px}
@@ -737,6 +754,13 @@ nav button[aria-current=page] svg{animation:navPop .22s var(--ease)}
   <symbol id="i-av15" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0012 0V4M6 8h3M15 8h3"/></symbol>
   <symbol id="i-av16" viewBox="0 0 24 24"><path d="M3 14l14-8 3 5-14 8zM11 16l-2 5M14 14l2 5"/></symbol>
   <symbol id="i-av17" viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5zM6 12v5c0 2 12 2 12 0v-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></symbol>
+  <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.42 19.42 0 01-3.33-2.67m-2.67-3.34a19.79 19.79 0 01-3.07-8.63A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91"/><path d="M23 1L1 23"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></symbol>
+  <symbol id="i-video-off" viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2h2m5.66 0H14a2 2 0 012 2v3.34l6-4.34v12l-3.6-2.6M1 1l22 22"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5M8 22h8"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M1 1l22 22M9 9v3a3 3 0 005.12 2.12M15 9.34V5a3 3 0 00-5.94-.6M17 16.95A7 7 0 015 12v-2m14 0v2a7 7 0 01-.11 1.23M12 19v3M8 22h8"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 7v6M9 10l3-3 3 3"/></symbol>
 </svg>
 <div id="offline" hidden></div>
 <div id="app" aria-live="polite"></div>
@@ -778,7 +802,7 @@ ar:{
     gender_t:"ما هو جنسك؟",male:"ذكر",female:"أنثى",
     gender_note1:"ما رح يظهر لأي شخص. نستخدمه فقط لخيار التواصل مع نفس الجنس.",
     gender_note2:"",
-    photos_t:"أضف صورك",photos_sub:"أول صورة بتكون صورتك الرئيسية. ممكن تضيف حتى 6 صور.",
+    photos_t:"أضف صورك",photos_sub:"أول صورة بتكون صورتك الرئيسية. ممكن تضيف حتى 3 صور.",
     need_1_photo:"تحتاج صورة واحدة على الأقل",use_google_photo:"استخدم صورة Google",
     main_badge:"الرئيسية",make_main:"اجعلها الرئيسية",move_r:"حرّك لليمين",move_l:"حرّك لليسار",
     photo_err_type:"صيغة الصورة غير مدعومة",photo_err_size:"حجم الصورة أكبر من 10 ميغابايت",
@@ -864,7 +888,10 @@ ar:{
     sticker_title:"ابدأ المحادثة بترحيب لطيف!",sticker_lbl:"ملصق ترحيبي",
     block_q:"حظر هذا المستخدم؟",block_s:"ما رح يشوفك ولا تشوفه.",blocked:"تم الحظر",
     members_cnt:"{n} أعضاء",creator_pill:"المنشئ",ended_badge:"انتهت",
-    group_ended:"انتهت هذه المحادثة",group_members_t:"أعضاء الجلسة"
+    group_ended:"انتهت هذه المحادثة",group_members_t:"أعضاء الجلسة",
+    session_ended_sys:"انتهت هذه الجلسة",
+    rate_creator_t:"قيّم منشئ الجلسة",
+    rate_creator_sub:"التقييم خاص ويُستخدم لتحسين جودة الجلسات."
   },
   conf:{
     title:"صراحة إربد الأهلية",sub:"مساحة بتعبر فيها عنك.",
@@ -881,7 +908,7 @@ ar:{
   me:{
     preview:"معاينة",preview_bar:"هكذا يراك الآخرون",
     edit_btn:"تعديل الملف",complete_t:"أكمل ملفك",
-    miss_photo:"أضف صورة ({n}/6)",miss_photos3:"أضف صوراً إضافية ({n}/3)",miss_bio:"اكتب نبذة",miss_song:"أضف أغنيتك المفضلة",miss_cats:"اختر اهتمامات من {n} فئات",miss_ver:"وثّق حسابك",
+    miss_photo:"أضف صورة ({n}/3)",miss_photos3:"أضف صوراً إضافية ({n}/3)",miss_bio:"اكتب نبذة",miss_song:"أضف أغنيتك المفضلة",miss_cats:"اختر اهتمامات من {n} فئات",miss_ver:"وثّق حسابك",
     my_photos:"صوري",photos_hint:"الصور الأكثر بتعطي ملفك حضوراً أوضح",
     about:"عنّي",about_empty:"اكتب شيئاً عنك",interests:"اهتماماتي",
     ver_card_t:"وثّق حسابك",ver_card_s:"احصل على الشارة الزرقاء وزِد ثقة زملائك بك",
@@ -1027,6 +1054,27 @@ ar:{
     del_user_s:"سيُمسح الملف الشخصي والنقاط والجلسات والصراحات، وسيتمكن من التسجيل مجدداً كحساب جديد.",
     deleted_acct:"حساب محذوف"
   },
+  call:{
+    voice:"مكالمة صوتية",
+    video:"مكالمة فيديو",
+    incoming_voice:"مكالمة صوتية واردة",
+    incoming_video:"مكالمة فيديو واردة",
+    calling:"جاري الاتصال...",
+    connecting:"جاري الربط...",
+    accept:"قبول",
+    decline:"رفض",
+    end:"إنهاء",
+    mute:"كتم الصوت",
+    unmute:"إلغاء الكتم",
+    cam_on:"تشغيل الكاميرا",
+    cam_off:"إيقاف الكاميرا",
+    share_screen:"مشاركة الشاشة",
+    stop_share:"إيقاف المشاركة",
+    no_answer:"لا يوجد رد أو المستخدم مشغول",
+    ended:"انتهت المكالمة",
+    perm_err:"يرجى السماح بالوصول إلى الميكروفون أو الكاميرا للمتابعة",
+    screen_err:"تعذرت مشاركة الشاشة"
+  },
   legal:{
     terms_t:"الشروط وقواعد المجتمع",
     terms_p:[
@@ -1092,7 +1140,7 @@ en:{
     gender_t:"What's your gender?",male:"Male",female:"Female",
     gender_note1:"Never shown to anyone. Used only for the same-gender-only chat option.",
     gender_note2:"Cannot be edited after sign-up without admin approval.",
-    photos_t:"Add your photos",photos_sub:"Your first photo is your main photo. You can add up to 6.",
+    photos_t:"Add your photos",photos_sub:"Your first photo is your main photo. You can add up to 3.",
     need_1_photo:"At least 1 photo is required",use_google_photo:"Use Google photo",
     main_badge:"Main",make_main:"Set as main",move_r:"Move right",move_l:"Move left",
     photo_err_type:"Unsupported image format",photo_err_size:"Image exceeds 10 MB",
@@ -1178,7 +1226,10 @@ en:{
     sticker_title:"Break the ice with a friendly greeting!",sticker_lbl:"Greeting sticker",
     block_q:"Block this user?",block_s:"You won't see each other anymore.",blocked:"User blocked",
     members_cnt:"{n} members",creator_pill:"Creator",ended_badge:"Ended",
-    group_ended:"This chat has ended",group_members_t:"Session members"
+    group_ended:"This chat has ended",group_members_t:"Session members",
+    session_ended_sys:"This session has ended",
+    rate_creator_t:"Rate the session creator",
+    rate_creator_sub:"Your rating is private and helps improve session quality."
   },
   conf:{
     title:"Irbid national universty confessions",sub:"Share a thought or question anonymously.",
@@ -1195,7 +1246,7 @@ en:{
   me:{
     preview:"Preview",preview_bar:"This is how others see you",
     edit_btn:"Edit profile",complete_t:"Complete your profile",
-    miss_photo:"Add a photo ({n}/6)",miss_photos3:"Add more photos ({n}/3)",miss_bio:"Write a bio",miss_song:"Add favorite song",miss_cats:"Pick from {n} categories",miss_ver:"Verify account",
+    miss_photo:"Add a photo ({n}/3)",miss_photos3:"Add more photos ({n}/3)",miss_bio:"Write a bio",miss_song:"Add favorite song",miss_cats:"Pick from {n} categories",miss_ver:"Verify account",
     my_photos:"My photos",photos_hint:"More photos give your profile a clearer presence",
     about:"About me",about_empty:"Write something about yourself",interests:"My interests",
     ver_card_t:"Verify your account",ver_card_s:"Get the blue badge and build trust with classmates",
@@ -1341,6 +1392,27 @@ en:{
     del_user_s:"Profile, points, sessions, and confessions will be wiped. They can sign up again as a new user.",
     deleted_acct:"Deleted Account"
   },
+  call:{
+    voice:"Voice call",
+    video:"Video call",
+    incoming_voice:"Incoming voice call",
+    incoming_video:"Incoming video call",
+    calling:"Calling...",
+    connecting:"Connecting...",
+    accept:"Accept",
+    decline:"Decline",
+    end:"End",
+    mute:"Mute",
+    unmute:"Unmute",
+    cam_on:"Turn camera on",
+    cam_off:"Turn camera off",
+    share_screen:"Share screen",
+    stop_share:"Stop sharing",
+    no_answer:"No answer or user is busy",
+    ended:"Call ended",
+    perm_err:"Please allow microphone or camera access to continue",
+    screen_err:"Could not share screen"
+  },
   legal:{
     terms_t:"Terms & Community Rules",
     terms_p:[
@@ -1378,7 +1450,7 @@ en:{
 
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,updatePassword,signOut,sendEmailVerification,sendPasswordResetEmail,updateProfile,deleteUser,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,setPersistence,browserLocalPersistence,browserSessionPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,writeBatch,runTransaction,increment,arrayUnion,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,query,where,orderBy,limit,getDocs,onSnapshot,serverTimestamp,deleteField}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,writeBatch,runTransaction,increment,arrayUnion,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,query,where,orderBy,limit,getDocs,onSnapshot,serverTimestamp,deleteField,Timestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyDcGb6uP4duLP1K1B1tqUFSgzTC8zQ-hPQ",authDomain:"inu-study-time.firebaseapp.com",projectId:"inu-study-time",storageBucket:"inu-study-time.firebasestorage.app",messagingSenderId:"847605704687",appId:"1:847605704687:web:a03891bd877c286679f81a"};
 const fb=initializeApp(cfg),auth=getAuth(fb),db=getFirestore(fb);
@@ -1531,8 +1603,6 @@ const fmtDuration=mins=>{
   const ms2=m===1?"دقيقة":m===2?"دقيقتان":(m>=3&&m<=10)?`${m} دقائق`:m>10?`${m} دقيقة`:"";
   return[hs,ms2].filter(Boolean).join(" و");
 };
-const CREATOR_COLORS=["#1D4ED8","#7C3AED","#DB2777","#DC2626","#EA580C","#0D9488","#059669","#4F46E5"];
-const getCreatorColor=cid=>CREATOR_COLORS[hashConvoId(cid)%CREATOR_COLORS.length];
 const fmtCountdown=endMs=>{
   const rem=Math.max(0,Math.floor((endMs-N())/1000));
   const h=Math.floor(rem/3600),m=Math.floor((rem%3600)/60),s=rem%60;
@@ -1700,7 +1770,7 @@ const photoErrorMsg=(err)=>{
   return t("ob.photo_err_unknown");
 };
 async function saveUserPhotos(uid,photos,onProgress=()=>{}){
-  const clean=await enforce900KB(photos);
+  const clean=await enforce900KB(photos.slice(0,3));
   if(!clean)throw new Error(t("ob.photo_err_total"));
   // Save each photo in its own subcollection doc user_photos/{uid}/items/{n} (avoids 1MB limit)
   for(let i=0;i<clean.length;i+=2){
@@ -1710,23 +1780,23 @@ async function saveUserPhotos(uid,photos,onProgress=()=>{}){
       return setDoc(doc(db,"user_photos",uid,"items",String(i+j)),{idx:i+j,data,updatedAt:serverTimestamp()});
     }));
   }
-  for(let i=clean.length;i<6;i++){
+  for(let i=clean.length;i<3;i++){
     deleteDoc(doc(db,"user_photos",uid,"items",String(i))).catch(()=>{});
   }
   await setDoc(doc(db,"user_photos",uid),{photoCount:clean.length,updatedAt:serverTimestamp()},{merge:true});
   return clean;
 }
 async function getPhotos(uid,fallbackThumb=""){
-  if(uid===user?.uid&&myPhotos.length)return myPhotos;
+  if(uid===user?.uid&&myPhotos.length)return myPhotos.slice(0,3);
   if(photoCache.has(uid)){
-    const v=photoCache.get(uid);photoCache.delete(uid);photoCache.set(uid,v);return v;
+    const v=photoCache.get(uid);photoCache.delete(uid);photoCache.set(uid,v);return v.slice(0,3);
   }
   try{
     const snap=await getDocs(query(collection(db,"user_photos",uid,"items"),orderBy("idx")));
-    let arr=snap.docs.map(d=>d.data().data).filter(Boolean);
+    let arr=snap.docs.map(d=>d.data().data).filter(Boolean).slice(0,3);
     if(!arr.length){
       const s=await getDoc(doc(db,"user_photos",uid));
-      arr=s.exists()&&Array.isArray(s.data().photos)&&s.data().photos.length?s.data().photos:(fallbackThumb?[fallbackThumb]:[]);
+      arr=(s.exists()&&Array.isArray(s.data().photos)&&s.data().photos.length?s.data().photos:(fallbackThumb?[fallbackThumb]:[])).slice(0,3);
     }
     if(photoCache.size>=30)photoCache.delete(photoCache.keys().next().value);
     photoCache.set(uid,arr);
@@ -1782,7 +1852,7 @@ function renderPhotoGrid(container,photos,onChange,opts={}){
   const strip=opts.strip||false;
   const draw=()=>{
     const firstEmpty=photos.length;
-    container.innerHTML=`<div class="pgrid ${strip?"strip":""}" id="pg-grid">${[0,1,2,3,4,5].map(idx=>{
+    container.innerHTML=`<div class="pgrid ${strip?"strip":""}" id="pg-grid">${[0,1,2].map(idx=>{
       const src=photos[idx];
       if(src){
         return`<div class="pslot filled" data-idx="${idx}" tabindex="0" role="button" aria-label="${idx===0?t("ob.main_badge"):""}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async">${idx===0?`<span class="pmain">${t("ob.main_badge")}</span>`:""}<button type="button" class="pdel" data-del="${idx}" aria-label="${t("del")}">${ic("close")}</button><span class="pdrag">${ic("drag")}</span></div>`;
@@ -1793,7 +1863,7 @@ function renderPhotoGrid(container,photos,onChange,opts={}){
     const fi=container.querySelector("#pg-file");
     container.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>fi.click());
     fi.onchange=async e=>{
-      const files=[...e.target.files].slice(0,6-photos.length);
+      const files=[...e.target.files].slice(0,Math.max(0,3-photos.length));
       if(!files.length)return;
       for(const f of files){
         try{
@@ -2296,6 +2366,12 @@ async function awardPoints(ev,meta={}){
       }
     }else if(ev==="conf_approved"){
       if((pm.confCnt||0)<1){pm.confCnt=(pm.confCnt||0)+1;add=3;}
+    }else if(ev==="session_completed_creator"){
+      const cids=pm.completedCreatorConvos||[];
+      if(meta.convoId&&!cids.includes(meta.convoId)){
+        pm.completedCreatorConvos=[...cids.slice(-49),meta.convoId];
+        add=Number(meta.customPts)||10;
+      }
     }
     add=Math.min(add,remDaily);
     if(add>0)pm.dailyTotal=(pm.dailyTotal||0)+add;
@@ -2312,7 +2388,7 @@ async function awardPoints(ev,meta={}){
 }
 
 // ===== 8) IndexedDB Media Cache + 12h Temporary Relay =====
-const MEDIA_TTL_HOURS=12;
+const MEDIA_TTL_HOURS=24;
 const mediaDB={
   _db:null,
   open(){
@@ -2354,7 +2430,7 @@ async function cleanupExpiredMedia(){
   if(!user)return 0;
   let cnt=0;
   try{
-    const snap=await getDocs(query(col("msg_media"),where("expiresAt","<=",N()),limit(30)));
+    const snap=await getDocs(query(col("msg_media"),where("expireAt","<=",Timestamp.now()),limit(30)));
     for(const d of snap.docs){await deleteDoc(d.ref).catch(()=>{});cnt++}
   }catch{}
   return cnt;
@@ -2679,7 +2755,7 @@ function onboard(step=4,dir="fwd"){
         <p class="muted sm">${t("ob.gender_note2")}</p>`;
     }else if(step===6){
       const gPhoto=auth.currentUser?.photoURL;
-      body=`<h1 class="disp">${t("ob.photos_t")}</h1><p class="muted">${t("ob.photos_sub")} <span class="cnt tnum" id="ph-cnt">${D.photos.length}/6</span></p>
+      body=`<h1 class="disp">${t("ob.photos_t")}</h1><p class="muted">${t("ob.photos_sub")} <span class="cnt tnum" id="ph-cnt">${Math.min(D.photos.length,3)}/3</span></p>
         ${gPhoto&&!D.photos.length?`<button type="button" class="btn sec sm" id="use-gp" style="margin-bottom:8px">${t("ob.use_google_photo")}</button>`:""}
         <div id="ob-pg"></div><p class="muted sm" id="ph-need">${D.photos.length?"" : t("ob.need_1_photo")}</p>`;
     }else if(step===7){
@@ -2755,7 +2831,7 @@ function onboard(step=4,dir="fwd"){
       nx.disabled=D.photos.length<1;
       const onChg=arr=>{
         D.photos=arr;
-        $("#ph-cnt").textContent=arr.length+"/6";
+        $("#ph-cnt").textContent=Math.min(arr.length,3)+"/3";
         $("#ph-need").textContent=arr.length?"":t("ob.need_1_photo");
         nx.disabled=arr.length<1;
       };
@@ -3580,8 +3656,64 @@ async function chat(c,opts={}){
       }catch{memberCache[uid]={uid,name:t("media.deleted_acct"),photo:"",deleted:true}}
     }));
   }
-  const creatorColor=isGroupChat?getCreatorColor(c.id):"";
-  const creatorPillHtml=uid=>(isGroupChat&&uid===c.createdBy)?`<span class="creator-pill" style="background:${creatorColor}">${esc(t("msgs.creator_pill"))}</span>`:"";
+  const creatorPillHtml=uid=>(isGroupChat&&uid===c.createdBy)?`<span class="creator-pill">${esc(t("msgs.creator_pill"))}</span>`:"";
+
+  const openCreatorRatingModal=()=>{
+    if(!isGroupChat||!c.createdBy||c.createdBy===user.uid)return;
+    const rateKey=`rated_session_${c.id}_${user.uid}`;
+    if(localStorage.getItem(rateKey))return;
+    const creatorObj=memberCache[c.createdBy]||{name:""};
+    let chosen=0;
+    const rm=modal(`<h2>${t("msgs.rate_creator_t")}</h2>
+      <p class="muted sm">${esc(creatorObj.name)}</p>
+      <p class="muted sm">${t("msgs.rate_creator_sub")}</p>
+      <div id="rc-stars" style="display:flex;justify-content:center;gap:8px;margin:16px 0;direction:ltr">${[1,2,3,4,5].map(n=>`<button type="button" class="ib ghost" data-st="${n}" aria-label="${n}" style="font-size:28px;color:var(--muted)">☆</button>`).join("")}</div>
+      <textarea id="rc-note" maxlength="300" placeholder="${t("msgs.fb_note")}" dir="auto"></textarea>
+      <div class="row"><button type="button" class="btn sec" id="rc-skip">${t("skip")}</button><button type="button" class="btn" id="rc-ok" disabled>${t("send")}</button></div>`,1);
+    const stars=rm.querySelectorAll("[data-st]");
+    stars.forEach(b=>b.onclick=()=>{
+      chosen=+b.dataset.st;
+      stars.forEach(s=>{const active=+s.dataset.st<=chosen;s.textContent=active?"★":"☆";s.style.color=active?"#F59E0B":"var(--muted)"});
+      rm.querySelector("#rc-ok").disabled=false;
+    });
+    rm.querySelector("#rc-skip").onclick=()=>{try{localStorage.setItem(rateKey,"skipped")}catch{}rm.remove()};
+    rm.querySelector("#rc-ok").onclick=async()=>{
+      if(!chosen)return;
+      const btn=rm.querySelector("#rc-ok");btn.disabled=true;
+      try{
+        await setDoc(doc(db,"session_ratings",`${c.id}_${user.uid}`),{
+          convoId:c.id,studyId:c.studyId||"",creatorUid:c.createdBy,raterUid:user.uid,
+          rating:chosen,note:rm.querySelector("#rc-note").value.trim(),createdAt:serverTimestamp()
+        });
+        try{localStorage.setItem(rateKey,"1")}catch{}
+        rm.remove();toast(t("saved"));
+      }catch(e){console.error(e);btn.disabled=false;toast(t("save_fail"))}
+    };
+  };
+
+  const ensureSessionEndEffects=async()=>{
+    if(!isGroupChat||!c.endsAt||N()<c.endsAt)return;
+    const sysMsgId="session_ended_sys";
+    if(!c.endSysPosted){
+      c.endSysPosted=true;
+      try{
+        await setDoc(doc(db,"convos",c.id,"messages",sysMsgId),{from:"system",type:"system_end",at:c.endsAt},{merge:true});
+        await updateDoc(doc(db,"convos",c.id),{endSysPosted:true,last:t("msgs.session_ended_sys"),lastFrom:"system",at:serverTimestamp()});
+      }catch(e){console.error(e)}
+    }
+    if(c.createdBy&&c.createdBy===user.uid&&!c.creatorPointsAwarded){
+      c.creatorPointsAwarded=true;
+      try{
+        const totalMembers=(c.members||[]).length;
+        const pts=totalMembers>=3?15:10;
+        await awardPoints("session_completed_creator",{convoId:c.id,studyId:c.studyId||"",membersCount:totalMembers,customPts:pts});
+        await updateDoc(doc(db,"convos",c.id),{creatorPointsAwarded:true});
+      }catch(e){console.error(e)}
+    }
+    if(c.createdBy&&c.createdBy!==user.uid){
+      setTimeout(openCreatorRatingModal,350);
+    }
+  };
 
   const oSnap=(!isGroupChat&&o&&o!=="admin")?await getDoc(doc(db,"users",o)).catch(()=>null):null;
   const oExists=o==="admin"||!!oSnap?.exists();
@@ -3591,7 +3723,8 @@ async function chat(c,opts={}){
   let firstSnap=true,prevCount=0,pendingImage=null;
   const stickerIdx=hashConvoId(c.id)%MATCH_STICKERS.length;
 
-  pg(`<div class="chatw">
+  const canCall=!isGroupChat&&!isAdminChat&&oExists&&!dead;
+  pg(`<div class="chatw${isTouchOrMobile()?" chatw-fixed":""}">
     <div class="chath">
       <button type="button" class="ib ghost" id="bk" aria-label="${t("back")}">${ic("back","flip")}</button>
       ${isGroupChat?`<span class="av" style="width:40px;height:40px;background:var(--primary-soft);color:var(--link)">${ic("users","sm")}</span>
@@ -3604,6 +3737,7 @@ async function chat(c,opts={}){
       ${o==="admin"?`<span class="nm"><span class="name-row-inline"><span>${t("admin.admin_name")}</span>${verifiedBadge("blue",15)}</span></span>`
         :`<button type="button" class="link nm" ${oExists?`data-pf="${o}"`:""}>${nameWithBadge({name:oDispName,badge:od.badge,badges:od.badges,points:od.points},16,oExists)}</button>`}
       <span class="sp"></span>
+      ${canCall?`<button type="button" class="ib ghost" id="c-call-v" aria-label="${t("call.voice")}">${ic("phone")}</button><button type="button" class="ib ghost" id="c-call-vid" aria-label="${t("call.video")}">${ic("video")}</button>`:""}
       ${isAdminChat?"":`<button type="button" class="ib ghost" id="c-more" aria-label="${t("admin.mod_act")}">${ic("dots")}</button>`}`}
     </div>
     ${isAdminChat?`<div class="chat-mod-note">${t("admin.admin_sub")}</div>`:""}
@@ -3613,7 +3747,6 @@ async function chat(c,opts={}){
       <div class="comp-row">
         <div class="comp-box">
           <textarea id="tx" rows="1" maxlength="1000" placeholder="${t("msgs.type_ph")}" aria-label="${t("msgs.type_ph")}" dir="auto"></textarea>
-          <button type="button" class="ib ghost sm" id="att-in-btn" aria-label="${t("media.attach")}">${ic("clip","sm")}</button>
         </div>
         <button type="button" class="send" id="act-btn" aria-label="${t("media.attach")}">${ic("clip")}</button>
       </div>
@@ -3621,27 +3754,34 @@ async function chat(c,opts={}){
       <input type="file" id="chat-img-in" accept="image/*" hidden>
     </div>`}</div>
   </div>`);
+  syncChatViewport();
 
   $("#bk").onclick=()=>{unsub();clearChatTimers();if(actingAsAdmin)openAdminPage("u");else views.msgs()};
+  if($("#c-call-v"))$("#c-call-v").onclick=()=>startCall(c,o,oDispName,od.photo||"","voice");
+  if($("#c-call-vid"))$("#c-call-vid").onclick=()=>startCall(c,o,oDispName,od.photo||"","video");
   if($("#grp-mem-btn"))$("#grp-mem-btn").onclick=()=>{
     modal(`<h2>${t("msgs.group_members_t")}</h2><div style="margin-top:12px">${(c.members||[]).map(uid=>{
       const mu=memberCache[uid]||{uid,name:t("media.deleted_acct"),photo:"",deleted:true};
       return`<div class="panel av-name-row" style="padding:10px 12px">${av({name:mu.name,photo:mu.photo},40)}<div style="flex:1;min-width:0;display:flex;align-items:center"><button type="button" class="link" style="min-height:0;line-height:1.3;max-width:100%" ${mu.deleted?"disabled":`data-pf="${uid}"`}><span class="name-row-inline"><span class="name-txt">${esc(mu.name)}</span>${creatorPillHtml(uid)}</span></button></div></div>`;
     }).join("")}</div>`);
   };
-  if(isGroupChat&&c.endsAt&&!groupEnded){
-    const remMs=Math.max(0,c.endsAt-N());
-    const endChatNow=()=>{
-      groupEnded=true;
-      const cd=$("#grp-cd");if(cd){cd.textContent=t("msgs.ended_badge");cd.classList.add("ended")}
-      const ca=$("#comp-area");if(ca)ca.innerHTML=`<div class="dead">${t("msgs.group_ended")}</div>`;
-      clearChatTimers();
-    };
-    chatEndTimer=setTimeout(endChatNow,remMs);
-    chatCountdownTimer=setInterval(()=>{
-      if(N()>=c.endsAt){endChatNow();return}
-      const cd=$("#grp-cd");if(cd)cd.textContent=fmtCountdown(c.endsAt);
-    },1000);
+  if(isGroupChat&&c.endsAt){
+    if(groupEnded){ensureSessionEndEffects()}
+    else{
+      const remMs=Math.max(0,c.endsAt-N());
+      const endChatNow=()=>{
+        groupEnded=true;
+        const cd=$("#grp-cd");if(cd){cd.textContent=t("msgs.ended_badge");cd.classList.add("ended")}
+        const ca=$("#comp-area");if(ca)ca.innerHTML=`<div class="dead">${t("msgs.group_ended")}</div>`;
+        clearChatTimers();
+        ensureSessionEndEffects();
+      };
+      chatEndTimer=setTimeout(endChatNow,remMs);
+      chatCountdownTimer=setInterval(()=>{
+        if(N()>=c.endsAt){endChatNow();return}
+        const cd=$("#grp-cd");if(cd)cd.textContent=fmtCountdown(c.endsAt);
+      },1000);
+    }
   }
   if($("#c-more"))$("#c-more").onclick=()=>{
     const m=modal(`<h2>${esc(oDispName)}</h2><div class="grid" style="grid-template-columns:1fr;gap:8px;margin-top:12px">
@@ -3663,42 +3803,40 @@ async function chat(c,opts={}){
   };
 
   const hydrateImages=async(docs)=>{
+    const hideExpired=(box,capHtml)=>{
+      if(capHtml){box.innerHTML=capHtml}
+      else{const mEl=box.closest(".m");if(mEl)mEl.style.display="none";else box.innerHTML=""}
+    };
     for(const d of docs){
       const m=d.data();
       if(m.type!=="image"||!m.mediaId)continue;
       const box=document.querySelector(`[data-mid="${m.mediaId}"]`);
       if(!box)continue;
-      let cached=await mediaDB.get(m.mediaId);
       const capHtml=m.text?`<div class="msg-img-cap">${linkifyText(m.text)}</div>`:"";
-      if(cached){
-        box.innerHTML=`<img src="${esc(cached)}" alt="" data-zoom="${esc(cached)}">${capHtml}<span class="msg-media-st">${t("media.st_saved")}</span>`;
-        box.querySelector("img").onclick=()=>modal(`<img src="${esc(cached)}" style="width:100%;border-radius:var(--r-md)">`);
+      const expMs=m.expireAt?.toMillis?m.expireAt.toMillis():(m.mediaExpiresAt||0);
+      if(expMs&&N()>expMs){
+        hideExpired(box,capHtml);
         continue;
       }
-      if(m.mediaExpiresAt&&N()>m.mediaExpiresAt){
-        box.innerHTML=`${capHtml}<span class="msg-media-st">${t("media.st_expired")}</span>`;
+      let cached=await mediaDB.get(m.mediaId);
+      if(cached){
+        box.innerHTML=`<img src="${esc(cached)}" alt="" data-zoom="${esc(cached)}">${capHtml}`;
+        box.querySelector("img").onclick=()=>modal(`<img src="${esc(cached)}" style="width:100%;border-radius:var(--r-md)">`);
         continue;
       }
       try{
         const msSnap=await getDoc(doc(db,"msg_media",m.mediaId));
         if(msSnap.exists()){
           const md=msSnap.data();
+          const mdExp=md.expireAt?.toMillis?md.expireAt.toMillis():(md.expiresAt||0);
+          if(mdExp&&N()>mdExp){hideExpired(box,capHtml);continue}
           await mediaDB.put(m.mediaId,md.data);
-          box.innerHTML=`<img src="${esc(md.data)}" alt="" data-zoom="${esc(md.data)}">${capHtml}<span class="msg-media-st">${t("media.st_saved")}</span>`;
+          box.innerHTML=`<img src="${esc(md.data)}" alt="" data-zoom="${esc(md.data)}">${capHtml}`;
           box.querySelector("img").onclick=()=>modal(`<img src="${esc(md.data)}" style="width:100%;border-radius:var(--r-md)">`);
-          const ackUpd={};
-          if(md.to===user.uid&&!md.toAck)ackUpd.toAck=true;
-          if(isMod()&&!md.modAck)ackUpd.modAck=true;
-          if(Object.keys(ackUpd).length){
-            await updateDoc(doc(db,"msg_media",m.mediaId),ackUpd).catch(()=>{});
-            if((ackUpd.toAck||md.toAck)&&(ackUpd.modAck||md.modAck)){
-              await deleteDoc(doc(db,"msg_media",m.mediaId)).catch(()=>{});
-            }
-          }
         }else{
-          box.innerHTML=`${capHtml}<span class="msg-media-st">${t("media.st_expired")}</span>`;
+          hideExpired(box,capHtml);
         }
-      }catch{box.innerHTML=`${capHtml}<span class="msg-media-st">${t("media.st_expired")}</span>`}
+      }catch{hideExpired(box,capHtml)}
     }
   };
 
@@ -3729,7 +3867,13 @@ async function chat(c,opts={}){
     const visDocs=isGroupChat?s.docs.filter(d=>{const m=d.data();return m.from===mySenderKey||!blk.has(m.from)}):s.docs;
     let prev="",prevDay="";
     e.innerHTML=visDocs.map((d,idx)=>{
-      const m=d.data(),me=m.from===mySenderKey,ts=ms(m.at),dl=dayLabel(ts);
+      const m=d.data();
+      if(m.type==="system_end"){
+        const ts=ms(m.at),dl=dayLabel(ts);
+        const showDay=dl!==prevDay;prevDay=dl;prev="";
+        return`${showDay?`<div class="day-div">${esc(dl)}</div>`:""}<div class="day-div">${esc(t("msgs.session_ended_sys"))}</div>`;
+      }
+      const me=m.from===mySenderKey,ts=ms(m.at),dl=dayLabel(ts);
       const showDay=dl!==prevDay;prevDay=dl;
       const grp=!showDay&&m.from===prev;prev=m.from;
       const next=visDocs[idx+1]?.data();
@@ -3769,7 +3913,7 @@ async function chat(c,opts={}){
   });
 
   if(!dead){
-    const tx=$("#tx"),actBtn=$("#act-btn"),attIn=$("#att-in-btn"),prevBar=$("#img-prev-bar");
+    const tx=$("#tx"),actBtn=$("#act-btn"),prevBar=$("#img-prev-bar");
     const mySenderKey=actingAsAdmin?"admin":user.uid;
     const isMobileDevice=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches&&window.innerWidth<768);
     const autoResize=()=>{
@@ -3823,14 +3967,19 @@ async function chat(c,opts={}){
       if(imgObj){
         const fileToSend=imgObj.file;
         clearPendingImg();
+        try{
+          const recentSnap=await getDocs(query(col("msg_media"),where("convoId","==",c.id),where("from","==",mySenderKey),where("expireAt",">",Timestamp.now())));
+          if(recentSnap.size>=8){toast(t("err.def"));return}
+        }catch{toast(t("err.def"));return}
         toast(t("media.st_sending"));
         const dataUrl=await resizeChatImage(fileToSend);
         if(!dataUrl)return toast(t("media.img_too_big"));
         const exp=N()+MEDIA_TTL_HOURS*3600*1000;
-        const mRef=await addDoc(col("msg_media"),{convoId:c.id,from:mySenderKey,to:o,members:c.members,data:dataUrl,toAck:false,modAck:isMod(),createdAt:serverTimestamp(),expiresAt:exp});
+        const expireAt=Timestamp.fromMillis(exp);
+        const mRef=await addDoc(col("msg_media"),{convoId:c.id,from:mySenderKey,to:o,members:c.members,data:dataUrl,toAck:false,modAck:isMod(),createdAt:serverTimestamp(),expiresAt:exp,expireAt});
         await mediaDB.put(mRef.id,dataUrl);
         playSound("send");
-        await addDoc(collection(db,"convos",c.id,"messages"),{from:mySenderKey,type:"image",mediaId:mRef.id,mediaExpiresAt:exp,...(v?{text:v}:{}),at:serverTimestamp()});
+        await addDoc(collection(db,"convos",c.id,"messages"),{from:mySenderKey,type:"image",mediaId:mRef.id,mediaExpiresAt:exp,expireAt,...(v?{text:v}:{}),at:serverTimestamp()});
         updateDoc(doc(db,"convos",c.id),{last:v?("📷 "+v.slice(0,50)):"📷",lastFrom:mySenderKey,...(isGroupChat?{lastFromName:myName()}:{}),at:serverTimestamp(),...(actingAsAdmin?{}:{[`lastRead.${user.uid}`]:serverTimestamp()})});
         if(v&&!isAdminChat)awardPoints("msg_sent",{text:v});
         return;
@@ -3851,7 +4000,7 @@ async function chat(c,opts={}){
       }
     };
     actBtn.onclick=()=>{if(tx.value.trim()||pendingImage)send();else openAttachMenu()};
-    attIn.onclick=openAttachMenu;
+    tx.addEventListener("focus",()=>setTimeout(syncChatViewport,120));
     $("#chat-cam-in").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)setPendingImg(f)};
     $("#chat-img-in").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)setPendingImg(f)};
   }
@@ -3877,7 +4026,7 @@ async function confChat(cc){
   const otherName=isSender?(cc.authorRevealed&&cc.authorRealName?cc.authorRealName:cc.authorHandle):(cc.senderRevealed&&cc.senderRealName?cc.senderRealName:cc.senderHandle);
   const otherAv=isSender?(cc.authorRevealed&&cc.authorRealPhoto?av({name:otherName,photo:cc.authorRealPhoto},40):avIconHtml(cc.authorIcon,40)):(cc.senderRevealed&&cc.senderRealPhoto?av({name:otherName,photo:cc.senderRealPhoto},40):avIconHtml(cc.senderIcon,40));
 
-  pg(`<div class="chatw">
+  pg(`<div class="chatw${isTouchOrMobile()?" chatw-fixed":""}">
     <div class="chath">
       <button type="button" class="ib ghost" id="bk" aria-label="${t("back")}">${ic("back","flip")}</button>
       ${otherAv}
@@ -3942,7 +4091,9 @@ async function confChat(cc){
     e.scrollTop=e.scrollHeight;
   });
 
+  syncChatViewport();
   const tx=$("#tx"),sd=$("#sd");tx.oninput=()=>{sd.disabled=!tx.value.trim()};
+  tx.addEventListener("focus",()=>setTimeout(syncChatViewport,120));
   const send=async()=>{
     const v=tx.value.trim();if(!v)return;tx.value="";sd.disabled=true;
     playSound("send");
@@ -4131,7 +4282,7 @@ views.me=async()=>{
     ${verDoc?.status==="pending"?`<div class="panel"><span class="tag s-pending">${t("me.ver_pend")}</span><p class="muted sm" style="margin-top:6px">${t("me.ver_pend_s")}</p></div>`:""}
     ${verDoc?.status==="rejected"?`<div class="panel danger"><p style="color:var(--danger);font-weight:600">${t("me.ver_rej",{r:esc(verDoc.reason||"")})}</p><button type="button" class="btn sec sm" id="go-ver" style="margin-top:8px">${t("me.ver_retry")}</button></div>`:""}
     ${comp.pct<100?`<div class="panel" style="margin-top:16px"><b style="display:block;margin-bottom:8px">${t("me.complete_t")}</b><div class="chips">${comp.missing.map(m=>`<button type="button" class="chip" data-jump="${m.k}"><i class="chip-red-dot"></i><span>${esc(m.lbl)}</span></button>`).join("")}</div></div>`:""}
-    <div class="shd"><h2>${t("me.my_photos")}</h2><span class="muted sm tnum">${myPhotos.length}/6</span></div>
+    <div class="shd"><h2>${t("me.my_photos")}</h2><span class="muted sm tnum">${Math.min(myPhotos.length,3)}/3</span></div>
     <div id="me-pstrip"></div>
     <p class="muted sm">${t("me.photos_hint")}</p>
     <div class="shd"><h2>${t("me.about")}</h2><button type="button" class="ib sm" id="ed-bio" aria-label="${t("edit")}"><svg class="sm"><use href="#i-edit"></use></svg></button></div>
@@ -4878,7 +5029,435 @@ async function delAcct(){
 
 /* ---------- Watchers, Badges, Legal, Migration & Boot ---------- */
 let stops=[],PEND=0,UNREAD=0,SES=[];const counting=new Set();
-const stopAll=()=>{stops.forEach(f=>f());stops=[];PEND=0;UNREAD=0;SES=[]};
+
+// ===== Part C: WebRTC Calls (Voice, Video, Screen Share) =====
+const RTC_CFG={iceServers:[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}]};
+let activeCall=null,incomingCallUnsub=null;
+
+function canShareScreen(){
+  const ua=navigator.userAgent||"";
+  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  return !isIOS&&!!(navigator.mediaDevices&&typeof navigator.mediaDevices.getDisplayMedia==="function");
+}
+
+function fmtCallDur(sec){
+  const m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");
+  return `${m}:${s}`;
+}
+
+async function deleteCallDocAndCands(callId){
+  if(!callId)return;
+  for(const sub of["callerCandidates","calleeCandidates"]){
+    try{
+      const snap=await getDocs(collection(db,"calls",callId,sub));
+      await Promise.all(snap.docs.map(d=>deleteDoc(d.ref).catch(()=>{})));
+    }catch{}
+  }
+  await deleteDoc(doc(db,"calls",callId)).catch(()=>{});
+}
+
+function cleanupCallState(skipDelete=false){
+  const st=activeCall;
+  if(!st)return;
+  activeCall=null;
+  clearTimeout(st.ringTimeout);
+  clearInterval(st.ringSoundTimer);
+  clearInterval(st.durTimer);
+  try{st.callUnsub?.()}catch{}
+  try{st.candUnsub?.()}catch{}
+  if(st.localStream)st.localStream.getTracks().forEach(tr=>{try{tr.stop()}catch{}});
+  if(st.screenStream)st.screenStream.getTracks().forEach(tr=>{try{tr.stop()}catch{}});
+  if(st.pc){try{st.pc.ontrack=null;st.pc.onicecandidate=null;st.pc.onconnectionstatechange=null;st.pc.close()}catch{}}
+  if(st.ov)st.ov.remove();
+  if(!skipDelete&&st.callId)deleteCallDocAndCands(st.callId);
+}
+
+function showCallOverlay(st,peerName,peerPhoto,isIncoming=false){
+  st.ov?.remove();
+  const ov=document.createElement("div");
+  ov.className="call-ov";
+  const shareBtnHtml=canShareScreen()?`<button type="button" class="call-btn" id="cl-scr" aria-label="${t("call.share_screen")}">${ic("screen")}</button>`:"";
+  ov.innerHTML=`
+    <div class="call-top">
+      ${av({name:peerName,photo:peerPhoto},72)}
+      <h2 style="margin:4px 0 0;color:#fff">${esc(peerName)}</h2>
+      <div class="call-sub" id="cl-st">${isIncoming?(st.type==="video"?t("call.incoming_video"):t("call.incoming_voice")):t("call.calling")}</div>
+      <div class="call-timer" id="cl-tm" hidden>00:00</div>
+    </div>
+    <div class="call-stage">
+      <video class="call-rem-vid" id="cl-rem" autoplay playsinline></video>
+      <video class="call-loc-vid" id="cl-loc" autoplay playsinline muted></video>
+      <audio id="cl-aud" autoplay></audio>
+    </div>
+    <div class="call-ctrls" id="cl-ctrls">
+      ${isIncoming?`
+        <button type="button" class="call-btn end" id="cl-dec" aria-label="${t("call.decline")}">${ic("phone-off")}</button>
+        <button type="button" class="call-btn acc" id="cl-acc" aria-label="${t("call.accept")}">${ic("phone")}</button>
+      `:`
+        <button type="button" class="call-btn" id="cl-mic" aria-label="${t("call.mute")}">${ic("mic")}</button>
+        <button type="button" class="call-btn ${st.camOn?"":"off"}" id="cl-cam" aria-label="${st.camOn?t("call.cam_off"):t("call.cam_on")}">${ic(st.camOn?"video":"video-off")}</button>
+        ${shareBtnHtml}
+        <button type="button" class="call-btn end" id="cl-end" aria-label="${t("call.end")}">${ic("phone-off")}</button>
+      `}
+    </div>`;
+  document.body.appendChild(ov);
+  st.ov=ov;
+}
+
+function bindCallControls(st){
+  const ov=st.ov;if(!ov)return;
+  const micBtn=ov.querySelector("#cl-mic"),camBtn=ov.querySelector("#cl-cam"),scrBtn=ov.querySelector("#cl-scr"),endBtn=ov.querySelector("#cl-end");
+  const syncLocalPreview=()=>{
+    const locVid=ov.querySelector("#cl-loc");if(!locVid)return;
+    const vidStream=st.screenStream||(st.camOn?st.localStream:null);
+    if(vidStream&&vidStream.getVideoTracks().some(tr=>tr.readyState==="live"&&tr.enabled)){
+      locVid.srcObject=vidStream;locVid.classList.add("on");
+    }else{
+      locVid.srcObject=null;locVid.classList.remove("on");
+    }
+  };
+  st.syncLocalPreview=syncLocalPreview;
+  syncLocalPreview();
+
+  const renegotiate=async()=>{
+    if(!st.pc||st.pc.signalingState!=="stable")return;
+    try{
+      const offer=await st.pc.createOffer();
+      await st.pc.setLocalDescription(offer);
+      await updateDoc(doc(db,"calls",st.callId),{
+        renegotiateOffer:{type:offer.type,sdp:offer.sdp},
+        renegotiateAnswer:null,
+        renegotiateBy:user.uid
+      });
+    }catch(e){console.error("renegotiate:",e)}
+  };
+
+  const replaceOrAddVideoTrack=async(newTrack)=>{
+    if(!st.pc)return;
+    if(st.videoSender){
+      await st.videoSender.replaceTrack(newTrack);
+    }else if(newTrack){
+      st.videoSender=st.pc.addTrack(newTrack,st.localStream||new MediaStream([newTrack]));
+      await renegotiate();
+    }
+  };
+
+  if(micBtn)micBtn.onclick=()=>{
+    st.micOn=!st.micOn;
+    if(st.localStream)st.localStream.getAudioTracks().forEach(tr=>{tr.enabled=st.micOn});
+    micBtn.classList.toggle("off",!st.micOn);
+    micBtn.innerHTML=ic(st.micOn?"mic":"mic-off");
+    micBtn.setAttribute("aria-label",st.micOn?t("call.mute"):t("call.unmute"));
+  };
+
+  if(camBtn)camBtn.onclick=async()=>{
+    if(st.screenStream){
+      st.screenStream.getTracks().forEach(tr=>{try{tr.stop()}catch{}});
+      st.screenStream=null;
+      if(scrBtn)scrBtn.classList.remove("off");
+    }
+    if(!st.camOn){
+      try{
+        let vt=st.localStream?.getVideoTracks().find(tr=>tr.readyState==="live");
+        if(!vt){
+          const vs=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+          vt=vs.getVideoTracks()[0];
+          if(vt&&st.localStream)st.localStream.addTrack(vt);
+        }
+        if(vt){
+          vt.enabled=true;
+          st.camOn=true;
+          await replaceOrAddVideoTrack(vt);
+        }
+      }catch{toast(t("call.perm_err"));return}
+    }else{
+      st.camOn=false;
+      if(st.localStream)st.localStream.getVideoTracks().forEach(tr=>{tr.enabled=false});
+      if(st.videoSender)await st.videoSender.replaceTrack(null).catch(()=>{});
+    }
+    camBtn.classList.toggle("off",!st.camOn);
+    camBtn.innerHTML=ic(st.camOn?"video":"video-off");
+    camBtn.setAttribute("aria-label",st.camOn?t("call.cam_off"):t("call.cam_on"));
+    syncLocalPreview();
+  };
+
+  if(scrBtn)scrBtn.onclick=async()=>{
+    if(st.screenStream){
+      st.screenStream.getTracks().forEach(tr=>{try{tr.stop()}catch{}});
+      st.screenStream=null;
+      scrBtn.classList.remove("off");
+      const camTrack=st.camOn?st.localStream?.getVideoTracks().find(tr=>tr.readyState==="live"):null;
+      if(st.videoSender)await st.videoSender.replaceTrack(camTrack||null).catch(()=>{});
+      syncLocalPreview();
+      return;
+    }
+    try{
+      const ss=await navigator.mediaDevices.getDisplayMedia({video:true});
+      const stTrack=ss.getVideoTracks()[0];
+      if(!stTrack)return;
+      st.screenStream=ss;
+      scrBtn.classList.add("off");
+      stTrack.onended=()=>{
+        if(!activeCall||activeCall!==st)return;
+        st.screenStream=null;
+        scrBtn.classList.remove("off");
+        const camTrack=st.camOn?st.localStream?.getVideoTracks().find(tr=>tr.readyState==="live"):null;
+        if(st.videoSender)st.videoSender.replaceTrack(camTrack||null).catch(()=>{});
+        syncLocalPreview();
+      };
+      await replaceOrAddVideoTrack(stTrack);
+      syncLocalPreview();
+    }catch(e){
+      if(e?.name!=="AbortError"&&e?.name!=="NotAllowedError")toast(t("call.screen_err"));
+    }
+  };
+
+  if(endBtn)endBtn.onclick=()=>endActiveCall("ended");
+}
+
+async function endActiveCall(reason="ended"){
+  const st=activeCall;if(!st)return;
+  const cid=st.callId;
+  cleanupCallState(true);
+  if(cid){
+    await updateDoc(doc(db,"calls",cid),{status:reason,endedAt:serverTimestamp()}).catch(()=>{});
+    await deleteCallDocAndCands(cid);
+  }
+}
+
+function setupPeerConnection(st,isCaller){
+  const pc=new RTCPeerConnection(RTC_CFG);
+  st.pc=pc;
+  const remStream=new MediaStream();
+  st.remStream=remStream;
+  st.pendingCands=[];
+
+  if(st.localStream){
+    st.localStream.getTracks().forEach(tr=>{
+      const sender=pc.addTrack(tr,st.localStream);
+      if(tr.kind==="video")st.videoSender=sender;
+    });
+  }
+
+  pc.ontrack=e=>{
+    if(e.streams&&e.streams[0]){
+      e.streams[0].getTracks().forEach(tr=>{
+        if(!remStream.getTracks().some(x=>x.id===tr.id))remStream.addTrack(tr);
+      });
+    }else if(e.track){
+      if(!remStream.getTracks().some(x=>x.id===e.track.id))remStream.addTrack(e.track);
+    }
+    const remVid=st.ov?.querySelector("#cl-rem"),remAud=st.ov?.querySelector("#cl-aud");
+    if(remVid){
+      remVid.srcObject=remStream;
+      const hasVid=remStream.getVideoTracks().some(tr=>tr.readyState==="live"&&!tr.muted);
+      remVid.classList.toggle("on",hasVid||st.type==="video");
+      e.track.onunmute=()=>remVid.classList.add("on");
+    }
+    if(remAud)remAud.srcObject=remStream;
+  };
+
+  const candSub=isCaller?"callerCandidates":"calleeCandidates";
+  const peerSub=isCaller?"calleeCandidates":"callerCandidates";
+
+  pc.onicecandidate=e=>{
+    if(e.candidate&&st.callId){
+      addDoc(collection(db,"calls",st.callId,candSub),e.candidate.toJSON()).catch(()=>{});
+    }
+  };
+
+  pc.onconnectionstatechange=()=>{
+    if(!activeCall||activeCall!==st)return;
+    if(pc.connectionState==="connected"){
+      clearTimeout(st.ringTimeout);
+      clearInterval(st.ringSoundTimer);
+      const stEl=st.ov?.querySelector("#cl-st"),tmEl=st.ov?.querySelector("#cl-tm");
+      if(stEl)stEl.textContent="";
+      if(tmEl&&!st.durTimer){
+        tmEl.hidden=false;
+        st.startTime=Date.now();
+        st.durTimer=setInterval(()=>{
+          if(tmEl)tmEl.textContent=fmtCallDur(Math.floor((Date.now()-st.startTime)/1000));
+        },1000);
+      }
+    }else if(["failed","closed","disconnected"].includes(pc.connectionState)){
+      endActiveCall("ended");
+    }
+  };
+
+  st.candUnsub=onSnapshot(collection(db,"calls",st.callId,peerSub),s=>{
+    s.docChanges().forEach(ch=>{
+      if(ch.type==="added"){
+        const ice=new RTCIceCandidate(ch.doc.data());
+        if(pc.remoteDescription&&pc.remoteDescription.type){
+          pc.addIceCandidate(ice).catch(()=>{});
+        }else{
+          st.pendingCands.push(ice);
+        }
+      }
+    });
+  });
+
+  return pc;
+}
+
+async function flushPendingCands(st){
+  if(!st.pc||!st.pendingCands?.length)return;
+  const list=st.pendingCands.splice(0);
+  for(const c of list)await st.pc.addIceCandidate(c).catch(()=>{});
+}
+
+async function startCall(convo,calleeUid,calleeName,calleePhoto,type){
+  if(activeCall)return;
+  let stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==="video"?{facingMode:"user"}:false});
+  }catch{
+    toast(t("call.perm_err"));
+    return;
+  }
+  const callRef=doc(col("calls"));
+  const st={callId:callRef.id,convoId:convo.id,type,isCaller:true,micOn:true,camOn:type==="video",localStream:stream,screenStream:null};
+  activeCall=st;
+  showCallOverlay(st,calleeName,calleePhoto,false);
+  bindCallControls(st);
+
+  const pc=setupPeerConnection(st,true);
+  try{
+    const offer=await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await setDoc(callRef,{
+      convoId:convo.id,
+      members:[user.uid,calleeUid],
+      caller:user.uid,
+      callee:calleeUid,
+      callerName:myName(),
+      callerPhoto:prof?.photo||"",
+      calleeName:calleeName||"",
+      calleePhoto:calleePhoto||"",
+      type,
+      status:"ringing",
+      offer:{type:offer.type,sdp:offer.sdp},
+      createdAt:serverTimestamp()
+    });
+  }catch{
+    cleanupCallState(true);
+    toast(t("err.def"));
+    return;
+  }
+
+  st.ringTimeout=setTimeout(async()=>{
+    if(activeCall===st){
+      toast(t("call.no_answer"));
+      await endActiveCall("missed");
+    }
+  },45000);
+
+  st.callUnsub=onSnapshot(callRef,async snap=>{
+    if(!activeCall||activeCall!==st)return;
+    if(!snap.exists()){cleanupCallState(true);return}
+    const d=snap.data();
+    if(["declined","busy","missed"].includes(d.status)){
+      cleanupCallState(true);
+      toast(t("call.no_answer"));
+      deleteCallDocAndCands(st.callId);
+      return;
+    }
+    if(d.status==="ended"){
+      cleanupCallState(true);
+      return;
+    }
+    if(d.answer&&!pc.currentRemoteDescription){
+      clearTimeout(st.ringTimeout);
+      const stEl=st.ov?.querySelector("#cl-st");
+      if(stEl)stEl.textContent=t("call.connecting");
+      await pc.setRemoteDescription(new RTCSessionDescription(d.answer)).catch(()=>{});
+      await flushPendingCands(st);
+    }
+    if(d.renegotiateOffer&&d.renegotiateBy!==user.uid&&pc.signalingState==="stable"){
+      try{
+        await pc.setRemoteDescription(new RTCSessionDescription(d.renegotiateOffer));
+        const ans=await pc.createAnswer();
+        await pc.setLocalDescription(ans);
+        await updateDoc(callRef,{renegotiateAnswer:{type:ans.type,sdp:ans.sdp},renegotiateOffer:null});
+      }catch{}
+    }
+    if(d.renegotiateAnswer&&d.renegotiateBy===user.uid&&pc.signalingState==="have-local-offer"){
+      try{
+        await pc.setRemoteDescription(new RTCSessionDescription(d.renegotiateAnswer));
+        await updateDoc(callRef,{renegotiateAnswer:null,renegotiateBy:null});
+      }catch{}
+    }
+  });
+}
+
+function handleIncomingCall(callId,d){
+  if(activeCall){
+    updateDoc(doc(db,"calls",callId),{status:"busy",endedAt:serverTimestamp()}).catch(()=>{});
+    return;
+  }
+  const st={callId,convoId:d.convoId,type:d.type||"voice",isCaller:false,micOn:true,camOn:d.type==="video",localStream:null,screenStream:null};
+  activeCall=st;
+  showCallOverlay(st,d.callerName||"",d.callerPhoto||"",true);
+
+  const ringNow=()=>{playSound("app");vib([200,100,200])};
+  ringNow();
+  st.ringSoundTimer=setInterval(ringNow,2500);
+
+  const callRef=doc(db,"calls",callId);
+  st.callUnsub=onSnapshot(callRef,async snap=>{
+    if(!activeCall||activeCall!==st)return;
+    if(!snap.exists()||["ended","missed","declined","busy"].includes(snap.data()?.status)){
+      cleanupCallState(true);
+      return;
+    }
+    const cd=snap.data();
+    if(st.pc&&cd.renegotiateOffer&&cd.renegotiateBy!==user.uid&&st.pc.signalingState==="stable"){
+      try{
+        await st.pc.setRemoteDescription(new RTCSessionDescription(cd.renegotiateOffer));
+        const ans=await st.pc.createAnswer();
+        await st.pc.setLocalDescription(ans);
+        await updateDoc(callRef,{renegotiateAnswer:{type:ans.type,sdp:ans.sdp},renegotiateOffer:null});
+      }catch{}
+    }
+    if(st.pc&&cd.renegotiateAnswer&&cd.renegotiateBy===user.uid&&st.pc.signalingState==="have-local-offer"){
+      try{
+        await st.pc.setRemoteDescription(new RTCSessionDescription(cd.renegotiateAnswer));
+        await updateDoc(callRef,{renegotiateAnswer:null,renegotiateBy:null});
+      }catch{}
+    }
+  });
+
+  st.ov.querySelector("#cl-dec").onclick=()=>endActiveCall("declined");
+  st.ov.querySelector("#cl-acc").onclick=async()=>{
+    clearInterval(st.ringSoundTimer);
+    let stream;
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true,video:st.type==="video"?{facingMode:"user"}:false});
+    }catch{
+      toast(t("call.perm_err"));
+      endActiveCall("declined");
+      return;
+    }
+    st.localStream=stream;
+    showCallOverlay(st,d.callerName||"",d.callerPhoto||"",false);
+    const stEl=st.ov?.querySelector("#cl-st");
+    if(stEl)stEl.textContent=t("call.connecting");
+    bindCallControls(st);
+    const pc=setupPeerConnection(st,false);
+    try{
+      await pc.setRemoteDescription(new RTCSessionDescription(d.offer));
+      await flushPendingCands(st);
+      const ans=await pc.createAnswer();
+      await pc.setLocalDescription(ans);
+      await updateDoc(callRef,{status:"active",answer:{type:ans.type,sdp:ans.sdp},answeredAt:serverTimestamp()});
+    }catch{
+      endActiveCall("ended");
+    }
+  };
+}
+
+const stopAll=()=>{stops.forEach(f=>f());stops=[];PEND=0;UNREAD=0;SES=[];cleanupCallState(true)};
 const badge=()=>{
   const b=document.querySelector("nav [data-t=msgs]");if(!b)return;
   b.querySelector(".nbadge,.ndot")?.remove();
@@ -4901,6 +5480,11 @@ function startWatch(){
       catch(e){counting.delete(x.id);console.error(e)}
     }
     if(window.onSes)onSes();
+  }));
+  stops.push(onSnapshot(query(col("calls"),where("callee","==",user.uid),where("status","==","ringing")),s=>{
+    s.docChanges().forEach(ch=>{
+      if(ch.type==="added")handleIncomingCall(ch.doc.id,ch.doc.data());
+    });
   }));
 }
 
@@ -5082,13 +5666,25 @@ onAuthStateChanged(auth,u=>{
   else{stopAll();clearPhotoCache();user=null;priv=null;prof=null;welcomeView()}
 });
 
-if(window.visualViewport){
-  const initH=window.innerHeight;
-  visualViewport.addEventListener("resize",()=>{
-    const cw=$(".chatw");if(cw)cw.style.height=visualViewport.height+"px";
-    document.body.classList.toggle("kb-open",visualViewport.height<initH*0.75);
-  });
+const isTouchOrMobile=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
+function syncChatViewport(){
+  const cw=$(".chatw");
+  if(!cw||!isTouchOrMobile()||!window.visualViewport)return;
+  const vv=window.visualViewport;
+  cw.style.top=vv.offsetTop+"px";
+  cw.style.height=vv.height+"px";
+  const kb=vv.height<window.innerHeight*0.85;
+  document.body.classList.toggle("kb-open",kb);
+  if(kb){
+    const msEl=$("#ms");
+    if(msEl)requestAnimationFrame(()=>{msEl.scrollTop=msEl.scrollHeight});
+  }
 }
+if(window.visualViewport){
+  visualViewport.addEventListener("resize",syncChatViewport);
+  visualViewport.addEventListener("scroll",syncChatViewport);
+}
+window.addEventListener("pagehide",()=>{if(activeCall)endActiveCall("ended")});
 
 </script>
 </body>
