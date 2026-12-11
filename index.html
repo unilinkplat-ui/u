@@ -702,7 +702,14 @@ nav button[aria-current=page] svg{animation:navPop .22s var(--ease)}
 .post-act{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:var(--r-full);border:0;background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:600}
 .post-act.liked{color:var(--danger)}
 .post-act:hover{background:var(--bg-2)}
-.post-comments{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:8px}
+.comm-ov{position:fixed;inset:0;height:100dvh;max-width:560px;margin:0 auto;z-index:55;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.comm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg);flex:none}
+.comm-hd h2{margin:0;font-size:17px}
+.comm-list{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.comm-bar{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);flex:none}
+.comm-in{flex:1;min-width:0;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:var(--r-full);background:var(--bg-2);color:var(--ink);outline:0}
+.comm-in:focus{border-color:var(--primary);background:var(--bg)}
+body.kb-open .comm-ov .comm-bar{padding-bottom:8px}
 .comment-item{display:flex;align-items:flex-start;gap:8px;background:var(--bg-2);border-radius:var(--r-in);padding:8px 10px}
 .comment-body{flex:1;min-width:0}
 .comment-txt{font-size:14px;line-height:1.5;overflow-wrap:anywhere;margin:2px 0 0}
@@ -1156,7 +1163,7 @@ ar:{
     comments:"التعليقات",comment_ph:"اكتب تعليقاً…",no_comments:"لا توجد تعليقات بعد.",
     share_t:"مشاركة المنشور",copy_link:"نسخ الرابط",link_copied:"تم نسخ رابط المنشور",native_share:"مشاركة عبر الجهاز",dl_img:"تنزيل كصورة",
     del_post_q:"حذف هذا المنشور؟",del_comm_q:"حذف هذا التعليق؟",
-    empty_all:"لا توجد منشورات بعد.",empty_following:"لا توجد منشورات من الأشخاص الذين تتابعهم.",
+    empty_all:"لا توجد منشورات بعد.",empty_following:"لا توجد منشورات من الأشخاص الذين تتابعهم.",refresh:"تحديث",
     posts_tab:"المنشورات",profile_tab:"الملف الشخصي",no_posts:"لا توجد منشورات بعد."
   },
   lib:{
@@ -1167,7 +1174,7 @@ ar:{
     submit_quiz:"تسليم الاختبار",score:"النتيجة: {s} من {n}",your_ans:"إجابتك",correct_ans:"الإجابة الصحيحة",why_correct:"لماذا هي صحيحة",why_wrong:"لماذا هذا الخيار خاطئ",unanswered:"لم تُجب",retake:"اختبار جديد",
     type_summary:"ملخص",type_exam:"أسئلة سنوات",no_summaries:"لا توجد ملخصات أو أسئلة لهذه المادة بعد.",
     adm_titles:"الألقاب",adm_courses:"المواد",adm_quizzes:"بنك الأسئلة",adm_summaries:"بنك الملخصات",adm_posting:"من يمكنه النشر",post_allow_gold:"أصحاب الشارة الذهبية",post_allow_amb:"السفراء",post_allow_blue:"الحسابات الموثقة (الشارة الزرقاء)",post_allow_all:"جميع المستخدمين",post_user_perm:"صلاحية النشر",post_default:"افتراضي",post_allow:"سماح",post_deny:"منع",edit_course:"تعديل المادة",edit_q:"تعديل السؤال",edit_sum:"تعديل الملخص",assign_user_ph:"ابحث بالاسم أو الإيميل لإدارة اللقب",
-    title_ar:"اسم اللقب (عربي)",title_en:"اسم اللقب (إنجليزي)",title_color:"اللون",create_title:"إنشاء لقب",assign_titles:"تعيين ألقاب",
+    title_ar:"اسم اللقب (عربي)",title_en:"اسم اللقب (إنجليزي)",title_color:"اللون",create_title:"إنشاء لقب",assign_titles:"تعيين لقب",no_title:"بدون لقب",
     course_ar:"اسم المادة (عربي)",course_en:"اسم المادة (إنجليزي)",add_course:"إضافة مادة",
     q_text:"نص السؤال",q_opts:"الخيارات (من 2 إلى 6)",q_opt_ph:"الخيار {n}",q_why_wrong:"سبب الخطأ (اختياري)",q_correct:"الإجابة الصحيحة",q_explain:"تفسير الإجابة الصحيحة",add_opt:"إضافة خيار",add_q:"إضافة سؤال",
     sum_title:"عنوان الملخص / الأسئلة",sum_type:"النوع",sum_doc:"اسم الدكتور (اختياري)",sum_url:"الرابط (يبدأ بـ https://)",url_err:"يجب أن يبدأ الرابط بـ https://",add_sum:"إضافة ملخص"
@@ -1517,7 +1524,7 @@ en:{
     comments:"Comments",comment_ph:"Write a comment…",no_comments:"No comments yet.",
     share_t:"Share post",copy_link:"Copy link",link_copied:"Post link copied",native_share:"Share via device",dl_img:"Download as image",
     del_post_q:"Delete this post?",del_comm_q:"Delete this comment?",
-    empty_all:"No posts yet.",empty_following:"No posts from people you follow yet.",
+    empty_all:"No posts yet.",empty_following:"No posts from people you follow yet.",refresh:"Refresh",
     posts_tab:"Posts",profile_tab:"Profile",no_posts:"No posts yet."
   },
   lib:{
@@ -1528,7 +1535,7 @@ en:{
     submit_quiz:"Submit quiz",score:"Score: {s} / {n}",your_ans:"Your answer",correct_ans:"Correct answer",why_correct:"Why it's correct",why_wrong:"Why this option is wrong",unanswered:"Unanswered",retake:"New quiz",
     type_summary:"Summary",type_exam:"Past exams",no_summaries:"No summaries or past exams for this course yet.",
     adm_titles:"Titles",adm_courses:"Courses",adm_quizzes:"Quiz Questions",adm_summaries:"Summaries",adm_posting:"Who can post",post_allow_gold:"Gold badge holders",post_allow_amb:"Ambassadors",post_allow_blue:"Verified accounts (blue badge)",post_allow_all:"Everyone",post_user_perm:"Posting permission",post_default:"Default",post_allow:"Allow",post_deny:"Deny",edit_course:"Edit course",edit_q:"Edit question",edit_sum:"Edit summary",assign_user_ph:"Search by name or email to assign title",
-    title_ar:"Title (Arabic)",title_en:"Title (English)",title_color:"Color",create_title:"Create title",assign_titles:"Assign titles",
+    title_ar:"Title (Arabic)",title_en:"Title (English)",title_color:"Color",create_title:"Create title",assign_titles:"Assign title",no_title:"No title",
     course_ar:"Course name (Arabic)",course_en:"Course name (English)",add_course:"Add course",
     q_text:"Question text",q_opts:"Options (2 to 6)",q_opt_ph:"Option {n}",q_why_wrong:"Why wrong (optional)",q_correct:"Correct option",q_explain:"Explanation of correct answer",add_opt:"Add option",add_q:"Add question",
     sum_title:"Title",sum_type:"Type",sum_doc:"Doctor name (optional)",sum_url:"URL (must start with https://)",url_err:"URL must start with https://",add_sum:"Add summary"
@@ -1840,7 +1847,7 @@ const ask=(title,o={})=>new Promise(r=>{
 });
 
 /* ---------- State ---------- */
-let user=null,priv=null,prof=null,myPhotos=[],tab="study";
+let user=null,priv=null,prof=null,myPhotos=[],tab="home";
 const D={first:"",last:"",gender:"",college:"",collegeId:"",major:"",majorId:null,year:"",interestsBy:{},interests:[],song:"",bio:"",photos:[],photo:"",contact:"all",discoverable:true,religion:"",showReligion:false,terms:false};
 const isMod=()=>["owner","moderator"].includes(priv?.role);
 const isOwner=()=>priv?.role==="owner";
@@ -3057,14 +3064,10 @@ const renderTitlePill=id=>{
   const lbl=(L==="en"?x.en:x.ar)||x.ar||x.en||"";
   return`<span class="title-pill" style="background:${esc(x.color||"#0D9488")};color:${esc(x.textColor||"#FFFFFF")}">${esc(lbl)}</span>`;
 };
-const renderUserTitles=(u,primaryOnly=true)=>{
+const renderUserTitles=(u)=>{
   const ids=Array.isArray(u?.titleIds)?u.titleIds:(u?.primaryTitleId?[u.primaryTitleId]:[]);
-  if(!ids.length)return"";
-  if(primaryOnly){
-    const pid=u.primaryTitleId&&ids.includes(u.primaryTitleId)?u.primaryTitleId:ids[0];
-    return renderTitlePill(pid);
-  }
-  return ids.map(id=>renderTitlePill(id)).join("");
+  const pid=u?.primaryTitleId&&getTitleObj(u.primaryTitleId)?u.primaryTitleId:ids.find(id=>getTitleObj(id));
+  return pid?renderTitlePill(pid):"";
 };
 const isAmbassador=u=>(Array.isArray(u?.titleIds)&&u.titleIds.length>0)||!!u?.primaryTitleId;
 let POSTING_CFG={allowGold:true,allowAmbassadors:true,allowBlue:false,allowAll:false};
@@ -3296,7 +3299,6 @@ async function showProfile(id,opts={}){
   await Promise.all([loadCatalog(),loadInterests(),loadTitles(true),loadPostingCfg(true),loadFollowing()]);
   const cats=CATS?.categories||[];
   const canP=canUserPost(d);
-  const allTitlesHtml=renderUserTitles(d,false);
   const isFol=!isSelf&&!isPreview&&myFollowingSet.has(id);
   const intSections=[];
   for(const c of cats){
@@ -3321,8 +3323,7 @@ async function showProfile(id,opts={}){
     </div>
     <div class="prof-body">
       <div class="panel" style="margin-top:0">
-        <h1 style="margin:0;font-size:24px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">${nameWithBadge(d,20,true,{pills:true})}${renderUserTitles(d,true)}</h1>
-        ${allTitlesHtml?`<div class="chips" style="margin-top:8px">${allTitlesHtml}</div>`:""}
+        <h1 style="margin:0;font-size:24px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">${nameWithBadge(d,20,true,{pills:true})}${renderUserTitles(d)}</h1>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">
           <span class="muted sm tnum" id="fp-fcnt">${t("home.followers_cnt",{n:d.followersCount||0})}</span>
           ${!isSelf&&!isPreview?`<button type="button" class="post-follow-btn" id="fp-fol" aria-pressed="${isFol}">${isFol?t("home.following"):t("home.follow")}</button>`:""}
@@ -3375,7 +3376,7 @@ async function showProfile(id,opts={}){
       if(loadedP)return;loadedP=true;
       pPosts.innerHTML=SK;
       try{
-        const ps=await rows("posts",where("uid","==",id),orderBy("createdMs","desc"),limit(30));
+        const ps=(await rows("posts",where("uid","==",id))).sort((a,b)=>(b.createdMs||ms(b.createdAt))-(a.createdMs||ms(a.createdAt))).slice(0,30);
         await Promise.all(ps.map(async p=>{try{const ls=await getDoc(doc(db,"posts",p.id,"likes",user.uid));if(ls.exists())myLikedPosts.add(p.id)}catch{}}));
         pPosts.innerHTML=ps.length?ps.map(p=>postCardHtml(p,myLikedPosts.has(p.id))).join(""):`<div class="empty"><i>${ic("home")}</i><p>${t("home.no_posts")}</p></div>`;
         bindPostEvents(pPosts,ps,()=>{loadedP=false;bPosts.click()});
@@ -3445,7 +3446,6 @@ const postCardHtml=(p,isLiked=false)=>{
       <button type="button" class="post-act" data-pshare="${esc(p.id)}">${ic("share","sm")}<span class="tnum">${p.sharesCount||0}</span></button>
       ${canDel?`<button type="button" class="post-act" data-pdel="${esc(p.id)}" style="margin-inline-start:auto;color:var(--danger)" aria-label="${t("del")}">${ic("trash","sm")}</button>`:""}
     </div>
-    <div class="post-comments" id="pcomms-${esc(p.id)}" hidden></div>
   </article>`;
 };
 
@@ -3519,25 +3519,60 @@ function bindPostEvents(container,postsList,onRefresh){
     if(!await ask(t("home.del_post_q"),{danger:true}))return;
     try{
       await deleteDoc(doc(db,"posts",pid));
-      toast(t("saved"));onRefresh();
+      homeFeedCache.posts=null;toast(t("saved"));onRefresh();
     }catch{toast(t("save_fail"))}
   });
 
-  container.querySelectorAll("[data-pcomm]").forEach(b=>b.onclick=async()=>{
+  container.querySelectorAll("[data-pcomm]").forEach(b=>b.onclick=()=>{
     const pid=b.dataset.pcomm,p=postsList.find(x=>x.id===pid);if(!p)return;
-    const box=container.querySelector(`#pcomms-${pid}`);if(!box)return;
-    if(!box.hidden){box.hidden=true;return}
-    box.hidden=false;box.innerHTML=`<p class="muted sm">${t("busy")}</p>`;
-    const loadComments=async()=>{
+    openCommentsSheet(p,b);
+  });
+}
+
+function openCommentsSheet(p,btnEl){
+  const pid=p.id;
+  document.querySelectorAll("#comm-ov").forEach(el=>el.remove());
+  const ov=document.createElement("div");
+  ov.className="comm-ov";ov.id="comm-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+  ov.innerHTML=`<div class="comm-hd"><h2>${t("home.comments")}</h2><button type="button" class="ib ghost" id="comm-x" aria-label="${t("close")}">${ic("close")}</button></div>
+    <div class="comm-list" id="comm-list"><p class="muted sm">${t("busy")}</p></div>
+    <div class="comm-bar" id="comm-bar"><input class="comm-in" id="comm-in" maxlength="400" placeholder="${t("home.comment_ph")}" dir="auto"><button type="button" class="btn sm" id="comm-go">${t("send")}</button></div>`;
+  document.body.append(ov);
+
+  const listEl=ov.querySelector("#comm-list"),bar=ov.querySelector("#comm-bar"),cin=ov.querySelector("#comm-in"),cgo=ov.querySelector("#comm-go");
+  let closed=false,pushed=false;
+  const close=(fromPop=false)=>{
+    if(closed)return;closed=true;
+    window.removeEventListener("keydown",onKey);
+    window.removeEventListener("popstate",onPop);
+    ov.remove();
+    if(!$(".chatw"))document.body.classList.remove("kb-open");
+    if(!fromPop&&pushed&&history.state?.commOv)try{history.back()}catch{}
+  };
+  const onKey=e=>{if(e.key==="Escape"&&!$(".ov"))close()};
+  const onPop=()=>{if(!closed)close(true)};
+  window.addEventListener("keydown",onKey);
+  window.addEventListener("popstate",onPop);
+  try{history.pushState({commOv:pid},"");pushed=true}catch{}
+  ov.querySelector("#comm-x").onclick=()=>close();
+  bar.onclick=e=>{if(!e.target.closest("#comm-go"))cin.focus()};
+  cin.addEventListener("focus",()=>setTimeout(syncChatViewport,120));
+  syncChatViewport();
+
+  const updateCount=()=>{
+    if(btnEl){const sp=btnEl.querySelector("span");if(sp)sp.textContent=p.commentsCount}
+  };
+  const loadComments=async(scrollToBottom=false)=>{
+    try{
       const snap=await getDocs(query(collection(db,"posts",pid,"comments"),orderBy("createdAt","asc"),limit(50)));
+      if(closed)return;
       const comms=snap.docs.map(d=>({id:d.id,...d.data()}));
-      box.innerHTML=`${comms.length?comms.map(cm=>{
+      listEl.innerHTML=comms.length?comms.map(cm=>{
         const canD=cm.uid===user.uid||isMod();
         return`<div class="comment-item">${av({name:cm.authorName,photo:cm.authorPhoto},30)}<div class="comment-body"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><button type="button" class="link" style="min-height:0;font-size:13px" data-pf="${esc(cm.uid)}">${esc(cm.authorName||"")}</button><span class="muted sm tnum">${ago(cm.createdAt)}</span></div><p class="comment-txt" dir="auto">${esc(cm.text)}</p></div>${canD?`<button type="button" class="ib ghost sm" data-cdel="${esc(cm.id)}" aria-label="${t("del")}">${ic("trash","sm")}</button>`:""}</div>`;
-      }).join(""):`<p class="muted sm">${t("home.no_comments")}</p>`}
-      <div style="display:flex;gap:8px;margin-top:4px"><input class="fp" id="cin-${esc(pid)}" maxlength="400" placeholder="${t("home.comment_ph")}" dir="auto" style="flex:1;min-height:42px;color:var(--ink)"><button type="button" class="btn sm" id="cgo-${esc(pid)}">${t("send")}</button></div>`;
-
-      box.querySelectorAll("[data-cdel]").forEach(dbtn=>dbtn.onclick=async()=>{
+      }).join(""):`<p class="muted sm">${t("home.no_comments")}</p>`;
+      listEl.querySelectorAll("[data-pf]").forEach(el=>el.addEventListener("click",()=>close()));
+      listEl.querySelectorAll("[data-cdel]").forEach(dbtn=>dbtn.onclick=async()=>{
         if(!await ask(t("home.del_comm_q"),{danger:true}))return;
         try{
           const batch=writeBatch(db);
@@ -3545,31 +3580,33 @@ function bindPostEvents(container,postsList,onRefresh){
           batch.update(doc(db,"posts",pid),{commentsCount:increment(-1)});
           await batch.commit();
           p.commentsCount=Math.max(0,(p.commentsCount||0)-1);
-          b.querySelector("span").textContent=p.commentsCount;
+          updateCount();
           loadComments();
         }catch{toast(t("save_fail"))}
       });
+      if(scrollToBottom)requestAnimationFrame(()=>{listEl.scrollTop=listEl.scrollHeight});
+    }catch{if(!closed)listEl.innerHTML=`<p class="muted sm">${t("load_err")}</p>`}
+  };
 
-      const cin=box.querySelector(`#cin-${pid}`),cgo=box.querySelector(`#cgo-${pid}`);
-      const postComm=async()=>{
-        const txt=cin.value.trim();if(!txt)return;
-        cgo.disabled=true;
-        try{
-          const batch=writeBatch(db);
-          const cRef=doc(collection(db,"posts",pid,"comments"));
-          batch.set(cRef,{uid:user.uid,authorName:myName(),authorPhoto:prof.photo||"",authorBadges:getUserBadges(prof),text:txt,createdAt:serverTimestamp()});
-          batch.update(doc(db,"posts",pid),{commentsCount:increment(1)});
-          await batch.commit();
-          p.commentsCount=(p.commentsCount||0)+1;
-          b.querySelector("span").textContent=p.commentsCount;
-          loadComments();
-        }catch{cgo.disabled=false;toast(t("save_fail"))}
-      };
-      cgo.onclick=postComm;
-      cin.onkeydown=e=>{if(e.key==="Enter")postComm()};
-    };
-    loadComments();
-  });
+  const postComm=async()=>{
+    const txt=cin.value.trim();if(!txt)return;
+    cgo.disabled=true;
+    try{
+      const batch=writeBatch(db);
+      const cRef=doc(collection(db,"posts",pid,"comments"));
+      batch.set(cRef,{uid:user.uid,authorName:myName(),authorPhoto:prof.photo||"",authorBadges:getUserBadges(prof),text:txt,createdAt:serverTimestamp()});
+      batch.update(doc(db,"posts",pid),{commentsCount:increment(1)});
+      await batch.commit();
+      p.commentsCount=(p.commentsCount||0)+1;
+      updateCount();
+      cin.value="";
+      cgo.disabled=false;
+      await loadComments(true);
+    }catch{cgo.disabled=false;toast(t("save_fail"))}
+  };
+  cgo.onclick=postComm;
+  cin.onkeydown=e=>{if(e.key==="Enter")postComm()};
+  loadComments();
 }
 
 function openPostComposer(onPosted){
@@ -3592,20 +3629,25 @@ function openPostComposer(onPosted){
         title,body,likesCount:0,commentsCount:0,sharesCount:0,
         createdAt:serverTimestamp(),createdMs:N()
       });
-      m.remove();toast(t("saved"));onPosted();
+      homeFeedCache.posts=null;m.remove();toast(t("saved"));onPosted();
     }catch(e){console.error(e);busy(btn,false);toast(t("save_fail"))}
   };
 }
 
 let homeSubTab="all";
-views.home=async()=>{
-  await Promise.all([loadTitles(true),loadPostingCfg(true),loadFollowing()]);
+let homeFeedCache={posts:null,fetchedAt:0};
+views.home=async(forceRefresh=false)=>{
+  const needFetch=forceRefresh||!Array.isArray(homeFeedCache.posts);
+  if(needFetch){
+    await Promise.all([loadTitles(true),loadPostingCfg(true),loadFollowing()]);
+  }
   loadSeenPosts();
   const canPost=canUserPost(prof,priv);
 
   pg(`<div class="pghd">
       <h1>${t("home.title")}</h1>
       <div style="display:flex;gap:8px">
+        <button type="button" class="ib" id="hm-ref" aria-label="${t("home.refresh")}" title="${t("home.refresh")}">${ic("rewind")}</button>
         <button type="button" class="ib" id="q-match" aria-label="${t("nav.match")}" title="${t("nav.match")}">${ic("match")}</button>
         <button type="button" class="ib" id="q-conf" aria-label="${t("nav.conf")}" title="${t("nav.conf")}">${ic("conf")}</button>
       </div>
@@ -3618,31 +3660,32 @@ views.home=async()=>{
     ${canPost?`<button type="button" class="composer" id="hm-new">${ic("edit","sm")}<span>${t("home.write_post")}</span></button>`:""}
     <div id="hm-feed">${SK}</div>`);
 
+  $("#hm-ref").onclick=()=>{homeFeedCache.posts=null;views.home(true)};
   $("#q-match").onclick=()=>{tab="match";home()};
   $("#q-conf").onclick=()=>{tab="conf";home()};
-  if($("#hm-new"))$("#hm-new").onclick=()=>openPostComposer(()=>views.home());
+  if($("#hm-new"))$("#hm-new").onclick=()=>openPostComposer(()=>views.home(true));
   $("#hm-seg").onclick=e=>{
     const b=e.target.closest("[data-ht]");if(!b)return;
     homeSubTab=b.dataset.ht;
-    views.home();
+    views.home(false);
   };
+
+  if(needFetch){
+    const cutoff=N()-7*864e5;
+    const raw=await rows("posts",where("createdMs",">=",cutoff),orderBy("createdMs","desc"),limit(100));
+    homeFeedCache={posts:raw,fetchedAt:N()};
+  }
+  const raw=homeFeedCache.posts||[];
 
   let allPosts=[];
   if(homeSubTab==="following"){
-    const fIds=[...myFollowingSet];
-    if(!fIds.length){
+    if(!myFollowingSet.size){
       $("#hm-feed").innerHTML=`<div class="empty"><i>${ic("home")}</i><p>${t("home.empty_following")}</p></div>`;
       return;
     }
-    const chunks=[];
-    for(let i=0;i<fIds.length;i+=10)chunks.push(fIds.slice(i,i+10));
-    const snaps=await Promise.all(chunks.slice(0,5).map(ch=>getDocs(query(col("posts"),where("uid","in",ch),orderBy("createdMs","desc"),limit(30)))));
-    const map=new Map();
-    snaps.forEach(s=>s.docs.forEach(d=>map.set(d.id,{id:d.id,...d.data()})));
-    allPosts=[...map.values()].sort((a,b)=>(b.createdMs||ms(b.createdAt))-(a.createdMs||ms(a.createdAt)));
+    // Limitation: Following filters the cached 7-day / newest-100 feed, so followed users' posts older than that window won't appear.
+    allPosts=raw.filter(p=>myFollowingSet.has(p.uid)).sort((a,b)=>(b.createdMs||ms(b.createdAt))-(a.createdMs||ms(a.createdAt)));
   }else{
-    const cutoff=N()-7*864e5;
-    const raw=await rows("posts",where("createdMs",">=",cutoff),orderBy("createdMs","desc"),limit(100));
     const myCid=getUserColId(prof),myMid=getUserMajId(prof);
     allPosts=raw.map(p=>{
       const engagement=(p.likesCount||0)+2*(p.commentsCount||0)+3*(p.sharesCount||0);
@@ -5022,7 +5065,6 @@ let verBubbleShown=false;
 views.me=async()=>{
   await Promise.all([loadInterests(),loadTitles(true),loadPostingCfg(true),loadFollowing(),getPhotos(user.uid,prof.photo).then(p=>{myPhotos=p})]);
   const canMePost=canUserPost(prof,priv);
-  const meAllTitles=renderUserTitles(prof,false);
   const comp=completion(prof,myPhotos.length),circ=2*Math.PI*58,dashOff=circ*(1-comp.pct/100);
   const yrStr=S[L].years[(prof.year||1)-1]||"";
   const verDoc=(await getDoc(doc(db,"verification_requests",user.uid)).catch(()=>null))?.data?.()||null;
@@ -5042,8 +5084,7 @@ views.me=async()=>{
         ${av(prof,112)}
         <span class="comp-pct ${comp.pct===100?"done":""} tnum">${comp.pct===100?ic("check","sm"):""}${comp.pct}%</span>
       </div>
-      <h1 style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px"><span class="name-row-inline"><span>${esc(myName())}</span><span class="ver-wrap">${isVerified?verifiedBadges(myBadges,22,{pills:true}):verifiedBadge("outline",22)}${showBubble?`<span class="ver-bubble" id="ver-bub">${ic("bell","sm")}<span>${t("verify.verify_now")}</span></span>`:""}</span>${pointsBadge(prof.points||0,16)}</span>${renderUserTitles(prof,true)}</h1>
-      ${meAllTitles?`<div class="chips" style="justify-content:center;margin:6px 0">${meAllTitles}</div>`:""}
+      <h1 style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px"><span class="name-row-inline"><span>${esc(myName())}</span><span class="ver-wrap">${isVerified?verifiedBadges(myBadges,22,{pills:true}):verifiedBadge("outline",22)}${showBubble?`<span class="ver-bubble" id="ver-bub">${ic("bell","sm")}<span>${t("verify.verify_now")}</span></span>`:""}</span>${pointsBadge(prof.points||0,16)}</span>${renderUserTitles(prof)}</h1>
       <div class="muted">${esc(resolveColLabel(prof))} · ${esc(resolveMajLabel(prof))} · ${esc(yrStr)}</div>
       <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px">
         <span class="muted sm tnum">${t("home.followers_cnt",{n:prof.followersCount||0})}</span>
@@ -5109,7 +5150,7 @@ views.me=async()=>{
       if(loadedMeP)return;loadedMeP=true;
       pPosts.innerHTML=SK;
       try{
-        const ps=await rows("posts",where("uid","==",user.uid),orderBy("createdMs","desc"),limit(30));
+        const ps=(await rows("posts",where("uid","==",user.uid))).sort((a,b)=>(b.createdMs||ms(b.createdAt))-(a.createdMs||ms(a.createdAt))).slice(0,30);
         await Promise.all(ps.map(async p=>{try{const ls=await getDoc(doc(db,"posts",p.id,"likes",user.uid));if(ls.exists())myLikedPosts.add(p.id)}catch{}}));
         pPosts.innerHTML=`<button type="button" class="composer" id="me-new-post">${ic("edit","sm")}<span>${t("home.write_post")}</span></button>`
           +(ps.length?ps.map(p=>postCardHtml(p,myLikedPosts.has(p.id))).join(""):`<div class="empty"><i>${ic("home")}</i><p>${t("home.no_posts")}</p></div>`);
@@ -5699,17 +5740,21 @@ async function openAdminPage(sub="q"){
       $("#ul").querySelectorAll("[data-ttl]").forEach(b=>b.onclick=async()=>{
         const tu=us.find(x=>x.id===b.dataset.ttl);if(!tu)return;
         await loadTitles(true);
-        const curIds=new Set(Array.isArray(tu.titleIds)?tu.titleIds:(tu.primaryTitleId?[tu.primaryTitleId]:[]));
-        const m=modal(`<h2>${t("lib.assign_titles")}</h2><div class="chips" id="ut-c" style="margin:12px 0">${(TITLES_LIST||[]).map(tl=>`<button type="button" class="chip" data-tid="${esc(tl.id)}" aria-pressed="${curIds.has(tl.id)}" style="${curIds.has(tl.id)?`background:${esc(tl.color)};color:${esc(tl.textColor)}`:""}">${esc((L==="en"?tl.en:tl.ar)||tl.ar)}</button>`).join("")||`<p class="muted sm">—</p>`}</div><div class="row"><button type="button" class="btn" id="ut-ok">${t("save")}</button></div>`);
+        let selId=(tu.primaryTitleId&&getTitleObj(tu.primaryTitleId))?tu.primaryTitleId:((Array.isArray(tu.titleIds)?tu.titleIds:[]).find(id=>getTitleObj(id))||"");
+        const m=modal(`<h2>${t("lib.assign_titles")}</h2><div class="chips" id="ut-c" style="margin:12px 0"><button type="button" class="chip" data-tid="" aria-pressed="${!selId}">${t("lib.no_title")}</button>${(TITLES_LIST||[]).map(tl=>`<button type="button" class="chip" data-tid="${esc(tl.id)}" aria-pressed="${selId===tl.id}" style="${selId===tl.id?`background:${esc(tl.color)};color:${esc(tl.textColor)}`:""}">${esc((L==="en"?tl.en:tl.ar)||tl.ar)}</button>`).join("")}</div><div class="row"><button type="button" class="btn" id="ut-ok">${t("save")}</button></div>`);
         m.querySelector("#ut-c").onclick=e=>{
           const btn=e.target.closest("[data-tid]");if(!btn)return;
-          const tid=btn.dataset.tid,tl=getTitleObj(tid);
-          if(curIds.has(tid)){curIds.delete(tid);btn.setAttribute("aria-pressed","false");btn.style.background="";btn.style.color=""}
-          else{curIds.add(tid);btn.setAttribute("aria-pressed","true");if(tl){btn.style.background=tl.color;btn.style.color=tl.textColor}}
+          selId=btn.dataset.tid||"";
+          m.querySelectorAll("#ut-c [data-tid]").forEach(el=>{
+            const tid=el.dataset.tid,on=tid===selId,tl=tid?getTitleObj(tid):null;
+            el.setAttribute("aria-pressed",on);
+            el.style.background=(on&&tl)?tl.color:"";
+            el.style.color=(on&&tl)?tl.textColor:"";
+          });
         };
         m.querySelector("#ut-ok").onclick=async()=>{
-          const arr=[...curIds];
-          await updateDoc(doc(db,"users",tu.id),{titleIds:arr,primaryTitleId:arr[0]||""});
+          const arr=selId?[selId]:[];
+          await updateDoc(doc(db,"users",tu.id),{titleIds:arr,primaryTitleId:selId});
           audit("titles_assign",tu.id,{titleIds:arr});
           m.remove();toast(t("saved"));openAdminPage("u");
         };
@@ -5799,22 +5844,26 @@ async function openAdminPage(sub="q"){
       const filtered=usT.filter(x=>{const p=emT[x.id]||{};return!q||(x.first+" "+x.last).toLowerCase().includes(q)||(p.email||"").toLowerCase().includes(q)}).slice(0,25);
       $("#tl-ul").innerHTML=filtered.map(x=>{
         const p=emT[x.id]||{};
-        return`<div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div style="min-width:0;flex:1"><b>${esc((x.first||"")+" "+(x.last||""))}</b><div class="muted sm clamp1" dir="ltr">${esc(p.email||"")}</div><div class="chips" style="margin-top:4px">${renderUserTitles(x,false)}</div></div><button type="button" class="btn sm sec" data-tassign="${x.id}">${t("lib.assign_titles")}</button></div>`;
+        return`<div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div style="min-width:0;flex:1"><b>${esc((x.first||"")+" "+(x.last||""))}</b><div class="muted sm clamp1" dir="ltr">${esc(p.email||"")}</div><div class="chips" style="margin-top:4px">${renderUserTitles(x)}</div></div><button type="button" class="btn sm sec" data-tassign="${x.id}">${t("lib.assign_titles")}</button></div>`;
       }).join("");
       $("#tl-ul").querySelectorAll("[data-tassign]").forEach(b=>b.onclick=()=>{
         const tu=usT.find(x=>x.id===b.dataset.tassign);if(!tu)return;
-        const curIds=new Set(Array.isArray(tu.titleIds)?tu.titleIds:(tu.primaryTitleId?[tu.primaryTitleId]:[]));
-        const m=modal(`<h2>${t("lib.assign_titles")}</h2><div class="chips" id="ut-c2" style="margin:12px 0">${list.map(tl=>`<button type="button" class="chip" data-tid="${esc(tl.id)}" aria-pressed="${curIds.has(tl.id)}" style="${curIds.has(tl.id)?`background:${esc(tl.color)};color:${esc(tl.textColor)}`:""}">${esc((L==="en"?tl.en:tl.ar)||tl.ar)}</button>`).join("")||`<p class="muted sm">—</p>`}</div><div class="row"><button type="button" class="btn" id="ut-ok2">${t("save")}</button></div>`);
+        let selId=(tu.primaryTitleId&&list.some(y=>y.id===tu.primaryTitleId))?tu.primaryTitleId:((Array.isArray(tu.titleIds)?tu.titleIds:[]).find(id=>list.some(y=>y.id===id))||"");
+        const m=modal(`<h2>${t("lib.assign_titles")}</h2><div class="chips" id="ut-c2" style="margin:12px 0"><button type="button" class="chip" data-tid="" aria-pressed="${!selId}">${t("lib.no_title")}</button>${list.map(tl=>`<button type="button" class="chip" data-tid="${esc(tl.id)}" aria-pressed="${selId===tl.id}" style="${selId===tl.id?`background:${esc(tl.color)};color:${esc(tl.textColor)}`:""}">${esc((L==="en"?tl.en:tl.ar)||tl.ar)}</button>`).join("")}</div><div class="row"><button type="button" class="btn" id="ut-ok2">${t("save")}</button></div>`);
         m.querySelector("#ut-c2").onclick=e=>{
           const btn=e.target.closest("[data-tid]");if(!btn)return;
-          const tid=btn.dataset.tid,tl=list.find(y=>y.id===tid);
-          if(curIds.has(tid)){curIds.delete(tid);btn.setAttribute("aria-pressed","false");btn.style.background="";btn.style.color=""}
-          else{curIds.add(tid);btn.setAttribute("aria-pressed","true");if(tl){btn.style.background=tl.color;btn.style.color=tl.textColor}}
+          selId=btn.dataset.tid||"";
+          m.querySelectorAll("#ut-c2 [data-tid]").forEach(el=>{
+            const tid=el.dataset.tid,on=tid===selId,tl=tid?list.find(y=>y.id===tid):null;
+            el.setAttribute("aria-pressed",on);
+            el.style.background=(on&&tl)?tl.color:"";
+            el.style.color=(on&&tl)?tl.textColor:"";
+          });
         };
         m.querySelector("#ut-ok2").onclick=async()=>{
-          const arr=[...curIds];
-          await updateDoc(doc(db,"users",tu.id),{titleIds:arr,primaryTitleId:arr[0]||""});
-          tu.titleIds=arr;tu.primaryTitleId=arr[0]||"";
+          const arr=selId?[selId]:[];
+          await updateDoc(doc(db,"users",tu.id),{titleIds:arr,primaryTitleId:selId});
+          tu.titleIds=arr;tu.primaryTitleId=selId;
           audit("titles_assign",tu.id,{titleIds:arr});
           m.remove();toast(t("saved"));drawTitleUsers();
         };
@@ -6676,7 +6725,7 @@ async function boot(u){
         priv.notices.forEach(n=>{const k=map[n.t];if(k)toast(t(k)+(n.note?": "+n.note:""))});
         updateDoc(doc(db,"users_private",u.uid),{notices:[]}).catch(()=>{});
       }
-      try{const qp=new URLSearchParams(location.search).get("post");const savedTab=sessionStorage.getItem("activeTab");if(qp)tab="home";else if(savedTab&&views[savedTab])tab=savedTab;else tab="study"}catch{tab="study"}
+      try{const qp=new URLSearchParams(location.search).get("post");if(qp)tab="home";else tab="home"}catch{tab="home"}
       home();
       // Legacy bio prompt (once per user if missing bio >=20 chars)
       if((!prof.bio||prof.bio.trim().length<20)&&!localStorage.getItem("bio_prompted_"+u.uid)){
@@ -6729,7 +6778,7 @@ onAuthStateChanged(auth,u=>{
 
 const isTouchOrMobile=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
 function syncChatViewport(){
-  const cw=$(".chatw");
+  const cw=$("#comm-ov")||$(".chatw");
   if(!cw||!isTouchOrMobile()||!window.visualViewport)return;
   const vv=window.visualViewport;
   cw.style.top=vv.offsetTop+"px";
@@ -6737,7 +6786,7 @@ function syncChatViewport(){
   const kb=vv.height<window.innerHeight*0.85;
   document.body.classList.toggle("kb-open",kb);
   if(kb){
-    const msEl=$("#ms");
+    const msEl=cw.id==="comm-ov"?$("#comm-list"):$("#ms");
     if(msEl)requestAnimationFrame(()=>{msEl.scrollTop=msEl.scrollHeight});
   }
 }
