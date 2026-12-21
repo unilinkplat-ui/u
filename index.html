@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -277,7 +277,13 @@ textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0
 .seg .ind{position:absolute;top:3px;bottom:3px;inset-inline-start:3px;width:calc(50% - 3px);background:var(--card);border:1px solid var(--line);border-radius:var(--r-full);transition:transform .28s var(--ease)}
 .seg.n .ind{transform:translateX(100%)}
 [dir=rtl] .seg.n .ind{transform:translateX(-100%)}
-.seg button{position:relative;min-height:36px;padding:0 12px;border:0;background:none;font-size:13px;font-weight:600;color:var(--ink-3);z-index:1;white-space:nowrap}
+.seg.seg3{grid-template-columns:1fr 1fr 1fr}
+.seg.seg3 .ind{width:calc((100% - 6px) / 3)}
+.seg.seg3.s1 .ind{transform:translateX(100%)}
+.seg.seg3.s2 .ind{transform:translateX(200%)}
+[dir=rtl] .seg.seg3.s1 .ind{transform:translateX(-100%)}
+[dir=rtl] .seg.seg3.s2 .ind{transform:translateX(-200%)}
+.seg button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 10px;border:0;background:none;font-size:13px;font-weight:600;color:var(--ink-3);z-index:1;white-space:nowrap}
 .seg button[aria-selected=true]{color:var(--ink)}
 
 .sw{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
@@ -512,8 +518,8 @@ body.kb-open .chatw.chatw-fixed .comp-wrap,body.kb-open .chatw.chatw-fixed .comp
 
 /* 15) Floating Pill Bottom Navigation (5 icons) */
 nav{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin-inline:auto;width:auto;max-width:540px;height:62px;padding:6px;display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh-float);z-index:40;overflow:visible;transition:transform .18s var(--ease),opacity .18s}
-nav button{position:relative;flex:1;min-width:48px;height:48px;border:0;background:none;border-radius:var(--r-full);color:var(--ink-3);display:grid;place-items:center;overflow:visible;transition:transform .12s var(--ease),color .18s,background-color .18s}
-nav button[aria-current=page]{width:48px;flex:0 0 48px;margin-inline:auto;border-radius:50%}
+nav button{position:relative;flex:1;min-width:44px;height:46px;border:0;background:none;border-radius:var(--r-full);color:var(--ink-3);display:grid;place-items:center;overflow:visible;transition:transform .12s var(--ease),color .18s,background-color .18s}
+nav button[aria-current=page]{width:46px;flex:0 0 46px;margin-inline:auto;border-radius:50%}
 nav button:active{transform:scale(.9)}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--primary);background:var(--primary-soft)}
@@ -564,6 +570,7 @@ nav button[aria-current=page] svg{animation:navPop .22s var(--ease)}
 
 /* Full-screen Match & Profile Page */
 .match-wrap.fs{height:calc(100dvh - 82px - env(safe-area-inset-bottom));padding:10px 12px 8px}
+.match-wrap.fs.in-cm{height:calc(100dvh - 208px - env(safe-area-inset-bottom));min-height:430px;padding:4px 0 8px}
 .mcard-flt-btn{position:absolute;top:16px;inset-inline-end:14px;z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:var(--scrim-glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--scrim-ink);display:grid;place-items:center}
 .mcard-arrow{pointer-events:auto;width:58px;height:58px;border-radius:50%;border:0;background:#FFFFFF;color:#121826;box-shadow:var(--sh-float);display:grid;place-items:center;backdrop-filter:none;-webkit-backdrop-filter:none}
 .mcard-arrow svg{width:26px;height:26px}
@@ -726,6 +733,110 @@ body.kb-open .comm-ov .comm-bar{padding-bottom:8px}
 .pal-dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .pal-dot[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.12)}
 
+
+/* ===== Parts B, C, D: AI Study Tools, Lecture Cards, Flashcards, Podcast & Recorder ===== */
+.st-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.st-subj-dd{min-width:160px;max-width:65%;height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;outline:0}
+.st-subj-dd:focus{border-color:var(--primary)}
+.st-quota-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--link);font-size:12px;font-weight:700;white-space:nowrap}
+.st-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.st-mini-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:start;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.st-mini-card:hover{background:var(--bg-2)}
+.st-mini-card.accent{background:var(--accent-soft);border-color:transparent}
+.st-mini-card .big-n{font-size:24px;font-weight:700;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
+.st-mini-card.accent .big-n{color:var(--accent)}
+.st-add-box{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.st-add-box h3{margin:0;font-size:15px}
+.st-add-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.st-add-actions{grid-template-columns:repeat(4,1fr)}}
+.st-src-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-size:13px;font-weight:600;text-align:center;line-height:1.25;position:relative}
+.st-src-btn:hover{background:var(--bg-3)}
+.st-src-btn.rec{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.beta-badge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;line-height:1.3;margin-inline-start:3px}
+.lec-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;display:flex;flex-direction:column;gap:10px}
+.lec-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lec-title{font-size:16px;font-weight:700;margin:0;line-height:1.35}
+.lec-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--ink-3)}
+.lec-subj-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--link);font-weight:600;font-size:11.5px}
+.lec-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:480px){.lec-acts{grid-template-columns:repeat(4,1fr)}}
+.lec-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-size:13px;font-weight:600}
+.lec-btn.ready{border-color:var(--primary);background:var(--primary-soft);color:var(--link)}
+.lec-btn:disabled{opacity:.5;cursor:wait}
+/* Flashcards 5 types */
+.fc-wrap{perspective:1000px;margin:12px 0}
+.fc-card{min-height:220px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;cursor:pointer;transition:transform .18s var(--ease),border-color .18s}
+.fc-card:active{transform:scale(.98)}
+.fc-badge{display:inline-flex;align-items:center;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.fc-mcq{border-color:#7C3AED}.fc-mcq .fc-badge{background:#7C3AED}
+.fc-qa{border-color:#DC2626}.fc-qa .fc-badge{background:#DC2626}
+.fc-explain{border-color:#2563EB}.fc-explain .fc-badge{background:#2563EB}
+.fc-summary{border-color:#16A34A}.fc-summary .fc-badge{background:#16A34A}
+.fc-list{border-color:#EA580C}.fc-list .fc-badge{background:#EA580C}
+.fc-body{font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.fc-side-lbl{font-size:11.5px;color:var(--ink-3);text-align:center}
+.fc-srs-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+/* Podcast */
+.pod-box{background:var(--bg-2);border-radius:12px;padding:12px;margin:10px 0}
+.pod-prog{width:100%;height:6px;border-radius:6px;background:var(--bg-3);overflow:hidden;margin:10px 0}
+.pod-prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.pod-line{padding:8px 10px;border-radius:10px;margin:6px 0;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.55}
+.pod-line.active{border-color:var(--accent);background:var(--accent-soft)}
+.pod-line b{font-size:12px;color:var(--primary);display:block;margin-bottom:2px}
+/* Recorder */
+.rec-timer{font-size:36px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--danger);margin:12px 0}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--danger);margin-inline-end:6px;animation:pulseAdd 1s infinite}
+.rec-dot.paused{animation:none;background:var(--warn)}
+.pending-rec{background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:12px;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+
+
+/* ---------- PARTS E, F, G: Lab, Summaries, Challenges, Plans & CliQ ---------- */
+.lab-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.lab-stat-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}
+.lab-stat-box .big{font-size:26px;font-weight:800;color:var(--brand,#0F2D5E);line-height:1.2}
+.lab-stat-box .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.bar-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:110px;padding:12px 8px 6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar-fill{width:100%;max-width:26px;min-height:4px;background:linear-gradient(180deg,#F26B21,#0F2D5E);border-radius:6px 6px 2px 2px;transition:height .25s ease}
+.bar-lbl{font-size:10px;color:var(--muted);white-space:nowrap}
+.bar-val{font-size:10px;font-weight:700;color:var(--ink)}
+.sum-peer-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.sum-peer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sum-peer-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.sum-peer-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chal-card-msg{background:var(--card);border:1.5px solid #0F2D5E;border-radius:12px;padding:12px;max-width:260px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(15,45,94,.08)}
+.chal-card-msg .chal-hd{display:flex;align-items:center;gap:6px;font-weight:800;color:#0F2D5E;font-size:14px}
+.chal-card-msg .chal-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.chal-card-msg .chal-btn{background:#F26B21;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;text-align:center}
+.chal-cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.chal-cmp-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.chal-cmp-box.win{border-color:#F26B21;background:rgba(242,107,33,.06)}
+.chal-cmp-box .sc{font-size:28px;font-weight:800;color:#0F2D5E}
+.full-prof-ov{position:fixed;inset:0;z-index:1200;background:var(--bg);overflow-y:auto;padding:16px 16px 40px;display:flex;flex-direction:column;align-items:center}
+.full-prof-hd{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.full-prof-body{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.plan-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.plan-card{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative}
+.plan-card.active{border-color:#0F2D5E;box-shadow:0 4px 14px rgba(15,45,94,.08)}
+.plan-card.pop{border-color:#F26B21}
+.plan-card .pl-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan-card .pl-price{font-size:22px;font-weight:800;color:#0F2D5E}
+.plan-card ul{margin:0;padding:0 18px;font-size:13px;color:var(--ink);line-height:1.7}
+.plan-toggle{display:flex;gap:6px;background:var(--bg-2);padding:4px;border-radius:12px;margin:10px 0}
+.plan-toggle button{flex:1;border:0;background:transparent;padding:8px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--muted)}
+.plan-toggle button.on{background:#0F2D5E;color:#fff}
+.cliq-box{background:rgba(15,45,94,.04);border:1px dashed #0F2D5E;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.cliq-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.exp-banner{background:rgba(242,107,33,.12);border:1px solid #F26B21;color:#7a3106;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px}
+.upgrade-pill-btn{background:#F26B21;color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.quiz-item-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.quiz-item-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.quiz-item-actions{display:flex;flex-wrap:wrap;gap:6px}
+.weak-item{background:rgba(220,38,38,.05);border:1px solid rgba(220,38,38,.2);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
+.chal-invite-card{background:var(--card);border:1.5px solid #0F2D5E;border-radius:12px;padding:18px;text-align:center;max-width:420px;width:100%;margin:12px auto;box-shadow:0 6px 24px rgba(15,45,94,.08)}
+.adm-plan-req{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.adm-rcpt-img{max-width:140px;max-height:140px;border-radius:10px;border:1px solid var(--bd);cursor:zoom-in;object-fit:cover}
+
 </style>
 </head>
 <body>
@@ -812,6 +923,8 @@ body.kb-open .comm-ov .comm-bar{padding-bottom:8px}
   <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 7v6M9 10l3-3 3 3"/></symbol>
   <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h14v17H6.5a2.5 2.5 0 00-2.5 2.5zM8 7h8M8 11h6"/></symbol>
   <symbol id="i-library-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 2a2.5 2.5 0 00-2.5 2.5v15A2.5 2.5 0 006 22h14a1 1 0 001-1V3a1 1 0 00-1-1H6zm2 4h8a1 1 0 110 2H8a1 1 0 110-2zm0 4h6a1 1 0 110 2H8a1 1 0 110-2zM6 17.5h13V20H6a1 1 0 010-2.5z"/></symbol>
+  <symbol id="i-community" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="3.6"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.5a3.6 3.6 0 010 7"/></symbol>
+  <symbol id="i-community-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9 11.4a4.2 4.2 0 100-8.4 4.2 4.2 0 000 8.4zM2 19.6c.5-3.4 3.4-5.2 7-5.2s6.5 1.8 7 5.2a1.2 1.2 0 01-1.2 1.4H3.2A1.2 1.2 0 012 19.6zM16.1 11.2a3.7 3.7 0 00-.3-7.4 4.9 4.9 0 010 7.4zm2.4 3.4c2 .6 3.3 2 3.5 4.8a1 1 0 01-1 1.2h-3.1c.2-2.2-.6-4.2-2.1-5.5.9-.5 1.8-.6 2.7-.5z"/></symbol>
   <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8v.5z"/></symbol>
 </svg>
 <div id="offline" hidden></div>
@@ -826,7 +939,7 @@ ar:{
   lang_btn:"EN",lang_label:"English",ar_name:"العربية",en_name:"English",
   ok:"تأكيد",cancel:"إلغاء",save:"حفظ",saved:"تم",close:"إغلاق",back:"رجوع",next:"التالي",skip:"تخطّى",done:"تم",retry:"إعادة المحاولة",apply:"تطبيق",reset:"إعادة ضبط",add:"أضف",del:"حذف",edit:"تعديل",search:"بحث",send:"إرسال",publish:"نشر",report:"إبلاغ",block:"حظر",unblock:"إلغاء الحظر",yes:"نعم",no:"لا",all:"الكل",none:"بدون",soon:"قريباً",busy:"جاري…",
   offline:"لا يوجد اتصال بالإنترنت",save_fail:"تعذر الحفظ. يرجى المحاولة مجدداً",load_err:"تعذر التحميل. يرجى المحاولة مجدداً.",req:"هذا الحقل مطلوب",just_now:"الآن",mins_ago:"قبل {n} د",hrs_ago:"قبل {n} س",days_ago:"قبل {n} يوم",today:"اليوم",yesterday:"أمس",
-  nav:{home:"الرئيسية",study:"الدراسة",library:"المكتبة",match:"المواءمة",msgs:"الرسائل",conf:"الصراحة",me:"أنا"},
+  nav:{home:"الرئيسية",study:"الدراسة",library:"المكتبة",community:"المجتمع",match:"المواءمة",msgs:"الرسائل",conf:"الصراحة",me:"أنا"},
   auth:{
     welcome_title:"أهلاً بك",
     agree_tpl:"بمتابعتك أنت بتوافق على {a} و{b}.",
@@ -1167,8 +1280,99 @@ ar:{
     share_t:"مشاركة المنشور",copy_link:"نسخ الرابط",link_copied:"تم نسخ رابط المنشور",native_share:"مشاركة عبر الجهاز",dl_img:"تنزيل كصورة",
     del_post_q:"حذف هذا المنشور؟",del_comm_q:"حذف هذا التعليق؟",
     empty_all:"لا توجد منشورات بعد.",empty_following:"لا توجد منشورات من الأشخاص الذين تتابعهم.",refresh:"تحديث",
-    posts_tab:"المنشورات",profile_tab:"الملف الشخصي",no_posts:"لا توجد منشورات بعد."
+    posts_tab:"المنشورات",profile_tab:"الملف الشخصي",no_posts:"لا توجد منشورات بعد.",
+    coming_title:"أدوات الدراسة قادمة قريباً",coming_sub:"نجهّز لك هذه الصفحة بأدوات الدراسة وبطاقات المحاضرات. يمكنك الآن زيارة تبويب المجتمع للمنشورات والمواءمة والصراحة."
   },
+  ai:{
+    not_configured:"رابط الوسيط غير مضبوط بعد. شغّل Worker وأضف الرابط في AI_PROXY_URL.",
+    busy:"الخدمة مشغولة، جرّب بعد قليل",
+    limit_text:"وصلت للحد اليومي لإجراءات الذكاء الاصطناعي.",
+    limit_podcast:"وصلت للحد الأسبوعي للبودكاست في خطتك.",
+    limit_transcribe:"تجاوزت الدقائق اليومية للتفريغ الصوتي.",
+    unauth:"انتهت جلستك، أعد تسجيل الدخول.",
+    youtube_fail:"تعذر جلب نص الفيديو. ألصق النص بنفسك.",
+    quota_left:"المتبقي اليوم: {n}",
+    plan_lbl:"الخطة: {p}",
+    plans:{free:"مجانية",bronze:"برونز",silver:"سيلفر",gold:"جولد",platinum:"بلاتينيوم"},
+    regen_confirm:"إعادة التوليد تُحسب من حدك. متابعة؟",
+    regen:"إعادة توليد"
+  },
+  tools:{
+    all_subjects:"جميع المواد",
+    add_lecture:"أضف محاضرة",
+    paste_text:"لصق نص",
+    upload_pdf:"رفع PDF",
+    upload_pptx:"رفع سلايدات",
+    record_audio:"سجّل محاضرة",
+    beta:"تجريبي",
+    subj_lbl:"المادة",
+    subj_ph:"اختر مادة أو اكتب اسماً جديداً",
+    title_lbl:"عنوان المحاضرة",
+    title_ph:"مثال: محاضرة 1 — مقدمة",
+    text_lbl:"نص المحاضرة",
+    text_ph:"ألصق نص المحاضرة هنا…",
+    save_lecture:"حفظ المحاضرة",
+    extracting:"جاري استخراج النص…",
+    extract_fail:"تعذر استخراج النص من الملف. جرّب لصق النص.",
+    pptx_empty:"لم يتم العثور على نص داخل السلايدات.",
+    need_fields:"اكتب عنوان المحاضرة والمادة والنص",
+    no_lectures:"لا توجد محاضرات بعد. أضف أول محاضرة لتبدأ!",
+    del_lecture_q:"حذف هذه المحاضرة وكل محتواها المحلي؟",
+    b_summary:"الزبدة",
+    b_cards:"بطاقات",
+    b_questions:"أسئلة",
+    b_podcast:"بودكاست",
+    generating:"جاري التوليد…",
+    today_review:"مراجعة اليوم",
+    due_cards:"{n} بطاقة مستحقة",
+    all_caught_up:"لا بطاقات مستحقة الآن",
+    cant_start:"مش قادر أبدأ",
+    cant_start_sub:"مهمة سريعة بدقيقتين",
+    mini_task_t:"مهمة دقيقتين",
+    mini_task_done:"أنجزتها! أحسنت 👏",
+    mini_task_empty:"أضف محاضرة واحدة أولاً لنقترح لك مهمة سريعة.",
+    mark_done:"أنجزتها",
+    flip_hint:"اضغط لقلب البطاقة",
+    front:"السؤال / الوجه",
+    back_side:"الجواب / الظهر",
+    srs_hard:"صعب",
+    srs_good:"جيد",
+    srs_easy:"سهل",
+    fc_types:{mcq:"اختيار من متعدد",qa:"سؤال وجواب",explain:"شرح",summary:"تلخيص",list:"نقاط وقوائم"},
+    q_answer:"الإجابة",
+    q_show:"إظهار الإجابة",
+    pod_play:"تشغيل",
+    pod_pause:"إيقاف مؤقت",
+    pod_stop:"إيقاف",
+    pod_speed:"السرعة",
+    pod_host:"المقدّم",
+    pod_expert:"الخبير",
+    pod_no_ar_voice:"لا يوجد صوت عربي على جهازك حالياً. سيُستخدم الصوت الافتراضي أو يمكنك قراءة الحوار أدناه.",
+    pod_limit_note:"المتبقي من البودكاست هذا الأسبوع: {n}",
+    saved_local:"تم الحفظ على جهازك",
+    pending_recs:"تسجيلات بانتظار التفريغ",
+    retry_transcribe:"إعادة التفريغ",
+    no_cards_type:"لا توجد بطاقات من هذا النوع."
+  },
+  rec:{
+    title:"تسجيل محاضرة",
+    beta:"تجريبي",
+    start:"بدء التسجيل",
+    pause:"إيقاف مؤقت",
+    resume:"استكمال",
+    finish:"إنهاء وتفريغ",
+    remaining:"المتبقي اليوم: {n} د",
+    wake_note:"أبقِ الشاشة مفتوحة أثناء التسجيل لضمان عدم توقفه.",
+    mic_denied:"تم رفض إذن الميكروفون. فعّله من إعدادات المتصفح.",
+    not_supported:"التسجيل الصوتي غير مدعوم على هذا المتصفح.",
+    transcribing:"جاري حفظ الصوت وتحويله لنص…",
+    saved_fallback:"تعذر التفريغ الآن، لكن الصوت محفوظ على جهازك ويمكنك إعادة المحاولة.",
+    too_short:"التسجيل قصير جداً.",
+    limit_reached:"انتهت الدقائق اليومية المتاحة للتفريغ.",
+    default_title:"محاضرة مسجّلة",
+    default_subj:"تسجيلات"
+  },
+  community:{title:"المجتمع",posts:"المنشورات",match:"المواءمة",conf:"الصراحة"},
   lib:{
     title:"المكتبة",quizzes:"الاختبارات",summaries:"بنك الملخصات",
     choose_col:"اختر الكلية",choose_maj:"اختر التخصص",choose_course:"اختر المادة",
@@ -1181,13 +1385,183 @@ ar:{
     course_ar:"اسم المادة (عربي)",course_en:"اسم المادة (إنجليزي)",add_course:"إضافة مادة",
     q_text:"نص السؤال",q_opts:"الخيارات (من 2 إلى 6)",q_opt_ph:"الخيار {n}",q_why_wrong:"سبب الخطأ (اختياري)",q_correct:"الإجابة الصحيحة",q_explain:"تفسير الإجابة الصحيحة",add_opt:"إضافة خيار",add_q:"إضافة سؤال",
     sum_title:"عنوان الملخص / الأسئلة",sum_type:"النوع",sum_doc:"اسم الدكتور (اختياري)",sum_url:"الرابط (يبدأ بـ https://)",url_err:"يجب أن يبدأ الرابط بـ https://",add_sum:"إضافة ملخص"
+  },
+  lab:{
+    tab:"المختبر",
+    new_quiz:"إنشاء اختبار",
+    my_quizzes:"اختباراتي",
+    stats:"الإحصائيات",
+    src_pdf:"ملف PDF",
+    src_text:"نص",
+    src_yt:"رابط يوتيوب",
+    title_ph:"عنوان الاختبار (مثال: أساسيات الخوارزميات)",
+    subj_ph:"المادة (مثال: هياكل البيانات)",
+    text_ph:"ألصق نص المحاضرة أو الملخص هنا...",
+    yt_ph:"https://www.youtube.com/watch?v=...",
+    yt_fallback:"تعذّر جلب تفريغ الفيديو. ألصق النص بنفسك أدناه.",
+    pick_pdf:"اختر ملف PDF",
+    pdf_loaded:"تم استخراج النص ({n} حرف)",
+    pdf_err:"تعذّر قراءة ملف PDF",
+    count:"عدد الأسئلة (الحد الأقصى لخطتك: {m})",
+    diff:"الصعوبة",
+    diff_easy:"سهل",
+    diff_medium:"متوسط",
+    diff_hard:"صعب",
+    qtype:"نوع الأسئلة",
+    type_mcq:"اختيار من متعدد",
+    type_tf:"صح / خطأ",
+    type_mixed:"مختلط",
+    qlang:"لغة الأسئلة",
+    generate:"توليد الاختبار",
+    generating:"جاري توليد الأسئلة...",
+    need_text:"أضف نصاً أو ملف PDF أو رابط يوتيوب أولاً",
+    no_quizzes:"لا توجد اختبارات محفوظة بعد. أنشئ أول اختبار من الأعلى.",
+    start:"ابدأ",
+    challenge_friend:"اختبر مع صديق",
+    delete_q:"حذف الاختبار",
+    deleted:"تم حذف الاختبار",
+    questions_cnt:"{n} سؤال",
+    last_score:"آخر نتيجة: {s}/{n}",
+    submit:"إنهاء الاختبار",
+    result_t:"النتيجة: {s} من {n}",
+    pct:"الدقة: {p}%",
+    wrong_review:"مراجعة الأخطاء",
+    all_correct:"إجاباتك كلها صحيحة!",
+    your_ans:"إجابتك",
+    correct_ans:"الإجابة الصحيحة",
+    unanswered:"بدون إجابة",
+    explanation:"الشرح",
+    retake:"إعادة الاختبار",
+    back_lab:"رجوع للمختبر",
+    overall_acc:"الدقة الكلية",
+    total_attempts:"المحاولات",
+    weak_points:"نقاط الضعف",
+    no_weak:"لا توجد أخطاء مسجّلة حتى الآن.",
+    last_7:"نشاط آخر 7 أيام",
+    no_attempts:"أكمل اختباراً لتظهر إحصائياتك هنا.",
+    gen_fail:"تعذّر توليد الأسئلة. حاول مرة أخرى.",
+    gen_done:"تم إنشاء الاختبار وحفظه على جهازك"
+  },
+  sum:{
+    tab:"الملخصات",
+    upload:"رفع ملخص",
+    search_ph:"ابحث بالمادة أو اسم الدكتور...",
+    all_subj:"كل المواد",
+    subject:"اسم المادة",
+    doctor:"اسم الدكتور (اختياري)",
+    scope:"نطاق الملخص",
+    scope_chapter:"فصل محدد",
+    scope_full:"كامل المادة",
+    chapter_no:"رقم الفصل",
+    chapter_lbl:"فصل {n}",
+    full_lbl:"كامل المادة",
+    url:"رابط الملخص",
+    url_ph:"https://drive.google.com/...",
+    domain_err:"هذا النطاق غير مسموح. استخدم Google Drive أو Docs أو Dropbox أو OneDrive أو Notion أو Canva أو GitHub أو MediaFire أو Box.",
+    open_link:"فتح الملخص",
+    report:"إبلاغ",
+    report_confirm:"الإبلاغ عن هذا الملخص لمراجعته من الإدارة؟",
+    reported:"تم إرسال البلاغ",
+    added:"تم نشر الملخص لطلاب تخصصك",
+    empty:"لا توجد ملخصات منشورة في تخصصك بعد.",
+    by:"بواسطة {n}",
+    adm_reports:"بلاغات: {n}",
+    adm_ban:"حظر الناشر",
+    adm_empty:"لا توجد ملخصات."
+  },
+  chal:{
+    pick_title:"اختبر مع صديق",
+    pick_sub:"طلاب نفس التخصص فقط",
+    search_ph:"ابحث بالاسم...",
+    no_peers:"لا يوجد طلاب متاحون في تخصصك حالياً.",
+    send_btn:"أرسل الاختبار",
+    sent:"تم إرسال التحدي في المحادثة",
+    copy_invite:"انسخ رابط الدعوة",
+    invite_copied:"تم نسخ رابط الدعوة",
+    card_title:"تحدي اختبار",
+    card_meta:"{s} · {n} سؤال · {d}",
+    start_btn:"ابدأ",
+    expired:"انتهت صلاحية هذا التحدي.",
+    not_found:"التحدي غير موجود أو انتهت صلاحيته.",
+    invite_title:"دعوة تحدي اختبار",
+    invite_from:"دعاك {n} لحل اختبار",
+    signin_to_start:"سجّل دخولك بجوجل للبدء",
+    compare_title:"نتيجة التحدي",
+    you:"أنت",
+    friend:"صديقك",
+    waiting_friend:"بانتظار حل صديقك للاختبار",
+    winner_you:"أداء متقدم!",
+    winner_friend:"سبقك هذه المرة!",
+    winner_tie:"تعادل رائع!",
+    major_lbl:"التخصص",
+    year_lbl:"السنة",
+    score_lbl:"النقاط",
+    from_card:"أرسلك {n} تحدياً جديداً"
+  },
+  plans:{
+    title:"الخطط والترقية",
+    upgrade_now:"ترقية الآن",
+    upgrade_short:"ترقية",
+    monthly:"شهري",
+    semester:"فصلي (4 أشهر)",
+    current:"خطتك الحالية",
+    choose:"متابعة للدفع",
+    per_mo:"د.أ / شهر",
+    per_sem:"د.أ / 4 أشهر",
+    free_lbl:"مجاني",
+    names:{free:"مجانية",bronze:"برونز",silver:"سيلفر",gold:"جولد",platinum:"بلاتينوم"},
+    feat_text:"{n} طلب ذكاء اصطناعي / يوم",
+    feat_pod:"{n} بودكاست / أسبوع",
+    feat_tr:"{n} دقيقة تفريغ / يوم",
+    feat_q:"حتى {n} سؤال لكل اختبار",
+    exp_soon:"تنتهي خطتك خلال {n} يوم",
+    exp_today:"تنتهي خطتك اليوم",
+    expires_on:"تنتهي في: {d}",
+    cliq_title:"الدفع عبر CliQ",
+    amount:"المبلغ المطلوب",
+    alias:"معرّف CliQ",
+    ref:"رمز المرجع",
+    copy:"نسخ",
+    copied:"تم النسخ",
+    whatsapp:"دعم واتساب",
+    phone:"رقم الهاتف (مطلوب)",
+    phone_ph:"07XXXXXXXX",
+    email:"البريد الإلكتروني (اختياري)",
+    email_ph:"name@example.com",
+    receipt:"صورة إيصال التحويل (مطلوب)",
+    receipt_ok:"تم تجهيز الإيصال ({n} KB)",
+    receipt_err:"تعذّر ضغط صورة الإيصال",
+    need_phone:"أدخل رقم الهاتف أولاً",
+    need_receipt:"ارفق صورة إيصال التحويل",
+    submit_req:"إرسال طلب التفعيل",
+    req_sent:"تم إرسال طلبك وسيتم مراجعته قريباً",
+    my_reqs:"طلبات الترقية",
+    st_pending:"قيد المراجعة",
+    st_approved:"مقبول",
+    st_rejected:"مرفوض",
+    adm_tab:"الخطط والدفع",
+    adm_reqs:"طلبات الدفع",
+    adm_activate:"تفعيل الخطة",
+    adm_reject:"رفض مع سبب",
+    adm_rej_ph:"سبب الرفض",
+    adm_msg_ok:"تم تفعيل خطة {p} حتى {d}. بالتوفيق!",
+    adm_msg_no:"تم رفض طلب الترقية. السبب: {r}",
+    adm_manual:"منح / سحب خطة يدوياً",
+    adm_search_user:"ابحث بالاسم أو البريد...",
+    adm_grant:"حفظ الخطة",
+    adm_revoke:"إرجاع للمجانية",
+    adm_cfg:"إعدادات الخطط و CliQ",
+    adm_cliq_alias:"معرّف CliQ",
+    adm_wa:"رقم واتساب الدعم (بدون +)",
+    adm_save_cfg:"حفظ الإعدادات",
+    adm_no_reqs:"لا توجد طلبات دفع."
   }
 },
 en:{
   lang_btn:"عربي",lang_label:"العربية",ar_name:"العربية",en_name:"English",
   ok:"Confirm",cancel:"Cancel",save:"Save",saved:"Saved",close:"Close",back:"Back",next:"Next",skip:"Skip",done:"Done",retry:"Retry",apply:"Apply",reset:"Reset",add:"Add",del:"Delete",edit:"Edit",search:"Search",send:"Send",publish:"Publish",report:"Report",block:"Block",unblock:"Unblock",yes:"Yes",no:"No",all:"All",none:"None",soon:"Soon",busy:"Working…",
   offline:"You are offline",save_fail:"Could not save. Check your connection and try again",load_err:"Failed to load. Check your connection.",req:"This field is required",just_now:"Just now",mins_ago:"{n}m ago",hrs_ago:"{n}h ago",days_ago:"{n}d ago",today:"Today",yesterday:"Yesterday",
-  nav:{home:"Home",study:"Study",library:"Library",match:"Match",msgs:"Messages",conf:"Confess",me:"Me"},
+  nav:{home:"Home",study:"Study",library:"Library",community:"Community",match:"Match",msgs:"Messages",conf:"Confess",me:"Me"},
   auth:{
     welcome_title:"Welcome",
     agree_tpl:"By continuing, you agree to our {a} and {b}.",
@@ -1528,8 +1902,99 @@ en:{
     share_t:"Share post",copy_link:"Copy link",link_copied:"Post link copied",native_share:"Share via device",dl_img:"Download as image",
     del_post_q:"Delete this post?",del_comm_q:"Delete this comment?",
     empty_all:"No posts yet.",empty_following:"No posts from people you follow yet.",refresh:"Refresh",
-    posts_tab:"Posts",profile_tab:"Profile",no_posts:"No posts yet."
+    posts_tab:"Posts",profile_tab:"Profile",no_posts:"No posts yet.",
+    coming_title:"Study tools coming soon",coming_sub:"We're preparing this page with study tools and lecture cards. In the meantime, visit Community for posts, Match, and Confessions."
   },
+  ai:{
+    not_configured:"AI proxy URL is not set yet. Deploy worker.js and paste its URL into AI_PROXY_URL.",
+    busy:"Service is busy, please try again shortly.",
+    limit_text:"You reached your daily AI text action limit.",
+    limit_podcast:"You reached your weekly podcast limit for your plan.",
+    limit_transcribe:"You exceeded your daily transcription minutes.",
+    unauth:"Session expired, please sign in again.",
+    youtube_fail:"Could not fetch transcript. Please paste the text manually.",
+    quota_left:"Left today: {n}",
+    plan_lbl:"Plan: {p}",
+    plans:{free:"Free",bronze:"Bronze",silver:"Silver",gold:"Gold",platinum:"Platinum"},
+    regen_confirm:"Regenerating counts against your quota. Continue?",
+    regen:"Regenerate"
+  },
+  tools:{
+    all_subjects:"All subjects",
+    add_lecture:"Add lecture",
+    paste_text:"Paste text",
+    upload_pdf:"Upload PDF",
+    upload_pptx:"Upload slides",
+    record_audio:"Record lecture",
+    beta:"Beta",
+    subj_lbl:"Subject",
+    subj_ph:"Pick a subject or type a new one",
+    title_lbl:"Lecture title",
+    title_ph:"e.g., Lecture 1 — Intro",
+    text_lbl:"Lecture text",
+    text_ph:"Paste lecture text here…",
+    save_lecture:"Save lecture",
+    extracting:"Extracting text…",
+    extract_fail:"Could not extract text from file. Try pasting it instead.",
+    pptx_empty:"No readable text found in slides.",
+    need_fields:"Enter lecture title, subject, and text",
+    no_lectures:"No lectures yet. Add your first lecture to start!",
+    del_lecture_q:"Delete this lecture and its local data?",
+    b_summary:"Summary",
+    b_cards:"Cards",
+    b_questions:"Questions",
+    b_podcast:"Podcast",
+    generating:"Generating…",
+    today_review:"Today's review",
+    due_cards:"{n} due cards",
+    all_caught_up:"No cards due right now",
+    cant_start:"Can't start",
+    cant_start_sub:"A quick 2-min task",
+    mini_task_t:"2-minute task",
+    mini_task_done:"Task completed! Nice work 👏",
+    mini_task_empty:"Add a lecture first so we can suggest a tiny task.",
+    mark_done:"Done",
+    flip_hint:"Tap to flip card",
+    front:"Front / Question",
+    back_side:"Back / Answer",
+    srs_hard:"Hard",
+    srs_good:"Good",
+    srs_easy:"Easy",
+    fc_types:{mcq:"MCQ",qa:"Q&A",explain:"Explain",summary:"Summary",list:"List"},
+    q_answer:"Answer",
+    q_show:"Show answer",
+    pod_play:"Play",
+    pod_pause:"Pause",
+    pod_stop:"Stop",
+    pod_speed:"Speed",
+    pod_host:"Host",
+    pod_expert:"Expert",
+    pod_no_ar_voice:"No Arabic voice was found on your device. Playback will use the default voice or you can read the script below.",
+    pod_limit_note:"Podcasts left this week: {n}",
+    saved_local:"Saved on your device",
+    pending_recs:"Recordings pending transcription",
+    retry_transcribe:"Retry transcription",
+    no_cards_type:"No cards of this type."
+  },
+  rec:{
+    title:"Record lecture",
+    beta:"Beta",
+    start:"Start recording",
+    pause:"Pause",
+    resume:"Resume",
+    finish:"Finish & transcribe",
+    remaining:"Left today: {n} min",
+    wake_note:"Keep the screen on while recording so it doesn't pause.",
+    mic_denied:"Microphone permission denied. Enable it in browser settings.",
+    not_supported:"Audio recording is not supported in this browser.",
+    transcribing:"Saving audio & transcribing…",
+    saved_fallback:"Transcription failed, but your audio is saved locally so you can retry.",
+    too_short:"Recording is too short.",
+    limit_reached:"You reached your daily transcription minute limit.",
+    default_title:"Recorded lecture",
+    default_subj:"Recordings"
+  },
+  community:{title:"Community",posts:"Posts",match:"Match",conf:"Confess"},
   lib:{
     title:"Library",quizzes:"Quizzes",summaries:"Summaries",
     choose_col:"Select college",choose_maj:"Select major",choose_course:"Select course",
@@ -1542,6 +2007,176 @@ en:{
     course_ar:"Course name (Arabic)",course_en:"Course name (English)",add_course:"Add course",
     q_text:"Question text",q_opts:"Options (2 to 6)",q_opt_ph:"Option {n}",q_why_wrong:"Why wrong (optional)",q_correct:"Correct option",q_explain:"Explanation of correct answer",add_opt:"Add option",add_q:"Add question",
     sum_title:"Title",sum_type:"Type",sum_doc:"Doctor name (optional)",sum_url:"URL (must start with https://)",url_err:"URL must start with https://",add_sum:"Add summary"
+  },
+  lab:{
+    tab:"Lab",
+    new_quiz:"Create Quiz",
+    my_quizzes:"My Quizzes",
+    stats:"Stats",
+    src_pdf:"PDF File",
+    src_text:"Text",
+    src_yt:"YouTube Link",
+    title_ph:"Quiz title (e.g. Algorithms Basics)",
+    subj_ph:"Subject (e.g. Data Structures)",
+    text_ph:"Paste lecture text or summary here...",
+    yt_ph:"https://www.youtube.com/watch?v=...",
+    yt_fallback:"Couldn't fetch transcript. Paste the text yourself below.",
+    pick_pdf:"Choose PDF file",
+    pdf_loaded:"Extracted text ({n} chars)",
+    pdf_err:"Couldn't read PDF file",
+    count:"Questions count (plan max: {m})",
+    diff:"Difficulty",
+    diff_easy:"Easy",
+    diff_medium:"Medium",
+    diff_hard:"Hard",
+    qtype:"Question type",
+    type_mcq:"Multiple Choice",
+    type_tf:"True / False",
+    type_mixed:"Mixed",
+    qlang:"Quiz language",
+    generate:"Generate Quiz",
+    generating:"Generating questions...",
+    need_text:"Add text, a PDF, or a YouTube link first",
+    no_quizzes:"No saved quizzes yet. Create your first quiz above.",
+    start:"Start",
+    challenge_friend:"Test with a friend",
+    delete_q:"Delete quiz",
+    deleted:"Quiz deleted",
+    questions_cnt:"{n} questions",
+    last_score:"Last score: {s}/{n}",
+    submit:"Finish Quiz",
+    result_t:"Score: {s} of {n}",
+    pct:"Accuracy: {p}%",
+    wrong_review:"Wrong Answers Review",
+    all_correct:"All answers are correct!",
+    your_ans:"Your answer",
+    correct_ans:"Correct answer",
+    unanswered:"Unanswered",
+    explanation:"Explanation",
+    retake:"Retake",
+    back_lab:"Back to Lab",
+    overall_acc:"Overall accuracy",
+    total_attempts:"Attempts",
+    weak_points:"Weak points",
+    no_weak:"No missed questions yet.",
+    last_7:"Last 7 days activity",
+    no_attempts:"Finish a quiz to see your stats here.",
+    gen_fail:"Couldn't generate questions. Try again.",
+    gen_done:"Quiz created and saved on your device"
+  },
+  sum:{
+    tab:"Summaries",
+    upload:"Upload Summary",
+    search_ph:"Search by subject or doctor...",
+    all_subj:"All subjects",
+    subject:"Subject name",
+    doctor:"Doctor name (optional)",
+    scope:"Scope",
+    scope_chapter:"Specific chapter",
+    scope_full:"Full course",
+    chapter_no:"Chapter number",
+    chapter_lbl:"Chapter {n}",
+    full_lbl:"Full course",
+    url:"Summary URL",
+    url_ph:"https://drive.google.com/...",
+    domain_err:"Domain not allowed. Use Google Drive, Docs, Dropbox, OneDrive, Notion, Canva, GitHub, MediaFire, or Box.",
+    open_link:"Open summary",
+    report:"Report",
+    report_confirm:"Report this summary for admin review?",
+    reported:"Report submitted",
+    added:"Summary shared with your major",
+    empty:"No summaries shared in your major yet.",
+    by:"By {n}",
+    adm_reports:"Reports: {n}",
+    adm_ban:"Ban uploader",
+    adm_empty:"No summaries found."
+  },
+  chal:{
+    pick_title:"Test with a friend",
+    pick_sub:"Same-major students only",
+    search_ph:"Search by name...",
+    no_peers:"No students found in your major right now.",
+    send_btn:"Send Quiz",
+    sent:"Challenge sent in chat",
+    copy_invite:"Copy invite link",
+    invite_copied:"Invite link copied",
+    card_title:"Quiz Challenge",
+    card_meta:"{s} · {n} Qs · {d}",
+    start_btn:"Start",
+    expired:"This challenge has expired.",
+    not_found:"Challenge not found or expired.",
+    invite_title:"Quiz Challenge Invite",
+    invite_from:"{n} invited you to take a quiz",
+    signin_to_start:"Sign in with Google to start",
+    compare_title:"Challenge Results",
+    you:"You",
+    friend:"Friend",
+    waiting_friend:"Waiting for your friend to finish",
+    winner_you:"You're ahead!",
+    winner_friend:"They edged ahead!",
+    winner_tie:"Great tie!",
+    major_lbl:"Major",
+    year_lbl:"Year",
+    score_lbl:"Points",
+    from_card:"{n} sent you a challenge"
+  },
+  plans:{
+    title:"Plans & Upgrade",
+    upgrade_now:"Upgrade now",
+    upgrade_short:"Upgrade",
+    monthly:"Monthly",
+    semester:"Semester (4 mo)",
+    current:"Current plan",
+    choose:"Continue to payment",
+    per_mo:"JOD / mo",
+    per_sem:"JOD / 4 mo",
+    free_lbl:"Free",
+    names:{free:"Free",bronze:"Bronze",silver:"Silver",gold:"Gold",platinum:"Platinum"},
+    feat_text:"{n} AI requests / day",
+    feat_pod:"{n} podcasts / week",
+    feat_tr:"{n} transcribe min / day",
+    feat_q:"Up to {n} Qs per quiz",
+    exp_soon:"Your plan expires in {n} days",
+    exp_today:"Your plan expires today",
+    expires_on:"Expires: {d}",
+    cliq_title:"Pay via CliQ",
+    amount:"Amount due",
+    alias:"CliQ Alias",
+    ref:"Reference code",
+    copy:"Copy",
+    copied:"Copied",
+    whatsapp:"WhatsApp support",
+    phone:"Phone number (required)",
+    phone_ph:"07XXXXXXXX",
+    email:"Email (optional)",
+    email_ph:"name@example.com",
+    receipt:"Payment receipt image (required)",
+    receipt_ok:"Receipt ready ({n} KB)",
+    receipt_err:"Couldn't compress receipt image",
+    need_phone:"Enter phone number first",
+    need_receipt:"Attach payment receipt image",
+    submit_req:"Submit activation request",
+    req_sent:"Request submitted and awaiting review",
+    my_reqs:"Upgrade requests",
+    st_pending:"Pending",
+    st_approved:"Approved",
+    st_rejected:"Rejected",
+    adm_tab:"Plans & Pay",
+    adm_reqs:"Payment Requests",
+    adm_activate:"Activate plan",
+    adm_reject:"Reject with reason",
+    adm_rej_ph:"Rejection reason",
+    adm_msg_ok:"Your {p} plan is active until {d}. Good luck!",
+    adm_msg_no:"Your upgrade request was rejected. Reason: {r}",
+    adm_manual:"Manual grant / revoke",
+    adm_search_user:"Search by name or email...",
+    adm_grant:"Save plan",
+    adm_revoke:"Reset to free",
+    adm_cfg:"Plans & CliQ Config",
+    adm_cliq_alias:"CliQ Alias",
+    adm_wa:"Support WhatsApp (no +)",
+    adm_save_cfg:"Save config",
+    adm_no_reqs:"No payment requests."
   }
 }
 };
@@ -2436,7 +3071,7 @@ async function awardPoints(ev,meta={}){
   const d=todayKey();
   if(pm.day!==d){
     pm.day=d;pm.dailyTotal=0;pm.studyCreateCnt=0;pm.studyJoinCnt=0;
-    pm.newChatCnt=0;pm.msgCnt=0;pm.msgPtsCnt=0;pm.confCnt=0;
+    pm.newChatCnt=0;pm.msgCnt=0;pm.msgPtsCnt=0;pm.confCnt=0;pm.quizCnt=0;pm.chalCnt=0;
   }
   let add=0;
   if(ev==="profile_complete"){
@@ -2464,6 +3099,10 @@ async function awardPoints(ev,meta={}){
       }
     }else if(ev==="conf_approved"){
       if((pm.confCnt||0)<1){pm.confCnt=(pm.confCnt||0)+1;add=3;}
+    }else if(ev==="quiz_complete"){
+      if((pm.quizCnt||0)<3){pm.quizCnt=(pm.quizCnt||0)+1;add=2;}
+    }else if(ev==="challenge_complete"){
+      if((pm.chalCnt||0)<3){pm.chalCnt=(pm.chalCnt||0)+1;add=4;}
     }else if(ev==="session_completed_creator"){
       const cids=pm.completedCreatorConvos||[];
       if(meta.convoId&&!cids.includes(meta.convoId)){
@@ -2573,6 +3212,7 @@ function welcomeView(){
       <div class="welcome-hero">
         <div class="welcome-brand">${LOGO_SVG}<span>${esc(BRAND)}</span></div>
       </div>
+      <div id="chal-inv-slot"></div>
       <div class="welcome-actions">
         <p class="welcome-legal">${agreeHtml}</p>
         <button type="button" class="wbtn" id="btn-google">${GSVG}<span>${t("auth.google")}</span></button>
@@ -2583,6 +3223,7 @@ function welcomeView(){
 
     const syncBtns=()=>{const off=!navigator.onLine;$("#btn-google").disabled=off;$("#btn-email").disabled=off};
     syncBtns();
+    renderInviteCardIfHash();
     $("#lang-btn").onclick=()=>{applyLang(L==="ar"?"en":"ar");cur.f()};
     $("#btn-google").onclick=async()=>{
       const p=new GoogleAuthProvider();obMode="google";
@@ -3247,7 +3888,7 @@ function generatePostImage(p){
 }
 
 function shell(inner,hideNav=false){
-  const items=[["home","nav.home"],["study","nav.study"],["library","nav.library"],["msgs","nav.msgs"],["me","nav.me"]];
+  const items=[["home","nav.home"],["study","nav.study"],["library","nav.library"],["community","nav.community"],["msgs","nav.msgs"],["me","nav.me"]];
   applyTheme(TH,false);
   app.className=tab==="admin"?"wide":"";
   document.body.classList.remove("chatting");
@@ -3276,6 +3917,9 @@ function home(){
 }
 
 const pg=h=>{$("#pg").innerHTML=h};
+const cpg=h=>{const el=tab==="community"?$("#cm-body"):null;if(el)el.innerHTML=h;else pg(h)};
+let communityTab="posts";
+const openCommunity=(sub="posts")=>{communityTab=sub;tab="community";try{sessionStorage.setItem("activeTab","community")}catch{};home()};
 const guard=(f,k)=>async(...a)=>{
   $("#pg").innerHTML=k==="match"?`<div class="sk card"></div>`:SK;
   try{await f(...a)}
@@ -3638,8 +4282,729 @@ function openPostComposer(onPosted){
 }
 
 let homeSubTab="all";
+
+/* ---------- PART B: AI Proxy Client Layer (No API keys in index.html) ---------- */
+// ضع هنا رابط Cloudflare Worker بعد نشره (مثال: "https://unilink-ai.your-name.workers.dev")
+const AI_PROXY_URL = "https://unilink-ai.mgmtyt1.workers.dev";
+
+let AI_QUOTA = { plan: "free", remaining: null, limits: null };
+
+async function callAI(type, payload = {}) {
+  if (!AI_PROXY_URL || !AI_PROXY_URL.startsWith("http")) {
+    throw new Error(t("ai.not_configured"));
+  }
+  if (!user) throw new Error(t("ai.unauth"));
+  const token = await user.getIdToken();
+  const endpoint = type === "status" ? "/status"
+    : type === "transcribe" ? "/transcribe"
+    : type === "youtube" ? "/youtube"
+    : "/text";
+
+  const bodyObj = endpoint === "/text" ? { action: type, lang: L, ...payload } : { lang: L, ...payload };
+  const res = await fetch(AI_PROXY_URL.replace(/\/+$/, "") + endpoint, {
+    method: type === "status" ? "GET" : "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      ...(type === "status" ? {} : { "Content-Type": "application/json" }),
+    },
+    ...(type === "status" ? {} : { body: JSON.stringify(bodyObj) }),
+  });
+
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (data.plan) AI_QUOTA.plan = data.plan;
+  if (data.remaining) AI_QUOTA.remaining = data.remaining;
+  if (data.limits) AI_QUOTA.limits = data.limits;
+
+  if (!res.ok || data.ok === false) {
+    if (res.status === 401) throw new Error(t("ai.unauth"));
+    if (data.code === "LIMIT_TEXT") throw new Error(t("ai.limit_text"));
+    if (data.code === "LIMIT_PODCAST") throw new Error(t("ai.limit_podcast"));
+    if (data.code === "LIMIT_TRANSCRIBE") throw new Error(t("ai.limit_transcribe"));
+    if (type === "youtube") throw new Error(data.error || t("ai.youtube_fail"));
+    throw new Error(data.error || t("ai.busy"));
+  }
+  return data;
+}
+
+/* ---------- PART C & D: Local IndexedDB for Lectures & Recordings ---------- */
+const studyDB = {
+  _db: null,
+  open() {
+    if (this._db) return Promise.resolve(this._db);
+    return new Promise((res, rej) => {
+      const req = indexedDB.open("unilink_study_db", 2);
+      req.onupgradeneeded = () => {
+        const d = req.result;
+        if (!d.objectStoreNames.contains("lectures")) d.createObjectStore("lectures", { keyPath: "id" });
+        if (!d.objectStoreNames.contains("recordings")) d.createObjectStore("recordings", { keyPath: "id" });
+        if (!d.objectStoreNames.contains("quizzes")) d.createObjectStore("quizzes", { keyPath: "id" });
+        if (!d.objectStoreNames.contains("attempts")) d.createObjectStore("attempts", { keyPath: "id" });
+      };
+      req.onsuccess = () => { this._db = req.result; res(this._db); };
+      req.onerror = () => rej(req.error);
+    });
+  },
+  async all(store) {
+    const d = await this.open();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, "readonly");
+      const q = tx.objectStore(store).getAll();
+      q.onsuccess = () => res(q.result || []);
+      q.onerror = () => rej(q.error);
+    });
+  },
+  async put(store, val) {
+    const d = await this.open();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, "readwrite");
+      tx.objectStore(store).put(val);
+      tx.oncomplete = () => res(val);
+      tx.onerror = () => rej(tx.error);
+    });
+  },
+  async del(store, id) {
+    const d = await this.open();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, "readwrite");
+      tx.objectStore(store).delete(id);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error);
+    });
+  },
+  async get(store, id) {
+    const d = await this.open();
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, "readonly");
+      const q = tx.objectStore(store).get(id);
+      q.onsuccess = () => res(q.result || null);
+      q.onerror = () => rej(q.error);
+    });
+  }
+};
+
+/* Dynamic CDN script loader for pdf.js & JSZip (PPTX) */
+const _loadedScripts = {};
+function loadScriptOnce(src) {
+  if (_loadedScripts[src]) return _loadedScripts[src];
+  _loadedScripts[src] = new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = src; sc.async = true;
+    sc.onload = () => res();
+    sc.onerror = () => { delete _loadedScripts[src]; rej(new Error("SCRIPT_LOAD_FAIL")); };
+    document.head.appendChild(sc);
+  });
+  return _loadedScripts[src];
+}
+
+async function extractPdfText(file) {
+  await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const buf = await file.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+  let out = [];
+  for (let i = 1; i <= Math.min(pdf.numPages, 60); i++) {
+    const page = await pdf.getPage(i);
+    const tc = await page.getTextContent();
+    out.push(tc.items.map(it => it.str).join(" "));
+  }
+  return out.join("\n").replace(/\s+/g, " ").trim();
+}
+
+async function extractPptxText(file) {
+  await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");
+  const buf = await file.arrayBuffer();
+  const zip = await window.JSZip.loadAsync(buf);
+  const slideNames = Object.keys(zip.files)
+    .filter(n => /^ppt\/slides\/slide\d+\.xml$/i.test(n))
+    .sort((a, b) => {
+      const na = parseInt((a.match(/\d+/) || [0])[0], 10);
+      const nb = parseInt((b.match(/\d+/) || [0])[0], 10);
+      return na - nb;
+    });
+  const out = [];
+  for (const name of slideNames) {
+    const xmlStr = await zip.files[name].async("text");
+    const docXml = new DOMParser().parseFromString(xmlStr, "application/xml");
+    const nodes = [...docXml.getElementsByTagName("a:t")];
+    const line = nodes.map(n => n.textContent || "").join(" ").trim();
+    if (line) out.push(line);
+  }
+  return out.join("\n\n").trim();
+}
+
+function blobToBase64(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result || "").split(",")[1] || "");
+    r.onerror = rej;
+    r.readAsDataURL(blob);
+  });
+}
+
+function getDueCards(lectures) {
+  const now = N();
+  const due = [];
+  for (const lec of lectures) {
+    const cards = Array.isArray(lec.flashcards) ? lec.flashcards : [];
+    cards.forEach((c, idx) => {
+      if ((c.nextReviewAt || 0) <= now) due.push({ lec, card: c, idx });
+    });
+  }
+  return due;
+}
+
+/* ---------- Podcast TTS Engine (Free, On-Device speechSynthesis) ---------- */
+let _ttsVoices = [];
+function refreshVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  _ttsVoices = window.speechSynthesis.getVoices() || [];
+  return _ttsVoices;
+}
+if ("speechSynthesis" in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+function splitShortSentences(txt) {
+  const raw = String(txt || "").trim();
+  if (raw.length <= 130) return [raw];
+  const parts = raw.split(/(?<=[.!?؟!،,;:])\s+/);
+  const out = [];
+  let cur = "";
+  for (const p of parts) {
+    if ((cur + " " + p).trim().length > 130 && cur) { out.push(cur.trim()); cur = p; }
+    else cur = (cur + " " + p).trim();
+  }
+  if (cur) out.push(cur.trim());
+  return out;
+}
+
+function openPodcastModal(lec, onRegen) {
+  const script = lec.podcast || { title: lec.title, lines: [] };
+  const lines = Array.isArray(script.lines) ? script.lines : [];
+  const queue = [];
+  lines.forEach((ln, li) => {
+    splitShortSentences(ln.text).forEach(seg => queue.push({ speaker: ln.speaker, text: seg, lineIdx: li }));
+  });
+
+  const voices = refreshVoices();
+  const arVoices = voices.filter(v => /^ar/i.test(v.lang));
+  const enVoices = voices.filter(v => /^en/i.test(v.lang));
+  const hasAr = arVoices.length > 0;
+  const hostVoice = L === "ar" ? (arVoices[0] || null) : (enVoices[0] || null);
+  const expertVoice = L === "ar" ? (arVoices[1] || arVoices[0] || null) : (enVoices[1] || enVoices[0] || null);
+
+  let qIdx = 0, playing = false, paused = false, rate = 1.0;
+
+  const m = modal(`<h2>${ic("music","sm")} ${esc(script.title || lec.title)}</h2>
+    ${!hasAr && L === "ar" ? `<div class="banner warn sm">${t("tools.pod_no_ar_voice")}</div>` : ""}
+    <div class="pod-box">
+      <div class="pod-prog"><i id="pd-bar"></i></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" id="pd-play">${t("tools.pod_play")}</button>
+        <button type="button" class="btn sec sm" id="pd-stop">${t("tools.pod_stop")}</button>
+        <button type="button" class="chip" id="pd-spd" style="height:34px;font-size:12.5px">1x</button>
+        <button type="button" class="link sm" id="pd-regen" style="margin-inline-start:auto;min-height:34px">${t("ai.regen")}</button>
+      </div>
+    </div>
+    <div id="pd-lines" style="max-height:46dvh;overflow:auto">${lines.map((ln, i) => `
+      <div class="pod-line" data-pli="${i}">
+        <b>${esc(ln.speaker === "expert" ? t("tools.pod_expert") : t("tools.pod_host"))}</b>
+        <span dir="auto">${esc(ln.text)}</span>
+      </div>`).join("")}</div>`);
+
+  const stopSpeech = () => {
+    playing = false; paused = false; qIdx = 0;
+    try { window.speechSynthesis?.cancel(); } catch {}
+    const pb = m.querySelector("#pd-play"); if (pb) pb.textContent = t("tools.pod_play");
+    const br = m.querySelector("#pd-bar"); if (br) br.style.width = "0%";
+    m.querySelectorAll(".pod-line.active").forEach(el => el.classList.remove("active"));
+  };
+
+  const origRemove = m.remove.bind(m);
+  m.remove = () => { stopSpeech(); origRemove(); };
+
+  const speakNext = () => {
+    if (!playing || paused || !document.body.contains(m)) return;
+    if (qIdx >= queue.length) { stopSpeech(); return; }
+    const item = queue[qIdx];
+    m.querySelectorAll(".pod-line").forEach(el => el.classList.toggle("active", +el.dataset.pli === item.lineIdx));
+    const actEl = m.querySelector(`.pod-line[data-pli="${item.lineIdx}"]`);
+    if (actEl) actEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const bar = m.querySelector("#pd-bar");
+    if (bar) bar.style.width = `${Math.round(((qIdx + 1) / Math.max(1, queue.length)) * 100)}%`;
+
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(item.text);
+    const isExp = item.speaker === "expert";
+    u.lang = L === "ar" ? "ar-SA" : "en-US";
+    const v = isExp ? expertVoice : hostVoice;
+    if (v) u.voice = v;
+    u.pitch = isExp ? 0.92 : 1.08;
+    u.rate = rate * (isExp ? 0.98 : 1.03);
+    u.onend = () => { qIdx++; speakNext(); };
+    u.onerror = () => { qIdx++; speakNext(); };
+    window.speechSynthesis.speak(u);
+  };
+
+  m.querySelector("#pd-play").onclick = () => {
+    if (!("speechSynthesis" in window)) return;
+    if (playing && !paused) {
+      paused = true; window.speechSynthesis.pause();
+      m.querySelector("#pd-play").textContent = t("tools.pod_play");
+    } else if (playing && paused) {
+      paused = false; window.speechSynthesis.resume();
+      m.querySelector("#pd-play").textContent = t("tools.pod_pause");
+    } else {
+      window.speechSynthesis.cancel();
+      playing = true; paused = false; qIdx = 0;
+      m.querySelector("#pd-play").textContent = t("tools.pod_pause");
+      speakNext();
+    }
+  };
+  m.querySelector("#pd-stop").onclick = stopSpeech;
+  const speeds = [0.85, 1, 1.25, 1.5];
+  let spIdx = 1;
+  m.querySelector("#pd-spd").onclick = () => {
+    spIdx = (spIdx + 1) % speeds.length;
+    rate = speeds[spIdx];
+    m.querySelector("#pd-spd").textContent = rate + "x";
+  };
+  m.querySelector("#pd-regen").onclick = () => { m.remove(); onRegen(); };
+}
+
+/* ---------- Flashcards Viewer Modal (5 types + color/label + SRS) ---------- */
+function openFlashcardsModal(lec, onUpdate, onRegen = null, startFilter = "all") {
+  const cards = Array.isArray(lec.flashcards) ? lec.flashcards : [];
+  let filter = startFilter, idx = 0, flipped = false;
+  const types = ["all", "mcq", "qa", "explain", "summary", "list"];
+
+  const m = modal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline-end:36px">
+      <h2 style="margin:0">${t("tools.b_cards")}</h2>
+      ${onRegen ? `<button type="button" class="link sm" id="fc-regen" style="min-height:32px">${t("ai.regen")}</button>` : ""}
+    </div>
+    <div class="hs" id="fc-flt" style="margin:10px 0 4px;padding:2px 0">${types.map(tp =>
+      `<button type="button" class="chip" style="height:32px;padding:0 12px;font-size:12px" data-ft="${tp}" aria-pressed="${filter === tp}">${tp === "all" ? t("all") : esc(t("tools.fc_types." + tp))}</button>`
+    ).join("")}</div>
+    <div id="fc-stage"></div>`);
+
+  const draw = () => {
+    const filtered = cards.map((c, origIdx) => ({ c, origIdx })).filter(x => filter === "all" || x.c.type === filter);
+    const stage = m.querySelector("#fc-stage");
+    if (!filtered.length) { stage.innerHTML = `<p class="muted" style="text-align:center;padding:24px">${t("tools.no_cards_type")}</p>`; return; }
+    if (idx >= filtered.length) idx = 0;
+    if (idx < 0) idx = filtered.length - 1;
+    const { c, origIdx } = filtered[idx];
+    const tp = ["mcq", "qa", "explain", "summary", "list"].includes(c.type) ? c.type : "qa";
+    stage.innerHTML = `<div class="muted sm tnum" style="text-align:center;margin-top:4px">${idx + 1} / ${filtered.length}</div>
+      <div class="fc-wrap">
+        <div class="fc-card fc-${tp}" id="fc-tap">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="fc-badge">${esc(t("tools.fc_types." + tp))}</span>
+            <span class="fc-side-lbl">${flipped ? t("tools.back_side") : t("tools.front")}</span>
+          </div>
+          <div class="fc-body" dir="auto">${esc(flipped ? c.back : c.front)}</div>
+          <div class="fc-side-lbl">${t("tools.flip_hint")}</div>
+        </div>
+      </div>
+      ${flipped ? `<div class="fc-srs-row">
+        <button type="button" class="btn sec sm" data-srs="hard">${t("tools.srs_hard")}</button>
+        <button type="button" class="btn sec sm" data-srs="good">${t("tools.srs_good")}</button>
+        <button type="button" class="btn sm" data-srs="easy">${t("tools.srs_easy")}</button>
+      </div>` : ""}
+      <div class="row2" style="margin-top:10px">
+        <button type="button" class="btn sec sm" id="fc-prev">${t("back")}</button>
+        <button type="button" class="btn sec sm" id="fc-next">${t("next")}</button>
+      </div>`;
+
+    stage.querySelector("#fc-tap").onclick = () => { flipped = !flipped; vib(6); draw(); };
+    stage.querySelector("#fc-prev").onclick = () => { idx--; flipped = false; draw(); };
+    stage.querySelector("#fc-next").onclick = () => { idx++; flipped = false; draw(); };
+    stage.querySelectorAll("[data-srs]").forEach(btn => btn.onclick = async () => {
+      const k = btn.dataset.srs;
+      const addMs = k === "hard" ? 10 * 60 * 1000 : k === "good" ? 2 * 86400 * 1000 : 5 * 86400 * 1000;
+      cards[origIdx].nextReviewAt = N() + addMs;
+      lec.flashcards = cards;
+      await studyDB.put("lectures", lec);
+      if (onUpdate) onUpdate();
+      idx++; flipped = false; draw();
+    });
+  };
+
+  m.querySelector("#fc-flt").onclick = e => {
+    const b = e.target.closest("[data-ft]"); if (!b) return;
+    filter = b.dataset.ft; idx = 0; flipped = false;
+    m.querySelectorAll("#fc-flt button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw();
+  };
+  if (m.querySelector("#fc-regen")) m.querySelector("#fc-regen").onclick = () => { m.remove(); onRegen(); };
+  draw();
+}
+
+/* ---------- Part D: Audio Lecture Recorder Modal ---------- */
+async function openLectureRecorderModal(existingSubjects, onCreated) {
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof MediaRecorder === "undefined") {
+    return toast(t("rec.not_supported"));
+  }
+  const remMin = AI_QUOTA.remaining?.transcribeMin ?? 10;
+  if (AI_QUOTA.remaining && remMin <= 0) {
+    return toast(t("rec.limit_reached"));
+  }
+
+  let stream = null, mediaRec = null, chunks = [], elapsedSec = 0, timerIv = null, paused = false, wakeLock = null, started = false;
+  const maxSec = Math.max(60, Math.floor(remMin * 60));
+
+  const m = modal(`<h2>${ic("mic","sm")} ${t("rec.title")} <span class="beta-badge">${t("rec.beta")}</span></h2>
+    <p class="muted sm">${t("rec.remaining",{n:remMin})}</p>
+    <div class="banner warn sm">${t("rec.wake_note")}</div>
+    <datalist id="rc-subjs">${existingSubjects.map(s => `<option value="${esc(s)}">`).join("")}</datalist>
+    <div class="f"><label>${t("tools.subj_lbl")}</label><div class="fp"><input id="rc-subj" list="rc-subjs" placeholder="${t("tools.subj_ph")}" dir="auto"></div></div>
+    <div class="f"><label>${t("tools.title_lbl")}</label><div class="fp"><input id="rc-title" placeholder="${t("tools.title_ph")}" dir="auto"></div></div>
+    <div class="rec-timer" id="rc-tm"><span class="rec-dot paused" id="rc-dot"></span>00:00</div>
+    <div class="row2" id="rc-ctrl">
+      <button type="button" class="btn" id="rc-start">${t("rec.start")}</button>
+    </div>`, true);
+
+  const fmtT = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const releaseResources = () => {
+    clearInterval(timerIv); timerIv = null;
+    try { wakeLock?.release?.(); } catch {} wakeLock = null;
+    try { stream?.getTracks().forEach(tr => tr.stop()); } catch {} stream = null;
+  };
+  const closeRec = () => { releaseResources(); m.remove(); };
+
+  const startBtn = m.querySelector("#rc-start");
+  const addCancelBtn = () => {
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "ib ghost x"; x.setAttribute("aria-label", t("close"));
+    x.innerHTML = ic("close");
+    x.onclick = () => { if (mediaRec && mediaRec.state !== "inactive") try { mediaRec.stop(); } catch {} closeRec(); };
+    m.firstElementChild.appendChild(x);
+  };
+  addCancelBtn();
+
+  startBtn.onclick = async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      toast(t("rec.mic_denied")); return;
+    }
+    try { if (navigator.wakeLock?.request) wakeLock = await navigator.wakeLock.request("screen"); } catch {}
+    const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus"
+      : MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
+    chunks = []; elapsedSec = 0; started = true; paused = false;
+    mediaRec = new MediaRecorder(stream, { mimeType });
+    mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    mediaRec.start(1000);
+
+    m.querySelector("#rc-dot").classList.remove("paused");
+    m.querySelector("#rc-ctrl").innerHTML = `
+      <button type="button" class="btn sec" id="rc-pause">${t("rec.pause")}</button>
+      <button type="button" class="btn" id="rc-fin">${t("rec.finish")}</button>`;
+
+    timerIv = setInterval(() => {
+      if (paused) return;
+      elapsedSec++;
+      const tm = m.querySelector("#rc-tm");
+      if (tm) tm.innerHTML = `<span class="rec-dot" id="rc-dot"></span>${fmtT(elapsedSec)}`;
+      if (elapsedSec >= maxSec) m.querySelector("#rc-fin")?.click();
+    }, 1000);
+
+    m.querySelector("#rc-pause").onclick = () => {
+      if (!mediaRec) return;
+      if (!paused) {
+        paused = true; mediaRec.pause();
+        m.querySelector("#rc-pause").textContent = t("rec.resume");
+        m.querySelector("#rc-dot")?.classList.add("paused");
+      } else {
+        paused = false; mediaRec.resume();
+        m.querySelector("#rc-pause").textContent = t("rec.pause");
+        m.querySelector("#rc-dot")?.classList.remove("paused");
+      }
+    };
+
+    m.querySelector("#rc-fin").onclick = () => {
+      if (!mediaRec || mediaRec.state === "inactive") return;
+      const finBtn = m.querySelector("#rc-fin");
+      finBtn.disabled = true; finBtn.textContent = t("rec.transcribing");
+      mediaRec.onstop = async () => {
+        const dur = Math.max(1, elapsedSec);
+        const blob = new Blob(chunks, { type: mimeType.split(";")[0] || "audio/webm" });
+        releaseResources();
+        if (dur < 2 || blob.size < 1000) { m.remove(); toast(t("rec.too_short")); return; }
+
+        const subject = m.querySelector("#rc-subj").value.trim() || t("rec.default_subj");
+        const title = m.querySelector("#rc-title").value.trim() || `${t("rec.default_title")} ${new Date().toLocaleDateString(L === "ar" ? "ar-JO" : "en-US")}`;
+        const recId = "rec_" + N();
+        const recObj = { id: recId, title, subject, durationSec: dur, mimeType: blob.type || "audio/webm", blob, createdAt: N(), status: "pending" };
+        await studyDB.put("recordings", recObj);
+
+        try {
+          const audioBase64 = await blobToBase64(blob);
+          const res = await callAI("transcribe", { audioBase64, mimeType: recObj.mimeType, durationSec: dur });
+          const lec = { id: "lec_" + N(), title, subject, text: res.text || "", source: "audio", createdAt: N() };
+          await studyDB.put("lectures", lec);
+          await studyDB.del("recordings", recId);
+          m.remove(); toast(t("tools.saved_local")); onCreated();
+        } catch (err) {
+          m.remove();
+          toast((err?.message ? err.message + " — " : "") + t("rec.saved_fallback"));
+          onCreated();
+        }
+      };
+      mediaRec.stop();
+    };
+  };
+}
+
+/* ---------- Main Home View (Part C + D) ---------- */
 let homeFeedCache={posts:null,fetchedAt:0};
-views.home=async(forceRefresh=false)=>{
+let stFilterSubj = "";
+
+views.home = async () => {
+  const [lecturesRaw, pendingRecs] = await Promise.all([
+    studyDB.all("lectures"),
+    studyDB.all("recordings"),
+  ]);
+  const lectures = lecturesRaw.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const subjects = [...new Set(lectures.map(l => l.subject).filter(Boolean))];
+  if (stFilterSubj && !subjects.includes(stFilterSubj)) stFilterSubj = "";
+  const shown = stFilterSubj ? lectures.filter(l => l.subject === stFilterSubj) : lectures;
+  const dueCards = getDueCards(lectures);
+
+  // Silent status fetch if proxy configured
+  if (AI_PROXY_URL && !AI_QUOTA.remaining) {
+    callAI("status").then(() => {
+      const qp = $("#st-quota-pill");
+      if (qp && AI_QUOTA.remaining) qp.textContent = t("ai.quota_left", { n: AI_QUOTA.remaining.text });
+    }).catch(() => {});
+  }
+
+  await loadPlansConfig();
+  pg(`${expiryBannerHtml(prof)}<div class="st-top-row">
+      <select class="st-subj-dd" id="st-subj-dd" aria-label="${t("tools.all_subjects")}">
+        <option value="">${t("tools.all_subjects")}</option>
+        ${subjects.map(s => `<option value="${esc(s)}" ${s === stFilterSubj ? "selected" : ""}>${esc(s)}</option>`).join("")}
+      </select>
+      <div style="display:flex;align-items:center;gap:6px"><span class="st-quota-pill tnum" id="st-quota-pill">${AI_QUOTA.remaining ? t("ai.quota_left", { n: AI_QUOTA.remaining.text }) : esc(t("ai.plan_lbl", { p: t("ai.plans." + getEffectivePlan(prof)) }))}</span><button type="button" class="upgrade-pill-btn" data-open-plans="1">${esc(t("plans.upgrade_short"))}</button></div>
+    </div>
+
+    <div class="st-quick-grid">
+      <button type="button" class="st-mini-card" id="st-due-btn">
+        <span class="big-n">${dueCards.length}</span>
+        <b>${t("tools.today_review")}</b>
+        <span class="muted sm">${dueCards.length ? t("tools.due_cards", { n: dueCards.length }) : t("tools.all_caught_up")}</span>
+      </button>
+      <button type="button" class="st-mini-card accent" id="st-cant-btn">
+        <span class="big-n">2m</span>
+        <b>${t("tools.cant_start")}</b>
+        <span class="muted sm">${t("tools.cant_start_sub")}</span>
+      </button>
+    </div>
+
+    <section class="st-add-box">
+      <h3>${ic("plus","sm")} ${t("tools.add_lecture")}</h3>
+      <div class="st-add-actions">
+        <button type="button" class="st-src-btn" id="st-add-txt">${ic("edit","sm")}<span>${t("tools.paste_text")}</span></button>
+        <button type="button" class="st-src-btn" id="st-add-pdf">${ic("book","sm")}<span>${t("tools.upload_pdf")}</span></button>
+        <button type="button" class="st-src-btn" id="st-add-pptx">${ic("library","sm")}<span>${t("tools.upload_pptx")}</span></button>
+        <button type="button" class="st-src-btn rec" id="st-add-rec">${ic("mic","sm")}<span>${t("tools.record_audio")} <span class="beta-badge">${t("tools.beta")}</span></span></button>
+      </div>
+      <input type="file" id="st-pdf-in" accept=".pdf,application/pdf" hidden>
+      <input type="file" id="st-pptx-in" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
+    </section>
+
+    ${pendingRecs.length ? `<span class="sec-lbl">${t("tools.pending_recs")}</span>
+      ${pendingRecs.map(r => `<div class="pending-rec" data-recid="${esc(r.id)}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <b>${esc(r.title)} · ${esc(r.subject)}</b>
+          <span class="muted sm tnum">${Math.max(1, Math.round((r.durationSec || 60) / 60))}m</span>
+        </div>
+        <div class="row2" style="margin-top:0">
+          <button type="button" class="btn sm" data-rretry="${esc(r.id)}">${t("tools.retry_transcribe")}</button>
+          <button type="button" class="btn sec sm" data-rdel="${esc(r.id)}">${t("del")}</button>
+        </div>
+      </div>`).join("")}` : ""}
+
+    <div id="st-lecs">${shown.length ? shown.map(l => {
+      const dt = new Date(l.createdAt || N()).toLocaleDateString(L === "ar" ? "ar-JO" : "en-US", { month: "short", day: "numeric" });
+      return `<article class="lec-card" data-lid="${esc(l.id)}">
+        <div class="lec-hd">
+          <div style="min-width:0;flex:1">
+            <h3 class="lec-title" dir="auto">${esc(l.title)}</h3>
+            <div class="lec-meta">
+              <span class="lec-subj-tag">${esc(l.subject)}</span>
+              <span class="tnum">${esc(dt)}</span>
+            </div>
+          </div>
+          <button type="button" class="ib ghost sm" data-ldel="${esc(l.id)}" aria-label="${t("del")}">${ic("trash","sm")}</button>
+        </div>
+        <div class="lec-acts">
+          <button type="button" class="lec-btn ${l.summary ? "ready" : ""}" data-la="summary" data-lid="${esc(l.id)}">${t("tools.b_summary")}</button>
+          <button type="button" class="lec-btn ${l.flashcards?.length ? "ready" : ""}" data-la="flashcards" data-lid="${esc(l.id)}">${t("tools.b_cards")}</button>
+          <button type="button" class="lec-btn ${l.questions?.length ? "ready" : ""}" data-la="questions" data-lid="${esc(l.id)}">${t("tools.b_questions")}</button>
+          <button type="button" class="lec-btn ${l.podcast?.lines?.length ? "ready" : ""}" data-la="podcast" data-lid="${esc(l.id)}">${t("tools.b_podcast")}</button>
+        </div>
+      </article>`;
+    }).join("") : `<div class="empty"><i>${ic("book")}</i><p>${t("tools.no_lectures")}</p></div>`}</div>`);
+
+  bindPlansButtons(app);
+  $("#st-subj-dd").onchange = e => { stFilterSubj = e.target.value; views.home(); };
+
+  // Today's review modal
+  $("#st-due-btn").onclick = () => {
+    if (!dueCards.length) return toast(t("tools.all_caught_up"));
+    const firstDue = dueCards[0];
+    openFlashcardsModal(firstDue.lec, () => views.home());
+  };
+
+  // Can't start (2-min micro task)
+  $("#st-cant-btn").onclick = () => {
+    if (!lectures.length) return toast(t("tools.mini_task_empty"));
+    const pick = dueCards[0]?.card || lectures.find(l => l.flashcards?.length)?.flashcards?.[0];
+    if (pick) {
+      const m = modal(`<h2>${t("tools.mini_task_t")}</h2>
+        <div class="fc-card fc-${esc(pick.type || "qa")}" style="cursor:default;min-height:150px;margin:12px 0">
+          <span class="fc-badge">${esc(t("tools.fc_types." + (pick.type || "qa")))}</span>
+          <div class="fc-body" dir="auto">${esc(pick.front)}</div>
+        </div>
+        <button type="button" class="btn sec sm" id="mt-rev" style="width:100%">${t("tools.q_show")}</button>
+        <div id="mt-ans" hidden class="panel soft" style="margin-top:10px" dir="auto">${esc(pick.back)}</div>
+        <div class="row"><button type="button" class="btn" id="mt-done">${t("tools.mark_done")}</button></div>`);
+      m.querySelector("#mt-rev").onclick = () => { m.querySelector("#mt-ans").hidden = false; };
+      m.querySelector("#mt-done").onclick = () => { m.remove(); toast(t("tools.mini_task_done")); };
+    } else {
+      const lec = lectures[0];
+      const snippet = (lec.text || "").slice(0, 260) + ((lec.text || "").length > 260 ? "…" : "");
+      const m = modal(`<h2>${t("tools.mini_task_t")}</h2><p class="muted sm">${esc(lec.title)}</p><div class="panel" dir="auto">${esc(snippet)}</div><button type="button" class="btn" id="mt-done">${t("tools.mark_done")}</button>`);
+      m.querySelector("#mt-done").onclick = () => { m.remove(); toast(t("tools.mini_task_done")); };
+    }
+  };
+
+  // Add lecture modal (text / extracted file)
+  const openAddLectureModal = (prefillText = "", prefillTitle = "", source = "text") => {
+    const m = modal(`<h2>${t("tools.add_lecture")}</h2>
+      <datalist id="st-subjs-dl">${subjects.map(s => `<option value="${esc(s)}">`).join("")}</datalist>
+      <div class="f"><label>${t("tools.subj_lbl")}</label><div class="fp"><input id="al-subj" list="st-subjs-dl" placeholder="${t("tools.subj_ph")}" dir="auto" value="${esc(stFilterSubj || "")}"></div></div>
+      <div class="f"><label>${t("tools.title_lbl")}</label><div class="fp"><input id="al-title" placeholder="${t("tools.title_ph")}" dir="auto" value="${esc(prefillTitle)}"></div></div>
+      <div class="f"><label>${t("tools.text_lbl")}</label><textarea id="al-text" style="min-height:140px" placeholder="${t("tools.text_ph")}" dir="auto">${esc(prefillText)}</textarea></div>
+      <div class="err" id="al-e"></div>
+      <div class="row"><button type="button" class="btn" id="al-save">${t("tools.save_lecture")}</button></div>`);
+    m.querySelector("#al-save").onclick = async () => {
+      const subject = m.querySelector("#al-subj").value.trim();
+      const title = m.querySelector("#al-title").value.trim();
+      const text = m.querySelector("#al-text").value.trim();
+      if (!subject || !title || !text) {
+        m.querySelector("#al-e").innerHTML = `${ic("alert","sm")}<span>${t("tools.need_fields")}</span>`;
+        return;
+      }
+      await studyDB.put("lectures", { id: "lec_" + N(), subject, title, text, source, createdAt: N() });
+      m.remove(); toast(t("tools.saved_local")); views.home();
+    };
+  };
+
+  $("#st-add-txt").onclick = () => openAddLectureModal();
+  $("#st-add-pdf").onclick = () => $("#st-pdf-in").click();
+  $("#st-add-pptx").onclick = () => $("#st-pptx-in").click();
+  $("#st-add-rec").onclick = () => openLectureRecorderModal(subjects, () => views.home());
+
+  $("#st-pdf-in").onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    toast(t("tools.extracting"));
+    try {
+      const txt = await extractPdfText(f);
+      openAddLectureModal(txt, f.name.replace(/\.pdf$/i, ""), "pdf");
+    } catch { toast(t("tools.extract_fail")); openAddLectureModal("", f.name.replace(/\.pdf$/i, ""), "pdf"); }
+  };
+
+  $("#st-pptx-in").onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    toast(t("tools.extracting"));
+    try {
+      const txt = await extractPptxText(f);
+      if (!txt) toast(t("tools.pptx_empty"));
+      openAddLectureModal(txt, f.name.replace(/\.pptx$/i, ""), "pptx");
+    } catch { toast(t("tools.extract_fail")); openAddLectureModal("", f.name.replace(/\.pptx$/i, ""), "pptx"); }
+  };
+
+  // Pending recordings retry / delete
+  $("#pg").querySelectorAll("[data-rdel]").forEach(b => b.onclick = async () => {
+    await studyDB.del("recordings", b.dataset.rdel); views.home();
+  });
+  $("#pg").querySelectorAll("[data-rretry]").forEach(b => b.onclick = async () => {
+    const rec = await studyDB.get("recordings", b.dataset.rretry); if (!rec) return;
+    b.disabled = true; b.textContent = t("rec.transcribing");
+    try {
+      const audioBase64 = await blobToBase64(rec.blob);
+      const res = await callAI("transcribe", { audioBase64, mimeType: rec.mimeType || "audio/webm", durationSec: rec.durationSec || 60 });
+      await studyDB.put("lectures", { id: "lec_" + N(), title: rec.title, subject: rec.subject, text: res.text || "", source: "audio", createdAt: N() });
+      await studyDB.del("recordings", rec.id);
+      toast(t("tools.saved_local")); views.home();
+    } catch (err) {
+      b.disabled = false; b.textContent = t("tools.retry_transcribe");
+      toast(err?.message || t("ai.busy"));
+    }
+  });
+
+  // Lecture delete
+  $("#pg").querySelectorAll("[data-ldel]").forEach(b => b.onclick = async () => {
+    if (!await ask(t("tools.del_lecture_q"), { danger: true })) return;
+    await studyDB.del("lectures", b.dataset.ldel); views.home();
+  });
+
+  // Lecture AI Actions (summary / flashcards / questions / podcast)
+  const runAction = async (lec, action, forceRegen = false, btnEl = null) => {
+    if (!forceRegen) {
+      if (action === "summary" && lec.summary) {
+        const m = modal(`<h2>${t("tools.b_summary")}</h2><p class="muted sm">${esc(lec.title)}</p><div class="panel" style="white-space:pre-wrap;line-height:1.75" dir="auto">${esc(lec.summary)}</div><button type="button" class="btn sec sm" id="sm-rg">${t("ai.regen")}</button>`);
+        m.querySelector("#sm-rg").onclick = async () => { if (await ask(t("ai.regen_confirm"))) { m.remove(); runAction(lec, "summary", true, btnEl); } };
+        return;
+      }
+      if (action === "flashcards" && lec.flashcards?.length) {
+        return openFlashcardsModal(lec, () => views.home(), async () => { if (await ask(t("ai.regen_confirm"))) runAction(lec, "flashcards", true, btnEl); });
+      }
+      if (action === "questions" && lec.questions?.length) {
+        const m = modal(`<h2>${t("tools.b_questions")}</h2><p class="muted sm">${esc(lec.title)}</p>
+          <div style="max-height:58dvh;overflow:auto">${lec.questions.map((q, i) => `<div class="panel">
+            <b dir="auto">${i + 1}. ${esc(q.question)}</b>
+            ${q.options?.length ? `<ul style="padding-inline-start:18px;margin:6px 0">${q.options.map(o => `<li dir="auto">${esc(o)}</li>`).join("")}</ul>` : ""}
+            <details style="margin-top:6px"><summary class="link sm" style="min-height:28px;cursor:pointer">${t("tools.q_show")}</summary><div class="banner ok sm" dir="auto"><b>${t("tools.q_answer")}:</b> ${esc(q.answer)}${q.explanation ? "\n" + esc(q.explanation) : ""}</div></details>
+          </div>`).join("")}</div>
+          <button type="button" class="btn sec sm" id="qs-rg">${t("ai.regen")}</button>`);
+        m.querySelector("#qs-rg").onclick = async () => { if (await ask(t("ai.regen_confirm"))) { m.remove(); runAction(lec, "questions", true, btnEl); } };
+        return;
+      }
+      if (action === "podcast" && lec.podcast?.lines?.length) {
+        return openPodcastModal(lec, async () => { if (await ask(t("ai.regen_confirm"))) runAction(lec, "podcast", true, btnEl); });
+      }
+    }
+
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = t("tools.generating"); }
+    try {
+      const res = await callAI(action, { text: lec.text, title: lec.title, subject: lec.subject });
+      if (action === "summary") lec.summary = res.data?.text || "";
+      else if (action === "flashcards") lec.flashcards = (res.data?.cards || []).map(c => ({ ...c, nextReviewAt: 0 }));
+      else if (action === "questions") lec.questions = res.data?.questions || [];
+      else if (action === "podcast") lec.podcast = res.data || { title: lec.title, lines: [] };
+      await studyDB.put("lectures", lec);
+      toast(t("tools.saved_local"));
+      views.home();
+      runAction(lec, action, false, null);
+    } catch (err) {
+      toast(err?.message || t("ai.busy"));
+      views.home();
+    }
+  };
+
+  $("#pg").querySelectorAll("[data-la]").forEach(b => b.onclick = () => {
+    const lec = lectures.find(x => x.id === b.dataset.lid);
+    if (lec) runAction(lec, b.dataset.la, false, b);
+  });
+};
+
+
+const renderCommunityPosts=async(forceRefresh=false)=>{
   const needFetch=forceRefresh||!Array.isArray(homeFeedCache.posts);
   if(needFetch){
     await Promise.all([loadTitles(true),loadPostingCfg(true),loadFollowing()]);
@@ -3647,30 +5012,23 @@ views.home=async(forceRefresh=false)=>{
   loadSeenPosts();
   const canPost=canUserPost(prof,priv);
 
-  pg(`<div class="pghd">
-      <h1>${t("home.title")}</h1>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="ib" id="hm-ref" aria-label="${t("home.refresh")}" title="${t("home.refresh")}">${ic("rewind")}</button>
-        <button type="button" class="ib" id="q-match" aria-label="${t("nav.match")}" title="${t("nav.match")}">${ic("match")}</button>
-        <button type="button" class="ib" id="q-conf" aria-label="${t("nav.conf")}" title="${t("nav.conf")}">${ic("conf")}</button>
+  cpg(`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+      <div class="seg ${homeSubTab==="following"?"n":""}" id="hm-seg" style="flex:1">
+        <i class="ind"></i>
+        <button type="button" data-ht="all" aria-selected="${homeSubTab==="all"}">${t("home.tab_all")}</button>
+        <button type="button" data-ht="following" aria-selected="${homeSubTab==="following"}">${t("home.tab_following")}</button>
       </div>
-    </div>
-    <div class="seg ${homeSubTab==="following"?"n":""}" id="hm-seg" style="margin-bottom:12px;width:100%">
-      <i class="ind"></i>
-      <button type="button" data-ht="all" aria-selected="${homeSubTab==="all"}">${t("home.tab_all")}</button>
-      <button type="button" data-ht="following" aria-selected="${homeSubTab==="following"}">${t("home.tab_following")}</button>
+      <button type="button" class="ib" id="hm-ref" aria-label="${t("home.refresh")}" title="${t("home.refresh")}">${ic("rewind")}</button>
     </div>
     ${canPost?`<button type="button" class="composer" id="hm-new">${ic("edit","sm")}<span>${t("home.write_post")}</span></button>`:""}
     <div id="hm-feed">${SK}</div>`);
 
-  $("#hm-ref").onclick=()=>{homeFeedCache.posts=null;views.home(true)};
-  $("#q-match").onclick=()=>{tab="match";home()};
-  $("#q-conf").onclick=()=>{tab="conf";home()};
-  if($("#hm-new"))$("#hm-new").onclick=()=>openPostComposer(()=>views.home(true));
+  $("#hm-ref").onclick=()=>{homeFeedCache.posts=null;renderCommunityPosts(true)};
+  if($("#hm-new"))$("#hm-new").onclick=()=>openPostComposer(()=>renderCommunityPosts(true));
   $("#hm-seg").onclick=e=>{
     const b=e.target.closest("[data-ht]");if(!b)return;
     homeSubTab=b.dataset.ht;
-    views.home(false);
+    renderCommunityPosts(false);
   };
 
   if(needFetch){
@@ -3686,7 +5044,6 @@ views.home=async(forceRefresh=false)=>{
       $("#hm-feed").innerHTML=`<div class="empty"><i>${ic("home")}</i><p>${t("home.empty_following")}</p></div>`;
       return;
     }
-    // Limitation: Following filters the cached 7-day / newest-100 feed, so followed users' posts older than that window won't appear.
     allPosts=raw.filter(p=>myFollowingSet.has(p.uid)).sort((a,b)=>(b.createdMs||ms(b.createdAt))-(a.createdMs||ms(a.createdAt)));
   }else{
     const myCid=getUserColId(prof),myMid=getUserMajId(prof);
@@ -3711,7 +5068,6 @@ views.home=async(forceRefresh=false)=>{
     if(qp)try{history.replaceState(null,"",location.pathname)}catch{}
   }
 
-  // Check liked status for visible batch
   let showCount=10;
   let io=null;
   const renderFeed=()=>{
@@ -3727,7 +5083,7 @@ views.home=async(forceRefresh=false)=>{
       if(!document.body.contains(feedEl))return;
       feedEl.innerHTML=slice.map(p=>postCardHtml(p,myLikedPosts.has(p.id))).join("")
         +(allPosts.length>showCount?`<button type="button" class="btn sec" id="hm-more" style="margin-top:8px">${t("settings.load_more")}</button>`:"");
-      bindPostEvents(feedEl,slice,()=>views.home());
+      bindPostEvents(feedEl,slice,()=>renderCommunityPosts(false));
       if($("#hm-more"))$("#hm-more").onclick=()=>{showCount+=10;renderFeed()};
 
       if(io)io.disconnect();
@@ -3752,122 +5108,1009 @@ views.home=async(forceRefresh=false)=>{
   renderFeed();
 };
 
-/* ---- 0b. LIBRARY: QUIZZES (Part E) & SUMMARIES BANK (Part F) ---- */
-let libTab="quizzes";
-let libColId="",libMajId="",libCourseId="";
-views.library=async()=>{
-  await loadCatalog();
-  const cols=CATALOG?.colleges||[];
-  if(!libColId)libColId=getUserColId(prof)||(cols[0]?.id||"");
-  const curCol=cols.find(c=>c.id===libColId)||cols[0];
-  const majors=curCol?.majors||[];
-  if(!libMajId||!majors.some(m=>m.id===libMajId))libMajId=(majors.some(m=>m.id===getUserMajId(prof))?getUserMajId(prof):(majors[0]?.id||""));
-
-  const courses=libMajId?await rows("courses",where("majorId","==",libMajId)):[];
-  if(!libCourseId||!courses.some(c=>c.id===libCourseId))libCourseId=courses[0]?.id||"";
-
-  pg(`<div class="pghd"><h1>${t("lib.title")}</h1></div>
-    <div class="seg ${libTab==="summaries"?"n":""}" id="lib-seg" style="margin-bottom:14px;width:100%">
+views.community=async()=>{
+  const idx=communityTab==="match"?"s1":(communityTab==="conf"?"s2":"s0");
+  pg(`<div class="pghd"><h1>${t("community.title")}</h1></div>
+    <div class="seg seg3 ${idx}" id="cm-seg" style="margin-bottom:14px;width:100%">
       <i class="ind"></i>
-      <button type="button" data-lt="quizzes" aria-selected="${libTab==="quizzes"}">${t("lib.quizzes")}</button>
-      <button type="button" data-lt="summaries" aria-selected="${libTab==="summaries"}">${t("lib.summaries")}</button>
+      <button type="button" data-ct="posts" aria-selected="${communityTab==="posts"}">${ic("home","sm")}<span>${t("community.posts")}</span></button>
+      <button type="button" data-ct="match" aria-selected="${communityTab==="match"}">${ic("match","sm")}<span>${t("community.match")}</span></button>
+      <button type="button" data-ct="conf" aria-selected="${communityTab==="conf"}">${ic("conf","sm")}<span>${t("community.conf")}</span></button>
     </div>
-    <div class="panel" style="margin-top:0">
-      <div class="f" style="margin-top:0"><label>${t("ob.college")}</label><div class="fp"><select id="lb-col">${cols.map(c=>`<option value="${esc(c.id)}" ${c.id===libColId?"selected":""}>${esc(getColName(c))}</option>`).join("")}</select></div></div>
-      <div class="f"><label>${t("ob.major")}</label><div class="fp"><select id="lb-maj">${majors.map(m=>`<option value="${esc(m.id)}" ${m.id===libMajId?"selected":""}>${esc(getMajName(m))}</option>`).join("")}</select></div></div>
-      <div class="f" style="margin-bottom:0"><label>${t("study.course_ph")}</label><div class="fp"><select id="lb-crs">${courses.length?courses.map(c=>`<option value="${esc(c.id)}" ${c.id===libCourseId?"selected":""}>${esc((L==="en"?c.en:c.ar)||c.ar||c.en)}</option>`).join(""):`<option value="">${t("lib.no_courses")}</option>`}</select></div></div>
+    <div id="cm-body">${SK}</div>`);
+
+  $("#cm-seg").onclick=e=>{
+    const b=e.target.closest("[data-ct]");if(!b)return;
+    const next=b.dataset.ct;
+    if(next===communityTab)return;
+    communityTab=next;
+    vib(8);
+    views.community();
+  };
+
+  if(communityTab==="match")await views.match();
+  else if(communityTab==="conf")await views.conf();
+  else await renderCommunityPosts(false);
+};
+
+
+/* ---------- PART G: Paid Plans, Expiry & Manual CliQ Payment ---------- */
+const PLAN_ORDER = ["free", "bronze", "silver", "gold", "platinum"];
+const PLANS_CFG_DEFAULT = {
+  cliqAlias: "INUSTUDY",
+  whatsapp: "962790000000",
+  plans: {
+    free:     { monthly: 0,  semester: 0,  textDay: 8,   podcastWk: 1, transcribeMin: 10,  quizMax: 10 },
+    bronze:   { monthly: 2,  semester: 6,  textDay: 20,  podcastWk: 3, transcribeMin: 30,  quizMax: 20 },
+    silver:   { monthly: 5,  semester: 16, textDay: 40,  podcastWk: 5, transcribeMin: 60,  quizMax: 30 },
+    gold:     { monthly: 7,  semester: 22, textDay: 70,  podcastWk: 6, transcribeMin: 90,  quizMax: 40 },
+    platinum: { monthly: 10, semester: 32, textDay: 120, podcastWk: 7, transcribeMin: 150, quizMax: 50 }
+  }
+};
+let PLANS_CFG = JSON.parse(JSON.stringify(PLANS_CFG_DEFAULT));
+let _plansLoaded = false;
+
+async function loadPlansConfig(force = false) {
+  if (_plansLoaded && !force) return PLANS_CFG;
+  try {
+    const s = await getDoc(doc(db, "config", "plans"));
+    if (s.exists()) {
+      const d = s.data();
+      PLANS_CFG = {
+        cliqAlias: d.cliqAlias || PLANS_CFG_DEFAULT.cliqAlias,
+        whatsapp: d.whatsapp || PLANS_CFG_DEFAULT.whatsapp,
+        plans: {}
+      };
+      for (const k of PLAN_ORDER) {
+        PLANS_CFG.plans[k] = { ...PLANS_CFG_DEFAULT.plans[k], ...(d.plans?.[k] || {}) };
+      }
+    }
+    _plansLoaded = true;
+  } catch (e) { console.warn("loadPlansConfig:", e); }
+  return PLANS_CFG;
+}
+
+function getEffectivePlan(u) {
+  const p = u?.plan || "free";
+  if (p === "free") return "free";
+  const exp = u?.planExpiresAt ? ms(u.planExpiresAt) : 0;
+  if (exp && exp < N()) return "free";
+  return PLANS_CFG.plans[p] ? p : "free";
+}
+
+function planDaysLeft(u) {
+  const p = getEffectivePlan(u);
+  if (p === "free" || !u?.planExpiresAt) return null;
+  const diff = ms(u.planExpiresAt) - N();
+  if (diff <= 0) return 0;
+  return Math.ceil(diff / 864e5);
+}
+
+function expiryBannerHtml(u) {
+  const dl = planDaysLeft(u);
+  if (dl === null || dl > 5) return "";
+  const msg = dl <= 0 ? t("plans.exp_today") : t("plans.exp_soon", { n: dl });
+  return `<div class="exp-banner"><span>${esc(msg)}</span><button type="button" class="upgrade-pill-btn" data-open-plans="1">${esc(t("plans.upgrade_now"))}</button></div>`;
+}
+
+function bindPlansButtons(root = document) {
+  root.querySelectorAll("[data-open-plans]").forEach(b => {
+    b.onclick = () => openPlansPage();
+  });
+}
+
+function genRefCode() {
+  return "INU-" + Math.floor(1000 + Math.random() * 9000);
+}
+
+async function compressReceipt200KB(file) {
+  const dataUrl = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+  const img = await new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = rej;
+    i.src = dataUrl;
+  });
+  const maxDim = 1200;
+  let w = img.width, h = img.height;
+  if (w > maxDim || h > maxDim) {
+    const ratio = Math.min(maxDim / w, maxDim / h);
+    w = Math.round(w * ratio);
+    h = Math.round(h * ratio);
+  }
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+
+  let q = 0.78;
+  let out = cv.toDataURL("image/jpeg", q);
+  while (out.length > 265000 && q > 0.25) {
+    q -= 0.1;
+    out = cv.toDataURL("image/jpeg", q);
+  }
+  if (out.length > 270000) {
+    const cv2 = document.createElement("canvas");
+    cv2.width = Math.round(w * 0.7);
+    cv2.height = Math.round(h * 0.7);
+    cv2.getContext("2d").drawImage(cv, 0, 0, cv2.width, cv2.height);
+    out = cv2.toDataURL("image/jpeg", 0.55);
+  }
+  return out;
+}
+
+async function openPlansPage(dur = "monthly") {
+  await loadPlansConfig();
+  const curPlan = getEffectivePlan(prof);
+  const expStr = prof?.planExpiresAt && curPlan !== "free"
+    ? new Date(ms(prof.planExpiresAt)).toLocaleDateString(L === "ar" ? "ar-JO" : "en-US")
+    : "";
+
+  const draw = (dKey) => {
+    shell(`<div class="subhd"><button type="button" class="ib ghost" id="pl-bk" aria-label="${t("back")}">${ic("back","flip")}</button><h1>${esc(t("plans.title"))}</h1></div>
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div><b>${esc(t("plans.current"))}:</b> ${esc(t("plans.names." + curPlan))}</div>
+        ${expStr ? `<span class="muted sm tnum">${esc(t("plans.expires_on", { d: expStr }))}</span>` : ""}
+      </div>
+      <div class="plan-toggle" id="pl-tog">
+        <button type="button" data-d="monthly" class="${dKey === "monthly" ? "on" : ""}">${esc(t("plans.monthly"))}</button>
+        <button type="button" data-d="semester" class="${dKey === "semester" ? "on" : ""}">${esc(t("plans.semester"))}</button>
+      </div>
+      <div class="plan-grid">
+        ${PLAN_ORDER.map(k => {
+          const pc = PLANS_CFG.plans[k];
+          const price = dKey === "semester" ? pc.semester : pc.monthly;
+          const isCur = curPlan === k;
+          const priceTxt = k === "free" ? t("plans.free_lbl") : `${price} ${t(dKey === "semester" ? "plans.per_sem" : "plans.per_mo")}`;
+          return `<div class="plan-card ${isCur ? "active" : ""} ${k === "silver" ? "pop" : ""}">
+            <div class="pl-hd">
+              <b style="font-size:17px">${esc(t("plans.names." + k))}</b>
+              <span class="pl-price tnum">${esc(priceTxt)}</span>
+            </div>
+            <ul>
+              <li>${esc(t("plans.feat_text", { n: pc.textDay }))}</li>
+              <li>${esc(t("plans.feat_pod", { n: pc.podcastWk }))}</li>
+              <li>${esc(t("plans.feat_tr", { n: pc.transcribeMin }))}</li>
+              <li>${esc(t("plans.feat_q", { n: pc.quizMax }))}</li>
+            </ul>
+            ${k !== "free" ? `<button type="button" class="btn sm" data-pick-plan="${k}" style="margin-top:4px">${esc(t("plans.choose"))}</button>` : ""}
+          </div>`;
+        }).join("")}
+      </div>`, true);
+    $("#pl-bk").onclick = () => go(tab || "me");
+    $("#pl-tog").querySelectorAll("[data-d]").forEach(b => b.onclick = () => draw(b.dataset.d));
+    app.querySelectorAll("[data-pick-plan]").forEach(b => b.onclick = () => openCliqPaymentModal(b.dataset.pickPlan, dKey));
+  };
+  draw(dur);
+}
+
+function openCliqPaymentModal(planKey, durKey) {
+  const pc = PLANS_CFG.plans[planKey] || PLANS_CFG_DEFAULT.plans.bronze;
+  const amount = durKey === "semester" ? pc.semester : pc.monthly;
+  const refCode = genRefCode();
+  const waNum = String(PLANS_CFG.whatsapp || "").replace(/[^\d]/g, "");
+  const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(refCode + " - " + t("plans.names." + planKey))}`;
+  let receiptDataUrl = "";
+
+  const m = modal(`<h2>${esc(t("plans.cliq_title"))}</h2>
+    <p class="muted sm" style="margin:4px 0 8px">${esc(t("plans.names." + planKey))} · ${esc(t(durKey === "semester" ? "plans.semester" : "plans.monthly"))}</p>
+    <div class="cliq-box">
+      <div class="cliq-row"><span class="muted sm">${esc(t("plans.amount"))}</span><b class="tnum">${amount} ${esc(L === "ar" ? "د.أ" : "JOD")}</b></div>
+      <div class="cliq-row">
+        <div><div class="muted sm">${esc(t("plans.alias"))}</div><b dir="ltr">${esc(PLANS_CFG.cliqAlias)}</b></div>
+        <button type="button" class="btn sec sm" id="cq-cp-alias">${esc(t("plans.copy"))}</button>
+      </div>
+      <div class="cliq-row">
+        <div><div class="muted sm">${esc(t("plans.ref"))}</div><b dir="ltr">${esc(refCode)}</b></div>
+        <button type="button" class="btn sec sm" id="cq-cp-ref">${esc(t("plans.copy"))}</button>
+      </div>
+      <a class="btn sec sm" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" style="text-align:center">${esc(t("plans.whatsapp"))}</a>
+    </div>
+    <div class="f"><label>${esc(t("plans.phone"))}</label><div class="fp"><input id="cq-ph" type="tel" dir="ltr" placeholder="${esc(t("plans.phone_ph"))}"></div></div>
+    <div class="f"><label>${esc(t("plans.email"))}</label><div class="fp"><input id="cq-em" type="email" dir="ltr" placeholder="${esc(t("plans.email_ph"))}" value="${esc(user?.email || "")}"></div></div>
+    <div class="f">
+      <label>${esc(t("plans.receipt"))}</label>
+      <input type="file" id="cq-file" accept="image/*" style="font-size:13px;width:100%">
+      <div class="muted sm" id="cq-file-st" style="margin-top:4px"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="cq-sub">${esc(t("plans.submit_req"))}</button></div>`);
+
+  const cpText = async (txt) => {
+    try { await navigator.clipboard.writeText(txt); toast(t("plans.copied")); } catch { toast(txt); }
+  };
+  m.querySelector("#cq-cp-alias").onclick = () => cpText(PLANS_CFG.cliqAlias);
+  m.querySelector("#cq-cp-ref").onclick = () => cpText(refCode);
+  m.querySelector("#cq-file").onchange = async (e) => {
+    const f = e.target.files?.[0];
+    const st = m.querySelector("#cq-file-st");
+    if (!f) { receiptDataUrl = ""; st.textContent = ""; return; }
+    try {
+      receiptDataUrl = await compressReceipt200KB(f);
+      const kb = Math.round((receiptDataUrl.length * 0.75) / 1024);
+      st.textContent = t("plans.receipt_ok", { n: kb });
+    } catch {
+      receiptDataUrl = "";
+      st.textContent = t("plans.receipt_err");
+    }
+  };
+  m.querySelector("#cq-sub").onclick = async () => {
+    const phone = m.querySelector("#cq-ph").value.trim();
+    const email = m.querySelector("#cq-em").value.trim();
+    if (!phone) return toast(t("plans.need_phone"));
+    if (!receiptDataUrl) return toast(t("plans.need_receipt"));
+    const btn = m.querySelector("#cq-sub"); btn.disabled = true;
+    try {
+      await addDoc(col("paymentRequests"), {
+        uid: user.uid,
+        name: myName(),
+        plan: planKey,
+        duration: durKey,
+        amount,
+        refCode,
+        phone,
+        email,
+        receipt: receiptDataUrl,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      m.remove();
+      toast(t("plans.req_sent"));
+      if (tab === "me") views.me();
+    } catch (e) {
+      btn.disabled = false;
+      toast(errMsg(e));
+    }
+  };
+}
+
+async function renderMyPlanRequests(el) {
+  if (!el || !user) return;
+  try {
+    const reqs = (await rows("paymentRequests", where("uid", "==", user.uid)))
+      .sort((a, b) => ms(b.createdAt) - ms(a.createdAt)).slice(0, 5);
+    if (!reqs.length) { el.innerHTML = ""; return; }
+    el.innerHTML = `<div class="panel" style="margin-top:12px">
+      <b style="display:block;margin-bottom:8px">${esc(t("plans.my_reqs"))}</b>
+      ${reqs.map(r => {
+        const stCls = r.status === "approved" ? "s-ok" : (r.status === "rejected" ? "s-rej" : "s-pending");
+        const stLbl = r.status === "approved" ? t("plans.st_approved") : (r.status === "rejected" ? t("plans.st_rejected") : t("plans.st_pending"));
+        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)">
+          <div class="sm"><b>${esc(t("plans.names." + (r.plan || "bronze")))}</b> · <span dir="ltr">${esc(r.refCode || "")}</span>${r.reason ? `<div class="muted sm">${esc(r.reason)}</div>` : ""}</div>
+          <span class="tag ${stCls}">${esc(stLbl)}</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+  } catch { el.innerHTML = ""; }
+}
+
+/* ---------- PART F: Challenges (Test with a friend) & Hash Invite Routing ---------- */
+const CHALLENGE_TTL_MS = 7 * 864e5;
+const SUM_ALLOWED_DOMAINS = [
+  "drive.google.com", "docs.google.com",
+  "dropbox.com", "dl.dropboxusercontent.com",
+  "onedrive.live.com", "1drv.ms", "sharepoint.com",
+  "notion.so", "notion.site",
+  "canva.com", "github.com", "mediafire.com", "box.com"
+];
+
+function isAllowedSummaryUrl(raw) {
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:") return false;
+    const host = u.hostname.toLowerCase();
+    return SUM_ALLOWED_DOMAINS.some(d => host === d || host.endsWith("." + d));
+  } catch { return false; }
+}
+
+function getHashChallengeId() {
+  const h = location.hash || "";
+  const m = h.match(/^#\/challenge\/([A-Za-z0-9_-]+)/);
+  return m ? m[1] : "";
+}
+
+async function copyChallengeInviteLink(challengeId) {
+  const link = location.href.split("#")[0] + "#/challenge/" + challengeId;
+  try { await navigator.clipboard.writeText(link); toast(t("chal.invite_copied")); }
+  catch { prompt(t("chal.copy_invite"), link); }
+}
+
+async function ensureChallengeDoc(quiz, creatorScore, creatorTotal, targetUid = "") {
+  const majKey = getUserMajId(prof) || prof?.major || "";
+  const cleanQs = (quiz.questions || []).map(q => ({
+    text: String(q.text || ""),
+    options: Array.isArray(q.options) ? q.options.map(String) : [],
+    correctIndex: Number(q.correctIndex ?? 0),
+    explanation: String(q.explanation || "")
+  }));
+  const initResults = {};
+  if (typeof creatorScore === "number") {
+    initResults[user.uid] = { name: myName(), score: creatorScore, total: creatorTotal ?? cleanQs.length, answers: [], at: N() };
+  }
+  const ref = await addDoc(col("challenges"), {
+    quizTitle: quiz.title || "",
+    subject: quiz.subject || "",
+    difficulty: quiz.difficulty || "medium",
+    qType: quiz.qType || "mcq",
+    lang: quiz.lang || L,
+    questions: cleanQs,
+    creatorUid: user.uid,
+    creatorName: myName(),
+    creatorScore: typeof creatorScore === "number" ? creatorScore : null,
+    creatorTotal: typeof creatorTotal === "number" ? creatorTotal : cleanQs.length,
+    targetUid: targetUid || "",
+    major: majKey,
+    createdAt: serverTimestamp(),
+    expiresAt: N() + CHALLENGE_TTL_MS,
+    results: initResults
+  });
+  return ref.id;
+}
+
+async function openPickFriendForChallenge(quiz, resultObj = null) {
+  const majId = getUserMajId(prof);
+  const cScore = resultObj ? resultObj.score : null;
+  const cTotal = resultObj ? resultObj.total : (quiz.questions?.length || 0);
+
+  const m = modal(`<h2>${esc(t("chal.pick_title"))}</h2>
+    <p class="muted sm" style="margin-top:2px">${esc(t("chal.pick_sub"))}</p>
+    <button type="button" class="btn sec sm" id="ch-copy-inv" style="width:100%;margin:8px 0">${esc(t("chal.copy_invite"))}</button>
+    <div class="fp"><input id="ch-ps" placeholder="${esc(t("chal.search_ph"))}" dir="auto"></div>
+    <div id="ch-plist" style="max-height:50vh;overflow-y:auto;margin-top:10px">${SK}</div>`);
+
+  m.querySelector("#ch-copy-inv").onclick = async () => {
+    try {
+      const cid = await ensureChallengeDoc(quiz, cScore, cTotal, "");
+      await copyChallengeInviteLink(cid);
+    } catch (e) { toast(errMsg(e)); }
+  };
+
+  let peers = [];
+  try {
+    const qPeers = majId
+      ? await rows("users", where("majorId", "==", majId), limit(60))
+      : await rows("users", limit(40));
+    peers = qPeers.filter(u => u.id !== user.uid && !blk.has(u.id));
+  } catch (e) { console.warn(e); }
+
+  const drawList = () => {
+    const q = (m.querySelector("#ch-ps").value || "").trim().toLowerCase();
+    const filtered = q ? peers.filter(u => (((u.first || "") + " " + (u.last || "")).toLowerCase().includes(q))) : peers;
+    const box = m.querySelector("#ch-plist");
+    if (!filtered.length) { box.innerHTML = `<p class="muted sm">${esc(t("chal.no_peers"))}</p>`; return; }
+    box.innerHTML = filtered.map(u => {
+      const nm = ((u.first || "") + " " + (u.last || "")).trim();
+      return `<div class="panel" style="display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;cursor:pointer" data-peer="${esc(u.id)}">
+        ${av({ name: nm, photo: u.photo }, 42)}
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700" class="clamp1">${esc(nm)} ${verifiedBadges(getUserBadges(u), 14)}</div>
+          <div class="muted sm clamp1">${esc(resolveMajLabel(u))}</div>
+        </div>
+        ${pointsBadge(u.points || 0, 14)}
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-peer]").forEach(row => row.onclick = () => {
+      const peer = peers.find(x => x.id === row.dataset.peer);
+      if (!peer) return;
+      m.remove();
+      openFullScreenFriendProfile(peer, quiz, cScore, cTotal);
+    });
+  };
+  m.querySelector("#ch-ps").oninput = drawList;
+  drawList();
+}
+
+function openFullScreenFriendProfile(peer, quiz, cScore, cTotal) {
+  const nm = ((peer.first || "") + " " + (peer.last || "")).trim();
+  const yrStr = S[L].years[(peer.year || 1) - 1] || "";
+  const badges = getUserBadges(peer);
+  const ov = document.createElement("div");
+  ov.className = "full-prof-ov";
+  ov.innerHTML = `<div class="full-prof-hd">
+      <button type="button" class="ib" id="fpf-bk" aria-label="${t("back")}">${ic("back","flip")}</button>
+      <span class="muted sm">${esc(t("chal.pick_title"))}</span>
+      <span style="width:36px"></span>
+    </div>
+    <div class="full-prof-body">
+      ${av({ name: nm, photo: peer.photo }, 104)}
+      <h2 style="margin:6px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center">
+        <span>${esc(nm)}</span>
+        ${badges.length ? verifiedBadges(badges, 20, { pills: true }) : ""}
+      </h2>
+      <div class="muted">${esc(resolveMajLabel(peer))}${yrStr ? " · " + esc(yrStr) : ""}</div>
+      <div style="margin:6px 0">${pointsBadge(peer.points || 0, 18)}</div>
+      <div class="panel" style="width:100%;text-align:start;margin-top:8px">
+        <div class="sm muted">${esc(quiz.subject || "")}</div>
+        <div style="font-weight:700;margin-top:2px" dir="auto">${esc(quiz.title || "")}</div>
+        <div class="muted sm tnum" style="margin-top:4px">${esc(t("lab.questions_cnt", { n: quiz.questions?.length || 0 }))} · ${esc(t("lab.diff_" + (quiz.difficulty || "medium")))}</div>
+      </div>
+      <button type="button" class="btn" id="fpf-send" style="width:100%;margin-top:12px">${esc(t("chal.send_btn"))}</button>
+    </div>`;
+  document.body.appendChild(ov);
+  ov.querySelector("#fpf-bk").onclick = () => ov.remove();
+  ov.querySelector("#fpf-send").onclick = async () => {
+    const btn = ov.querySelector("#fpf-send"); btn.disabled = true;
+    try {
+      const challengeId = await ensureChallengeDoc(quiz, cScore, cTotal, peer.id);
+      const members = [user.uid, peer.id].sort();
+      const cid = "dm_" + members.join("_");
+      await setDoc(doc(db, "convos", cid), {
+        type: "dm",
+        members,
+        names: { [user.uid]: myName(), [peer.id]: nm },
+        last: t("chal.from_card", { n: myName() }),
+        lastFrom: user.uid,
+        at: serverTimestamp()
+      }, { merge: true });
+      await addDoc(collection(db, "convos", cid, "messages"), {
+        from: user.uid,
+        type: "challenge",
+        challengeId,
+        subject: quiz.subject || quiz.title || "",
+        count: quiz.questions?.length || 0,
+        difficulty: quiz.difficulty || "medium",
+        senderName: myName(),
+        at: serverTimestamp()
+      });
+      ov.remove();
+      toast(t("chal.sent"));
+    } catch (e) {
+      btn.disabled = false;
+      toast(errMsg(e));
+    }
+  };
+}
+
+async function openChallengeRunner(challengeId) {
+  let snap;
+  try { snap = await getDoc(doc(db, "challenges", challengeId)); }
+  catch (e) { toast(errMsg(e)); return; }
+  if (!snap.exists()) { toast(t("chal.not_found")); return; }
+  const ch = { id: snap.id, ...snap.data() };
+  if (ch.expiresAt && ch.expiresAt < N()) {
+    deleteDoc(doc(db, "challenges", ch.id)).catch(() => {});
+    toast(t("chal.expired"));
+    return;
+  }
+  const qs = ch.questions || [];
+  if (!qs.length) { toast(t("chal.not_found")); return; }
+
+  const drawComparison = (myRes) => {
+    const results = ch.results || {};
+    const myEntry = myRes || results[user.uid];
+    const otherUid = Object.keys(results).find(k => k !== user.uid);
+    const otherEntry = otherUid ? results[otherUid] : (ch.creatorUid !== user.uid && ch.creatorScore != null ? { name: ch.creatorName, score: ch.creatorScore, total: ch.creatorTotal || qs.length } : null);
+    const myS = myEntry?.score ?? 0, myT = myEntry?.total ?? qs.length;
+    const oS = otherEntry?.score ?? null, oT = otherEntry?.total ?? qs.length;
+    const winTxt = oS === null ? t("chal.waiting_friend") : (myS > oS ? t("chal.winner_you") : (myS < oS ? t("chal.winner_friend") : t("chal.winner_tie")));
+
+    shell(`<div class="subhd"><button type="button" class="ib ghost" id="ch-bk" aria-label="${t("back")}">${ic("back","flip")}</button><h1>${esc(t("chal.compare_title"))}</h1></div>
+      <div class="panel soft" style="text-align:center"><b style="color:#0F2D5E;font-size:16px">${esc(winTxt)}</b></div>
+      <div class="chal-cmp-grid">
+        <div class="chal-cmp-box ${oS !== null && myS >= oS ? "win" : ""}">
+          <div class="muted sm">${esc(t("chal.you"))}</div>
+          <div class="sc tnum">${myS}/${myT}</div>
+        </div>
+        <div class="chal-cmp-box ${oS !== null && oS > myS ? "win" : ""}">
+          <div class="muted sm">${esc(otherEntry?.name || t("chal.friend"))}</div>
+          <div class="sc tnum">${oS !== null ? `${oS}/${oT}` : "—"}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button type="button" class="btn sec sm" id="ch-cp2" style="flex:1">${esc(t("chal.copy_invite"))}</button>
+        <button type="button" class="btn sm" id="ch-done" style="flex:1">${esc(t("lab.back_lab"))}</button>
+      </div>
+      <h3 style="margin:8px 0">${esc(t("lab.wrong_review"))}</h3>
+      ${renderWrongReviewHtml(qs, myEntry?.answers || [])}`, true);
+    $("#ch-bk").onclick = () => { tab = "library"; views.library(); };
+    $("#ch-done").onclick = () => { tab = "library"; views.library(); };
+    $("#ch-cp2").onclick = () => copyChallengeInviteLink(ch.id);
+  };
+
+  if (ch.results?.[user.uid] && Array.isArray(ch.results[user.uid].answers) && ch.results[user.uid].answers.length) {
+    drawComparison(ch.results[user.uid]);
+    return;
+  }
+
+  const answers = new Array(qs.length).fill(-1);
+  shell(`<div class="subhd"><button type="button" class="ib ghost" id="ch-bk" aria-label="${t("back")}">${ic("back","flip")}</button><h1>${esc(ch.quizTitle || t("chal.card_title"))}</h1></div>
+    <div class="muted sm" style="margin-bottom:10px">${esc(ch.subject || "")} · ${esc(t("lab.diff_" + (ch.difficulty || "medium")))}</div>
+    <div id="ch-qbox">${qs.map((q, qi) => `<div class="panel">
+      <div class="muted sm tnum">${qi + 1} / ${qs.length}</div>
+      <h3 style="margin:6px 0 10px" dir="auto">${esc(q.text)}</h3>
+      <div>${(q.options || []).map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}" aria-pressed="false" dir="auto">${esc(opt)}</button>`).join("")}</div>
+    </div>`).join("")}</div>
+    <button type="button" class="btn" id="ch-sub" style="margin:12px 0;width:100%">${esc(t("lab.submit"))}</button>`, true);
+
+  $("#ch-bk").onclick = () => { tab = "library"; views.library(); };
+  app.querySelectorAll("[data-qi]").forEach(b => b.onclick = () => {
+    const qi = +b.dataset.qi, oi = +b.dataset.oi;
+    answers[qi] = oi;
+    app.querySelectorAll(`[data-qi="${qi}"]`).forEach(x => x.setAttribute("aria-pressed", +x.dataset.oi === oi));
+  });
+  $("#ch-sub").onclick = async () => {
+    let score = 0;
+    qs.forEach((q, i) => { if (answers[i] === q.correctIndex) score++; });
+    const myRes = { name: myName(), score, total: qs.length, answers, at: N() };
+    try {
+      await updateDoc(doc(db, "challenges", ch.id), { [`results.${user.uid}`]: myRes });
+    } catch (e) { console.warn("save challenge result:", e); }
+    awardPoints("challenge_complete", { challengeId: ch.id });
+    ch.results = { ...(ch.results || {}), [user.uid]: myRes };
+    drawComparison(myRes);
+  };
+}
+
+function renderWrongReviewHtml(qs, answers) {
+  const wrong = [];
+  qs.forEach((q, i) => {
+    const ua = answers[i] ?? -1;
+    if (ua !== q.correctIndex) wrong.push({ q, i, ua });
+  });
+  if (!wrong.length) return `<div class="banner ok"><b>${esc(t("lab.all_correct"))}</b></div>`;
+  return wrong.map(({ q, i, ua }) => `<div class="panel">
+    <div class="muted sm tnum">#${i + 1}</div>
+    <h3 style="margin:4px 0 8px" dir="auto">${esc(q.text)}</h3>
+    <p class="sm" style="color:var(--danger);margin:2px 0"><b>${esc(t("lab.your_ans"))}:</b> ${ua >= 0 ? esc(q.options?.[ua] || "") : esc(t("lab.unanswered"))}</p>
+    <p class="sm" style="color:var(--ok);margin:2px 0"><b>${esc(t("lab.correct_ans"))}:</b> ${esc(q.options?.[q.correctIndex] || "")}</p>
+    ${q.explanation ? `<div class="banner ok" style="margin:8px 0 0"><b>${esc(t("lab.explanation"))}:</b> <span dir="auto">${esc(q.explanation)}</span></div>` : ""}
+  </div>`).join("");
+}
+
+async function renderInviteCardIfHash() {
+  const cid = getHashChallengeId();
+  if (!cid) return;
+  try { localStorage.setItem("pending_challenge_id", cid); } catch {}
+  try {
+    const snap = await getDoc(doc(db, "challenges", cid));
+    const slot = $("#chal-inv-slot");
+    if (!slot) return;
+    if (!snap.exists() || (snap.data().expiresAt && snap.data().expiresAt < N())) {
+      slot.innerHTML = `<div class="chal-invite-card"><p class="muted">${esc(t("chal.expired"))}</p></div>`;
+      return;
+    }
+    const ch = snap.data();
+    slot.innerHTML = `<div class="chal-invite-card">
+      <div style="font-weight:800;color:#0F2D5E;font-size:18px">${esc(t("chal.invite_title"))}</div>
+      <p style="margin:6px 0">${esc(t("chal.invite_from", { n: ch.creatorName || "" }))}</p>
+      <div class="muted sm" style="margin-bottom:8px">${esc(ch.subject || "")} · ${esc(t("lab.questions_cnt", { n: ch.questions?.length || 0 }))} · ${esc(t("lab.diff_" + (ch.difficulty || "medium")))}</div>
+      <div class="sm" style="color:#F26B21;font-weight:700">${esc(t("chal.signin_to_start"))}</div>
+    </div>`;
+  } catch (e) { console.warn("inviteCard:", e); }
+}
+
+async function openPendingChallengeIfAny() {
+  let cid = getHashChallengeId();
+  if (!cid) { try { cid = localStorage.getItem("pending_challenge_id") || ""; } catch {} }
+  if (!cid) return false;
+  try { localStorage.removeItem("pending_challenge_id"); } catch {}
+  if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch {} }
+  await openChallengeRunner(cid);
+  return true;
+}
+
+/* ---------- PART E: Library (Lab & Peer-Shared Summaries) ---------- */
+let libTab = "lab";
+let labSub = "new";
+let sumFilterSubj = "";
+let sumFilterQ = "";
+
+views.library = async () => {
+  await loadPlansConfig();
+  pg(`<div class="pghd"><h1>${esc(t("lib.title"))}</h1></div>
+    <div class="seg ${libTab === "summaries" ? "n" : ""}" id="lib-seg" style="margin-bottom:14px;width:100%">
+      <i class="ind"></i>
+      <button type="button" data-lt="lab" aria-selected="${libTab === "lab"}">${esc(t("lab.tab"))}</button>
+      <button type="button" data-lt="summaries" aria-selected="${libTab === "summaries"}">${esc(t("sum.tab"))}</button>
     </div>
     <div id="lb-body">${SK}</div>`);
 
-  $("#lib-seg").onclick=e=>{const b=e.target.closest("[data-lt]");if(!b)return;libTab=b.dataset.lt;views.library()};
-  $("#lb-col").onchange=e=>{libColId=e.target.value;libMajId="";libCourseId="";views.library()};
-  $("#lb-maj").onchange=e=>{libMajId=e.target.value;libCourseId="";views.library()};
-  $("#lb-crs").onchange=e=>{libCourseId=e.target.value;renderLibBody()};
-
-  const renderLibBody=async()=>{
-    const body=$("#lb-body");if(!body)return;
-    if(!libCourseId){body.innerHTML=`<div class="empty"><i>${ic("library")}</i><p>${t("lib.no_courses")}</p></div>`;return}
-
-    if(libTab==="quizzes"){
-      const qs=await rows("quiz_questions",where("courseId","==",libCourseId));
-      if(!qs.length){body.innerHTML=`<div class="empty"><i>${ic("help")}</i><p>${t("lib.no_questions")}</p></div>`;return}
-      let qCount=Math.min(10,qs.length);
-      const drawSetup=()=>{
-        const presets=[5,10,15,20].filter(n=>n<=qs.length);
-        body.innerHTML=`<div class="panel">
-          <p class="muted sm tnum" style="margin-top:0">${t("lib.q_avail",{n:qs.length})}</p>
-          <label class="sec-lbl" style="margin-top:8px">${t("lib.q_count")}</label>
-          ${presets.length?`<div class="chips" style="margin-bottom:10px">${presets.map(n=>`<button type="button" class="chip" data-qp="${n}" aria-pressed="${qCount===n}">${n}</button>`).join("")}</div>`:""}
-          <div class="stepper"><button type="button" class="ib" id="q-dec" aria-label="-">−</button><span class="stepper-val" id="q-val">${qCount}</span><button type="button" class="ib" id="q-inc" aria-label="+">+</button></div>
-          <button type="button" class="btn" id="q-start" style="margin-top:16px">${t("lib.start_quiz")}</button>
-        </div>`;
-        const sync=()=>{
-          body.querySelector("#q-val").textContent=qCount;
-          body.querySelector("#q-dec").disabled=qCount<=1;
-          body.querySelector("#q-inc").disabled=qCount>=qs.length;
-          body.querySelectorAll("[data-qp]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.qp===qCount));
-        };
-        sync();
-        body.querySelectorAll("[data-qp]").forEach(b=>b.onclick=()=>{qCount=+b.dataset.qp;sync()});
-        body.querySelector("#q-dec").onclick=()=>{if(qCount>1){qCount--;sync()}};
-        body.querySelector("#q-inc").onclick=()=>{if(qCount<qs.length){qCount++;sync()}};
-        body.querySelector("#q-start").onclick=()=>{
-          const shuffled=[...qs].sort(()=>Math.random()-0.5).slice(0,qCount);
-          const answers=new Array(shuffled.length).fill(-1);
-          const drawQuiz=()=>{
-            body.innerHTML=shuffled.map((q,qi)=>`<div class="panel">
-              <div class="muted sm tnum">${qi+1} / ${shuffled.length}</div>
-              <h3 style="margin:6px 0 10px" dir="auto">${esc(q.text)}</h3>
-              <div>${(q.options||[]).map((opt,oi)=>`<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}" aria-pressed="${answers[qi]===oi}" dir="auto">${esc(opt)}</button>`).join("")}</div>
-            </div>`).join("")+`<button type="button" class="btn" id="q-sub" style="margin:12px 0">${t("lib.submit_quiz")}</button>`;
-            body.querySelectorAll("[data-qi]").forEach(b=>b.onclick=()=>{
-              const qi=+b.dataset.qi,oi=+b.dataset.oi;
-              answers[qi]=oi;
-              body.querySelectorAll(`[data-qi="${qi}"]`).forEach(x=>x.setAttribute("aria-pressed",+x.dataset.oi===oi));
-            });
-            body.querySelector("#q-sub").onclick=()=>{
-              let score=0;
-              shuffled.forEach((q,i)=>{if(answers[i]===q.correctIndex)score++});
-              body.innerHTML=`<div class="panel soft" style="text-align:center"><h2 style="margin:0">${t("lib.score",{s:score,n:shuffled.length})}</h2></div>`
-                +shuffled.map((q,qi)=>{
-                  const ua=answers[qi],ca=q.correctIndex,isOk=ua===ca;
-                  const wrArr=Array.isArray(q.wrongReasons)?q.wrongReasons:[];
-                  const whyWrong=(!isOk&&ua>=0&&wrArr[ua])?wrArr[ua]:"";
-                  return`<div class="panel">
-                    <div class="muted sm tnum">${qi+1} / ${shuffled.length}</div>
-                    <h3 style="margin:6px 0 10px" dir="auto">${esc(q.text)}</h3>
-                    <div>${(q.options||[]).map((opt,oi)=>{
-                      const cls=oi===ca?"correct":(oi===ua&&!isOk?"wrong":"");
-                      return`<div class="quiz-opt ${cls}" dir="auto">${esc(opt)}</div>`;
-                    }).join("")}</div>
-                    <p class="sm" style="margin-top:8px"><b>${t("lib.your_ans")}:</b> ${ua>=0?esc(q.options[ua]):t("lib.unanswered")}</p>
-                    <p class="sm" style="color:var(--ok)"><b>${t("lib.correct_ans")}:</b> ${esc(q.options[ca])}</p>
-                    ${q.explanation?`<div class="banner ok" style="margin:8px 0 0"><b>${t("lib.why_correct")}</b><span dir="auto">${esc(q.explanation)}</span></div>`:""}
-                    ${whyWrong?`<div class="banner danger" style="margin:8px 0 0"><b>${t("lib.why_wrong")}</b><span dir="auto">${esc(whyWrong)}</span></div>`:""}
-                  </div>`;
-                }).join("")+`<button type="button" class="btn" id="q-retake">${t("lib.retake")}</button>`;
-              body.querySelector("#q-retake").onclick=drawSetup;
-              window.scrollTo({top:0,behavior:"smooth"});
-            };
-          };
-          drawQuiz();
-        };
-      };
-      drawSetup();
-    }else{
-      const sums=await rows("summaries",where("courseId","==",libCourseId));
-      if(!sums.length){body.innerHTML=`<div class="empty"><i>${ic("book")}</i><p>${t("lib.no_summaries")}</p></div>`;return}
-      body.innerHTML=sums.map(s=>`<a class="sum-card" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
-        <div style="min-width:0;flex:1">
-          <div style="font-weight:700;font-size:16px" dir="auto">${esc(s.title)}</div>
-          ${s.doctor?`<div class="muted sm" dir="auto" style="margin-top:2px">${esc(s.doctor)}</div>`:""}
-        </div>
-        <span class="tag ${s.type==="exam"?"t-lost":"t-partner"}">${esc(s.type==="exam"?t("lib.type_exam"):t("lib.type_summary"))}</span>
-      </a>`).join("");
-    }
+  $("#lib-seg").onclick = e => {
+    const b = e.target.closest("[data-lt]");
+    if (!b) return;
+    libTab = b.dataset.lt;
+    views.library();
   };
-  renderLibBody();
+
+  if (libTab === "lab") await renderLabView($("#lb-body"));
+  else await renderSummariesPeerView($("#lb-body"));
 };
+
+async function renderLabView(container) {
+  const curPlan = getEffectivePlan(prof);
+  const planMaxQ = PLANS_CFG.plans[curPlan]?.quizMax || 10;
+  const [quizzesRaw, attemptsRaw] = await Promise.all([
+    studyDB.all("quizzes"),
+    studyDB.all("attempts")
+  ]);
+  const quizzes = quizzesRaw.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const attempts = attemptsRaw.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  container.innerHTML = `<div class="chips" id="lab-sub-tabs" style="margin-bottom:12px">
+      <button type="button" class="chip" data-ls="new" aria-pressed="${labSub === "new"}">${esc(t("lab.new_quiz"))}</button>
+      <button type="button" class="chip" data-ls="list" aria-pressed="${labSub === "list"}">${esc(t("lab.my_quizzes"))} (${quizzes.length})</button>
+      <button type="button" class="chip" data-ls="stats" aria-pressed="${labSub === "stats"}">${esc(t("lab.stats"))}</button>
+    </div>
+    <div id="lab-inner"></div>`;
+
+  container.querySelector("#lab-sub-tabs").onclick = e => {
+    const b = e.target.closest("[data-ls]");
+    if (!b) return;
+    labSub = b.dataset.ls;
+    renderLabView(container);
+  };
+
+  const inner = container.querySelector("#lab-inner");
+
+  if (labSub === "new") {
+    let srcMode = "text";
+    let loadedText = "";
+    inner.innerHTML = `<div class="panel">
+      <div class="chips" id="lb-src-chips" style="margin-bottom:10px">
+        <button type="button" class="chip" data-src="text" aria-pressed="true">${esc(t("lab.src_text"))}</button>
+        <button type="button" class="chip" data-src="pdf" aria-pressed="false">${esc(t("lab.src_pdf"))}</button>
+        <button type="button" class="chip" data-src="yt" aria-pressed="false">${esc(t("lab.src_yt"))}</button>
+      </div>
+      <div class="f" style="margin-top:0"><div class="fp"><input id="lq-title" placeholder="${esc(t("lab.title_ph"))}" dir="auto"></div></div>
+      <div class="f"><div class="fp"><input id="lq-subj" placeholder="${esc(t("lab.subj_ph"))}" dir="auto"></div></div>
+      <div id="lq-src-text"><textarea id="lq-txt" rows="5" placeholder="${esc(t("lab.text_ph"))}" dir="auto" style="width:100%"></textarea></div>
+      <div id="lq-src-pdf" hidden>
+        <input type="file" id="lq-pdf" accept="application/pdf" style="font-size:13px;width:100%">
+        <div class="muted sm" id="lq-pdf-st" style="margin-top:6px"></div>
+      </div>
+      <div id="lq-src-yt" hidden>
+        <div class="fp"><input id="lq-yt" type="url" dir="ltr" placeholder="${esc(t("lab.yt_ph"))}"></div>
+        <div class="muted sm" id="lq-yt-st" style="margin-top:6px"></div>
+      </div>
+      <div class="f"><label>${esc(t("lab.count", { m: planMaxQ }))}</label><div class="fp"><input id="lq-cnt" type="number" min="1" max="${planMaxQ}" value="${Math.min(10, planMaxQ)}"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px">
+        <div class="fp"><select id="lq-diff"><option value="easy">${esc(t("lab.diff_easy"))}</option><option value="medium" selected>${esc(t("lab.diff_medium"))}</option><option value="hard">${esc(t("lab.diff_hard"))}</option></select></div>
+        <div class="fp"><select id="lq-type"><option value="mcq">${esc(t("lab.type_mcq"))}</option><option value="tf">${esc(t("lab.type_tf"))}</option><option value="mixed" selected>${esc(t("lab.type_mixed"))}</option></select></div>
+        <div class="fp"><select id="lq-lang"><option value="ar" ${L === "ar" ? "selected" : ""}>العربية</option><option value="en" ${L === "en" ? "selected" : ""}>English</option></select></div>
+      </div>
+      <button type="button" class="btn" id="lq-gen" style="width:100%;margin-top:14px">${esc(t("lab.generate"))}</button>
+    </div>`;
+
+    inner.querySelector("#lb-src-chips").onclick = e => {
+      const b = e.target.closest("[data-src]"); if (!b) return;
+      srcMode = b.dataset.src;
+      inner.querySelectorAll("[data-src]").forEach(x => x.setAttribute("aria-pressed", x.dataset.src === srcMode));
+      inner.querySelector("#lq-src-text").hidden = srcMode !== "text";
+      inner.querySelector("#lq-src-pdf").hidden = srcMode !== "pdf";
+      inner.querySelector("#lq-src-yt").hidden = srcMode !== "yt";
+    };
+
+    inner.querySelector("#lq-pdf").onchange = async e => {
+      const f = e.target.files?.[0];
+      const st = inner.querySelector("#lq-pdf-st");
+      if (!f) { loadedText = ""; st.textContent = ""; return; }
+      try {
+        loadedText = await extractPdfText(f);
+        st.textContent = t("lab.pdf_loaded", { n: loadedText.length });
+      } catch {
+        loadedText = "";
+        st.textContent = t("lab.pdf_err");
+      }
+    };
+
+    inner.querySelector("#lq-gen").onclick = async () => {
+      const btn = inner.querySelector("#lq-gen");
+      const title = inner.querySelector("#lq-title").value.trim() || t("lab.new_quiz");
+      const subject = inner.querySelector("#lq-subj").value.trim();
+      const count = Math.max(1, Math.min(planMaxQ, parseInt(inner.querySelector("#lq-cnt").value || "10", 10)));
+      const difficulty = inner.querySelector("#lq-diff").value;
+      const qType = inner.querySelector("#lq-type").value;
+      const lang = inner.querySelector("#lq-lang").value;
+
+      let sourceText = "";
+      btn.disabled = true;
+      btn.textContent = t("lab.generating");
+      try {
+        if (srcMode === "text") {
+          sourceText = inner.querySelector("#lq-txt").value.trim();
+        } else if (srcMode === "pdf") {
+          sourceText = loadedText.trim();
+        } else if (srcMode === "yt") {
+          const ytUrl = inner.querySelector("#lq-yt").value.trim();
+          if (!ytUrl) throw new Error(t("lab.need_text"));
+          try {
+            const ytRes = await callAI("youtube", { url: ytUrl });
+            sourceText = String(ytRes.transcript || ytRes.text || "").trim();
+            if (!sourceText) throw new Error(t("lab.yt_fallback"));
+          } catch (ye) {
+            inner.querySelector("#lq-yt-st").textContent = t("lab.yt_fallback");
+            srcMode = "text";
+            inner.querySelector("#lq-src-text").hidden = false;
+            inner.querySelectorAll("[data-src]").forEach(x => x.setAttribute("aria-pressed", x.dataset.src === "text"));
+            throw new Error(t("lab.yt_fallback"));
+          }
+        }
+        if (!sourceText) throw new Error(t("lab.need_text"));
+
+        const res = await callAI("quiz", { text: sourceText.slice(0, 20000), title, subject, count, difficulty, qType, lang });
+        const rawQs = res.questions || res.quiz?.questions || res.data?.questions || [];
+        if (!Array.isArray(rawQs) || !rawQs.length) throw new Error(t("lab.gen_fail"));
+        const normQs = rawQs.map(q => ({
+          text: String(q.text || q.question || ""),
+          options: Array.isArray(q.options) ? q.options.map(String) : [],
+          correctIndex: Number(q.correctIndex ?? q.answerIndex ?? 0),
+          explanation: String(q.explanation || "")
+        })).filter(q => q.text && q.options.length >= 2);
+        if (!normQs.length) throw new Error(t("lab.gen_fail"));
+
+        const quizObj = {
+          id: "qz_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          title, subject, difficulty, qType, lang,
+          questions: normQs,
+          createdAt: Date.now()
+        };
+        await studyDB.put("quizzes", quizObj);
+        toast(t("lab.gen_done"));
+        runLocalQuiz(container, quizObj);
+      } catch (e) {
+        toast(e.message || t("lab.gen_fail"));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t("lab.generate");
+      }
+    };
+  } else if (labSub === "list") {
+    if (!quizzes.length) {
+      inner.innerHTML = `<div class="empty"><i>${ic("help")}</i><p>${esc(t("lab.no_quizzes"))}</p></div>`;
+      return;
+    }
+    inner.innerHTML = quizzes.map(qz => {
+      const myAtts = attempts.filter(a => a.quizId === qz.id);
+      const last = myAtts[0];
+      return `<div class="quiz-item-card">
+        <div class="quiz-item-hd">
+          <div style="min-width:0;flex:1">
+            <b dir="auto">${esc(qz.title)}</b>
+            <div class="muted sm">${esc(qz.subject || "")} · ${esc(t("lab.questions_cnt", { n: qz.questions?.length || 0 }))} · ${esc(t("lab.diff_" + (qz.difficulty || "medium")))}</div>
+            ${last ? `<div class="sm" style="color:#0F2D5E;margin-top:2px">${esc(t("lab.last_score", { s: last.score, n: last.total }))}</div>` : ""}
+          </div>
+          <button type="button" class="ib sm" data-qdel="${esc(qz.id)}" aria-label="${esc(t("lab.delete_q"))}">${ic("trash","sm")}</button>
+        </div>
+        <div class="quiz-item-actions">
+          <button type="button" class="btn sm" data-qrun="${esc(qz.id)}">${esc(t("lab.start"))}</button>
+          <button type="button" class="btn sec sm" data-qchal="${esc(qz.id)}">${esc(t("lab.challenge_friend"))}</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    inner.querySelectorAll("[data-qrun]").forEach(b => b.onclick = () => {
+      const qz = quizzes.find(x => x.id === b.dataset.qrun);
+      if (qz) runLocalQuiz(container, qz);
+    });
+    inner.querySelectorAll("[data-qchal]").forEach(b => b.onclick = () => {
+      const qz = quizzes.find(x => x.id === b.dataset.qchal);
+      if (qz) openPickFriendForChallenge(qz, null);
+    });
+    inner.querySelectorAll("[data-qdel]").forEach(b => b.onclick = async () => {
+      await studyDB.del("quizzes", b.dataset.qdel);
+      toast(t("lab.deleted"));
+      renderLabView(container);
+    });
+  } else {
+    if (!attempts.length) {
+      inner.innerHTML = `<div class="empty"><i>${ic("help")}</i><p>${esc(t("lab.no_attempts"))}</p></div>`;
+      return;
+    }
+    const totQ = attempts.reduce((s, a) => s + (a.total || 0), 0);
+    const totS = attempts.reduce((s, a) => s + (a.score || 0), 0);
+    const acc = totQ ? Math.round((totS / totQ) * 100) : 0;
+
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 864e5);
+      const key = d.toISOString().slice(0, 10);
+      const lbl = d.toLocaleDateString(L === "ar" ? "ar-JO" : "en-US", { weekday: "short" });
+      const cnt = attempts.filter(a => new Date(a.createdAt || 0).toISOString().slice(0, 10) === key).length;
+      days.push({ lbl, cnt });
+    }
+    const maxCnt = Math.max(1, ...days.map(x => x.cnt));
+
+    const weak = [];
+    for (const a of attempts) {
+      for (const w of (a.missed || [])) {
+        weak.push({ ...w, subject: a.subject || a.quizTitle || "" });
+        if (weak.length >= 10) break;
+      }
+      if (weak.length >= 10) break;
+    }
+
+    inner.innerHTML = `<div class="lab-stats-grid">
+        <div class="lab-stat-box"><div class="big tnum">${acc}%</div><div class="lbl">${esc(t("lab.overall_acc"))}</div></div>
+        <div class="lab-stat-box"><div class="big tnum">${attempts.length}</div><div class="lbl">${esc(t("lab.total_attempts"))}</div></div>
+      </div>
+      <div class="panel">
+        <b>${esc(t("lab.last_7"))}</b>
+        <div class="bar-chart">
+          ${days.map(d => `<div class="bar-col">
+            <span class="bar-val tnum">${d.cnt || ""}</span>
+            <div class="bar-fill" style="height:${d.cnt ? Math.max(12, Math.round((d.cnt / maxCnt) * 68)) : 4}px;opacity:${d.cnt ? 1 : 0.25}"></div>
+            <span class="bar-lbl">${esc(d.lbl)}</span>
+          </div>`).join("")}
+        </div>
+      </div>
+      <div class="panel">
+        <b style="display:block;margin-bottom:8px">${esc(t("lab.weak_points"))}</b>
+        ${weak.length ? weak.map(w => `<div class="weak-item">
+          <div class="muted sm">${esc(w.subject)}</div>
+          <div dir="auto" style="font-weight:700">${esc(w.text)}</div>
+          <div class="sm" style="color:var(--ok);margin-top:2px">${esc(t("lab.correct_ans"))}: ${esc(w.correct || "")}</div>
+        </div>`).join("") : `<p class="muted sm">${esc(t("lab.no_weak"))}</p>`}
+      </div>`;
+  }
+}
+
+function runLocalQuiz(container, quiz) {
+  const qs = quiz.questions || [];
+  const answers = new Array(qs.length).fill(-1);
+  container.innerHTML = `<div class="panel soft" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div><b dir="auto">${esc(quiz.title)}</b><div class="muted sm">${esc(quiz.subject || "")}</div></div>
+      <button type="button" class="btn sec sm" id="qz-bk">${esc(t("back"))}</button>
+    </div>
+    ${qs.map((q, qi) => `<div class="panel">
+      <div class="muted sm tnum">${qi + 1} / ${qs.length}</div>
+      <h3 style="margin:6px 0 10px" dir="auto">${esc(q.text)}</h3>
+      <div>${(q.options || []).map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}" aria-pressed="false" dir="auto">${esc(opt)}</button>`).join("")}</div>
+    </div>`).join("")}
+    <button type="button" class="btn" id="qz-sub" style="width:100%;margin:10px 0">${esc(t("lab.submit"))}</button>`;
+
+  container.querySelector("#qz-bk").onclick = () => renderLabView(container);
+  container.querySelectorAll("[data-qi]").forEach(b => b.onclick = () => {
+    const qi = +b.dataset.qi, oi = +b.dataset.oi;
+    answers[qi] = oi;
+    container.querySelectorAll(`[data-qi="${qi}"]`).forEach(x => x.setAttribute("aria-pressed", +x.dataset.oi === oi));
+  });
+  container.querySelector("#qz-sub").onclick = async () => {
+    let score = 0;
+    const missed = [];
+    qs.forEach((q, i) => {
+      if (answers[i] === q.correctIndex) score++;
+      else missed.push({ text: q.text, correct: q.options?.[q.correctIndex] || "" });
+    });
+    const pct = qs.length ? Math.round((score / qs.length) * 100) : 0;
+    await studyDB.put("attempts", {
+      id: "att_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      quizId: quiz.id,
+      quizTitle: quiz.title,
+      subject: quiz.subject || "",
+      score,
+      total: qs.length,
+      missed,
+      createdAt: Date.now()
+    });
+    awardPoints("quiz_complete", { quizId: quiz.id });
+
+    container.innerHTML = `<div class="panel soft" style="text-align:center">
+        <h2 style="margin:0;color:#0F2D5E">${esc(t("lab.result_t", { s: score, n: qs.length }))}</h2>
+        <div class="muted sm" style="margin-top:4px">${esc(t("lab.pct", { p: pct }))}</div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center">
+          <button type="button" class="btn sm" id="qr-chal">${esc(t("lab.challenge_friend"))}</button>
+          <button type="button" class="btn sec sm" id="qr-retake">${esc(t("lab.retake"))}</button>
+          <button type="button" class="btn sec sm" id="qr-back">${esc(t("lab.back_lab"))}</button>
+        </div>
+      </div>
+      <h3 style="margin:10px 0">${esc(t("lab.wrong_review"))}</h3>
+      ${renderWrongReviewHtml(qs, answers)}`;
+
+    container.querySelector("#qr-chal").onclick = () => openPickFriendForChallenge(quiz, { score, total: qs.length });
+    container.querySelector("#qr-retake").onclick = () => runLocalQuiz(container, quiz);
+    container.querySelector("#qr-back").onclick = () => { labSub = "list"; renderLabView(container); };
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+}
+
+async function renderSummariesPeerView(container) {
+  const myMajorKey = getUserMajId(prof) || prof?.major || "";
+  let list = [];
+  try {
+    list = (myMajorKey
+      ? await rows("summaries", where("major", "==", myMajorKey))
+      : await rows("summaries", limit(50)))
+      .sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (e) { console.warn("summaries query:", e); }
+
+  const subjects = [...new Set(list.map(x => x.subject).filter(Boolean))];
+
+  const draw = () => {
+    const q = sumFilterQ.trim().toLowerCase();
+    const filtered = list.filter(s => {
+      if (sumFilterSubj && s.subject !== sumFilterSubj) return false;
+      if (q && !(`${s.subject || ""} ${s.doctor || ""}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    container.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:10px">
+        <div class="fp" style="flex:1"><input id="sp-q" placeholder="${esc(t("sum.search_ph"))}" value="${esc(sumFilterQ)}" dir="auto"></div>
+        <button type="button" class="btn sm" id="sp-up">${esc(t("sum.upload"))}</button>
+      </div>
+      ${subjects.length ? `<div class="chips" style="margin-bottom:10px" id="sp-subjs">
+        <button type="button" class="chip" data-ss="" aria-pressed="${!sumFilterSubj}">${esc(t("sum.all_subj"))}</button>
+        ${subjects.map(sj => `<button type="button" class="chip" data-ss="${esc(sj)}" aria-pressed="${sumFilterSubj === sj}">${esc(sj)}</button>`).join("")}
+      </div>` : ""}
+      <div id="sp-list">
+        ${filtered.length ? filtered.map(s => `<div class="sum-peer-card">
+          <div class="sum-peer-top">
+            <div style="min-width:0;flex:1">
+              <b dir="auto">${esc(s.subject || s.title || "")}</b>
+              <div class="sum-peer-meta">
+                ${s.doctor ? `<span>${esc(s.doctor)}</span>` : ""}
+                <span class="tag t-partner">${esc(s.scope === "chapter" ? t("sum.chapter_lbl", { n: s.chapter || 1 }) : t("sum.full_lbl"))}</span>
+                ${s.uploaderName ? `<span>${esc(t("sum.by", { n: s.uploaderName }))}</span>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="sum-peer-actions">
+            <a class="btn sm" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(t("sum.open_link"))}</a>
+            <button type="button" class="btn sec sm" data-srep="${esc(s.id)}">${esc(t("sum.report"))}</button>
+          </div>
+        </div>`).join("") : `<div class="empty"><i>${ic("book")}</i><p>${esc(t("sum.empty"))}</p></div>`}
+      </div>`;
+
+    container.querySelector("#sp-q").oninput = e => { sumFilterQ = e.target.value; draw(); };
+    if (container.querySelector("#sp-subjs")) {
+      container.querySelector("#sp-subjs").onclick = e => {
+        const b = e.target.closest("[data-ss]"); if (!b) return;
+        sumFilterSubj = b.dataset.ss; draw();
+      };
+    }
+    container.querySelector("#sp-up").onclick = () => {
+      const m = modal(`<h2>${esc(t("sum.upload"))}</h2>
+        <div class="f"><label>${esc(t("sum.subject"))}</label><div class="fp"><input id="su-s" dir="auto"></div></div>
+        <div class="f"><label>${esc(t("sum.doctor"))}</label><div class="fp"><input id="su-d" dir="auto"></div></div>
+        <div class="f"><label>${esc(t("sum.scope"))}</label><div class="fp"><select id="su-sc"><option value="full">${esc(t("sum.scope_full"))}</option><option value="chapter">${esc(t("sum.scope_chapter"))}</option></select></div></div>
+        <div class="f" id="su-ch-wrap" hidden><label>${esc(t("sum.chapter_no"))}</label><div class="fp"><input id="su-ch" type="number" min="1" max="30" value="1"></div></div>
+        <div class="f"><label>${esc(t("sum.url"))}</label><div class="fp"><input id="su-u" type="url" dir="ltr" placeholder="${esc(t("sum.url_ph"))}"></div></div>
+        <div class="row" style="margin-top:12px"><button type="button" class="btn" id="su-go">${esc(t("publish"))}</button></div>`);
+      m.querySelector("#su-sc").onchange = e => { m.querySelector("#su-ch-wrap").hidden = e.target.value !== "chapter"; };
+      m.querySelector("#su-go").onclick = async () => {
+        const subject = m.querySelector("#su-s").value.trim();
+        const doctor = m.querySelector("#su-d").value.trim();
+        const scope = m.querySelector("#su-sc").value;
+        const chapter = scope === "chapter" ? parseInt(m.querySelector("#su-ch").value || "1", 10) : null;
+        const url = m.querySelector("#su-u").value.trim();
+        if (!subject || !url) return toast(t("req"));
+        if (!isAllowedSummaryUrl(url)) return toast(t("sum.domain_err"));
+        try {
+          await addDoc(col("summaries"), {
+            subject, doctor, scope, chapter, url,
+            major: myMajorKey,
+            uploaderUid: user.uid,
+            uploaderName: myName(),
+            createdAt: serverTimestamp(),
+            reports: 0
+          });
+          m.remove();
+          toast(t("sum.added"));
+          renderSummariesPeerView(container);
+        } catch (e) { toast(errMsg(e)); }
+      };
+    };
+    container.querySelectorAll("[data-srep]").forEach(b => b.onclick = async () => {
+      if (!await ask(t("sum.report_confirm"))) return;
+      const sid = b.dataset.srep;
+      const sm = list.find(x => x.id === sid);
+      try {
+        await updateDoc(doc(db, "summaries", sid), { reports: increment(1) }).catch(() => {});
+        await setDoc(doc(db, "reports", user.uid + "_summary_" + sid), {
+          by: user.uid, type: "summary", id: sid, target: sm?.uploaderUid || "",
+          ctx: `${sm?.subject || ""} - ${sm?.url || ""}`.slice(0, 500),
+          kind: "summary", details: "Reported summary", status: "open", createdAt: serverTimestamp()
+        }).catch(() => {});
+        toast(t("sum.reported"));
+      } catch (e) { toast(errMsg(e)); }
+    });
+  };
+  draw();
+}
 
 
 /* ---- 1. STUDY (Section 2 & 10: No story-you, auto-hide light header, pagination) ---- */
@@ -3914,8 +6157,8 @@ views.study=async()=>{
     const iv=setInterval(()=>{curN=Math.min(targetSes,curN+step);if(sn)sn.textContent=curN;if(curN>=targetSes)clearInterval(iv)},30);
   }else if(sn)sn.textContent="0";
 
-  if($("#st-q-match"))$("#st-q-match").onclick=()=>{tab="match";home()};
-  if($("#st-q-conf"))$("#st-q-conf").onclick=()=>{tab="conf";home()};
+  if($("#st-q-match"))$("#st-q-match").onclick=()=>openCommunity("match");
+  if($("#st-q-conf"))$("#st-q-conf").onclick=()=>openCommunity("conf");
   if($("#st-more"))$("#st-more").onclick=()=>{studyLimit+=25;views.study()};
   if($("#pc"))$("#pc").onclick=()=>{tab="msgs";home()};
   if($("#rs")){
@@ -4178,7 +6421,7 @@ views.match=async()=>{
   })();
   let queue=[],rewindStack=[],remReqs=12;
 
-  pg(`<div class="match-wrap fs">
+  cpg(`<div class="match-wrap fs ${tab==="community"?"in-cm":""}">
     <div class="match-top-bar">
       <button type="button" class="matches-btn" id="my-matches-btn">${ic("match-f","sm")}<span>${t("match.my_matches")}</span></button>
     </div>
@@ -4447,7 +6690,7 @@ views.msgs=async()=>{
     }).join("")}</div>`
     :(!cChats.length?`<div class="empty"><i>${ic("msgs")}</i><p>${t("msgs.empty")}</p><button type="button" class="btn sm" id="go-m">${t("msgs.start_match")}</button></div>`:"")}`);
 
-  if($("#go-m"))$("#go-m").onclick=()=>{tab="match";home()};
+  if($("#go-m"))$("#go-m").onclick=()=>openCommunity("match");
   $("#pg").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>chat(cv.find(c=>c.id===b.dataset.c)));
   $("#pg").querySelectorAll("[data-cc]").forEach(b=>b.onclick=()=>confChat(cChats.find(c=>c.id===b.dataset.cc)));
 };
@@ -4704,6 +6947,8 @@ async function chat(c,opts={}){
         inner=`<div class="msg-img-wrap" data-mid="${esc(m.mediaId||"")}"><span class="msg-media-st">${t("media.st_sent")}</span></div>`;
       }else if(m.type==="sticker"){
         inner=`<div class="msg-sticker-bubble"><div class="match-sticker-box" style="width:68px;height:68px;font-size:48px">${getStickerHtml(m.stickerIdx||0)}</div></div>`;
+      }else if(m.type==="challenge"&&m.challengeId){
+        inner=`<div class="chal-card-msg"><div class="chal-hd">${esc(t("chal.card_title"))}</div><div class="chal-meta">${esc(t("chal.card_meta",{s:m.subject||"",n:m.count||0,d:t("lab.diff_"+(m.difficulty||"medium"))}))}</div><button type="button" class="chal-btn" data-chal-go="${esc(m.challengeId)}">${esc(t("chal.start_btn"))}</button></div>`;
       }else if(m.type==="location"&&m.lat!=null&&m.lng!=null){
         inner=`<a class="msg-loc" href="https://maps.google.com/?q=${m.lat},${m.lng}" target="_blank" rel="noopener noreferrer">${ic("pin","sm")}<span>${t("media.loc_label")}</span></a>`;
       }else{
@@ -4713,6 +6958,7 @@ async function chat(c,opts={}){
     }).join("");
     e.scrollTop=e.scrollHeight;
     hydrateImages(s.docs);
+    e.querySelectorAll("[data-chal-go]").forEach(b=>b.onclick=()=>openChallengeRunner(b.dataset.chalGo));
     e.querySelectorAll(".m .b").forEach(b=>b.onclick=ev=>{if(ev.target.tagName!=="A")b.parentElement.classList.toggle("show-t")});
     e.querySelectorAll("[data-m]").forEach(b=>b.onclick=async()=>{
       const msgData=s.docs.find(d=>d.id===b.dataset.m).data();
@@ -5023,7 +7269,7 @@ views.conf=async()=>{
     };
   };
 
-  pg(`<div class="pghd">
+  cpg(`<div class="pghd">
       <div><h1>${t("conf.title")}</h1><p class="muted sm">${t("conf.sub")}</p></div>
       <button type="button" class="ib" id="conf-hist" aria-label="${t("conf_ext.past")}" title="${t("conf_ext.past")}">${ic("history")}</button>
     </div>
@@ -5095,14 +7341,16 @@ views.me=async()=>{
         <span class="muted sm tnum">${t("home.followers_cnt",{n:prof.followersCount||0})}</span>
         <button type="button" class="link sm tnum" id="me-fol-btn" style="min-height:28px">${t("home.following_cnt",{n:myFollowingSet.size})}</button>
       </div>
-      <div class="row" style="margin-top:14px">
+      <div class="row" style="margin-top:14px;flex-wrap:wrap;justify-content:center">
         <button type="button" class="btn sec" id="go-ed">${t("me.edit_btn")}</button>
         <button type="button" class="btn sec" id="go-pv">${t("me.preview")}</button>
+        <button type="button" class="btn" id="go-upg" style="background:#F26B21;border-color:#F26B21">${esc(t("plans.upgrade_now"))}</button>
       </div>
     </div>
     ${canMePost?`<div class="prof-tabs"><button type="button" class="chip" id="me-t-prof" aria-pressed="true">${t("home.profile_tab")}</button><button type="button" class="chip" id="me-t-posts" aria-pressed="false">${t("home.posts_tab")}</button></div>`:""}
     <div id="me-posts-box" hidden></div>
     <div id="me-prof-box">
+    ${expiryBannerHtml(prof)}<div id="me-plan-reqs"></div>
     ${verDoc?.status==="pending"?`<div class="panel"><span class="tag s-pending">${t("me.ver_pend")}</span><p class="muted sm" style="margin-top:6px">${t("me.ver_pend_s")}</p></div>`:""}
     ${verDoc?.status==="rejected"?`<div class="panel danger"><p style="color:var(--danger);font-weight:600">${t("me.ver_rej",{r:esc(verDoc.reason||"")})}</p><button type="button" class="btn sec sm" id="go-ver" style="margin-top:8px">${t("me.ver_retry")}</button></div>`:""}
     ${comp.pct<100?`<div class="panel" style="margin-top:16px"><b style="display:block;margin-bottom:8px">${t("me.complete_t")}</b><div class="chips">${comp.missing.map(m=>`<button type="button" class="chip" data-jump="${m.k}"><i class="chip-red-dot"></i><span>${esc(m.lbl)}</span></button>`).join("")}</div></div>`:""}
@@ -5136,6 +7384,9 @@ views.me=async()=>{
   },{strip:true});
 
   $("#go-set").onclick=()=>openSettingsPage();
+  if($("#go-upg"))$("#go-upg").onclick=()=>openPlansPage();
+  bindPlansButtons(app);
+  renderMyPlanRequests($("#me-plan-reqs"));
   $("#me-fol-btn").onclick=async()=>{
     const snap=await getDocs(collection(db,"users",user.uid,"following"));
     const flist=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -5626,7 +7877,7 @@ async function openVerifyFlow(step=1){
 async function openAdminPage(sub="q"){
   const ambOnly=!isMod()&&isAmbassador(prof);
   if(ambOnly&&!["courses","quizzes","summaries"].includes(sub))sub="courses";
-  const allTabs=[["q","admin.tabs.q"],["r","admin.tabs.r"],["m","media.admin_chats"],["v","admin.tabs.v"],["c","admin.tabs.c"],["u","admin.tabs.u"],["titles","lib.adm_titles"],["posting","lib.adm_posting"],["courses","lib.adm_courses"],["quizzes","lib.adm_quizzes"],["summaries","lib.adm_summaries"],["cat","admin.tabs.cat"],["s","admin.tabs.s"],["f","admin.tabs.f"],["g","admin.tabs.g"],["p","admin.tabs.p"],["a","admin.tabs.a"]];
+  const allTabs=[["q","admin.tabs.q"],["r","admin.tabs.r"],["m","media.admin_chats"],["v","admin.tabs.v"],["c","admin.tabs.c"],["u","admin.tabs.u"],["titles","lib.adm_titles"],["posting","lib.adm_posting"],["courses","lib.adm_courses"],["quizzes","lib.adm_quizzes"],["summaries","lib.adm_summaries"],["plans","plans.adm_tab"],["cat","admin.tabs.cat"],["s","admin.tabs.s"],["f","admin.tabs.f"],["g","admin.tabs.g"],["p","admin.tabs.p"],["a","admin.tabs.a"]];
   const visibleTabs=ambOnly?allTabs.filter(([k])=>["courses","quizzes","summaries"].includes(k)):allTabs.filter(([k])=>(k!=="g"&&k!=="p")||isOwner());
 
   shell(`<div class="subhd"><button type="button" class="ib ghost" id="ad-bk" aria-label="${t("back")}">${ic("back","flip")}</button><h1>${t("admin.title")}</h1></div>
@@ -5915,7 +8166,136 @@ async function openAdminPage(sub="q"){
       });
     };
     $("#pc-us").oninput=drawPostUsers;drawPostUsers();
-  }else if(sub==="courses"||sub==="quizzes"||sub==="summaries"){
+  }else if(sub==="plans"){
+    await loadPlansConfig(true);
+    const reqs=(await rows("paymentRequests",orderBy("createdAt","desc"),limit(60)));
+    const pOpts=PLAN_ORDER.map(k=>`<option value="${k}">${esc(t("plans.names."+k))}</option>`).join("");
+    ad(`<h3 style="margin:6px 0">${esc(t("plans.adm_reqs"))}</h3>
+      <div id="adm-pr-list">${reqs.length?reqs.map(r=>`<div class="adm-plan-req">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b>${esc(r.name||"")} · ${esc(t("plans.names."+(r.plan||"bronze")))} (${esc(t(r.duration==="semester"?"plans.semester":"plans.monthly"))})</b>
+          <span class="tag ${r.status==="approved"?"s-ok":r.status==="rejected"?"s-rej":"s-pending"}">${esc(r.status)}</span>
+        </div>
+        <div class="muted sm tnum" style="margin:4px 0">${esc(r.amount)} ${esc(L==="ar"?"د.أ":"JOD")} · <span dir="ltr">${esc(r.refCode||"")}</span> · <span dir="ltr">${esc(r.phone||"")}</span>${r.email?` · <span dir="ltr">${esc(r.email)}</span>`:""}</div>
+        ${r.receipt?`<img class="adm-rcpt-img" src="${esc(r.receipt)}" data-zoom="${esc(r.receipt)}" alt="receipt">`:""}
+        ${r.status==="pending"?`<div class="chips" style="margin-top:8px">
+          <button type="button" class="chip" data-pr-ok="${esc(r.id)}">${esc(t("plans.adm_activate"))}</button>
+          <button type="button" class="chip" data-pr-no="${esc(r.id)}">${esc(t("plans.adm_reject"))}</button>
+        </div>`:""}
+      </div>`).join(""):`<p class="muted sm">${esc(t("plans.adm_no_reqs"))}</p>`}</div>
+      <div class="panel" style="margin-top:14px">
+        <b>${esc(t("plans.adm_manual"))}</b>
+        <div class="fp" style="margin-top:8px"><input id="ap-us" placeholder="${esc(t("plans.adm_search_user"))}" dir="auto"></div>
+        <div id="ap-ul" style="margin-top:8px"></div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <b>${esc(t("plans.adm_cfg"))}</b>
+        <div class="f"><label>${esc(t("plans.adm_cliq_alias"))}</label><div class="fp"><input id="cfg-cliq" dir="ltr" value="${esc(PLANS_CFG.cliqAlias)}"></div></div>
+        <div class="f"><label>${esc(t("plans.adm_wa"))}</label><div class="fp"><input id="cfg-wa" dir="ltr" value="${esc(PLANS_CFG.whatsapp)}"></div></div>
+        ${PLAN_ORDER.map(k=>{const pc=PLANS_CFG.plans[k];return`<div style="border-top:1px solid var(--bd);padding-top:8px;margin-top:8px">
+          <b>${esc(t("plans.names."+k))}</b>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px">
+            <input class="fp" style="padding:6px" id="cp-m-${k}" type="number" value="${pc.monthly}" title="Monthly">
+            <input class="fp" style="padding:6px" id="cp-s-${k}" type="number" value="${pc.semester}" title="Semester">
+            <input class="fp" style="padding:6px" id="cp-q-${k}" type="number" value="${pc.quizMax}" title="Quiz max">
+            <input class="fp" style="padding:6px" id="cp-t-${k}" type="number" value="${pc.textDay}" title="Text/day">
+            <input class="fp" style="padding:6px" id="cp-p-${k}" type="number" value="${pc.podcastWk}" title="Podcast/wk">
+            <input class="fp" style="padding:6px" id="cp-tr-${k}" type="number" value="${pc.transcribeMin}" title="Transcribe min">
+          </div>
+        </div>`}).join("")}
+        <button type="button" class="btn sm" id="cfg-save" style="margin-top:12px;width:100%">${esc(t("plans.adm_save_cfg"))}</button>
+      </div>`);
+
+    const sendPlanMsg=async(uid,targetName,txt)=>{
+      const cid="admin_"+uid;
+      await setDoc(doc(db,"convos",cid),{type:"admin",members:[uid,"admin"],targetUid:uid,adminUid:user.uid,names:{[uid]:targetName},at:serverTimestamp(),last:txt.slice(0,60),lastFrom:"admin"},{merge:true});
+      await addDoc(collection(db,"convos",cid,"messages"),{from:"admin",senderUid:user.uid,type:"text",text:txt,at:serverTimestamp()});
+    };
+    $("#ad").querySelectorAll("[data-zoom]").forEach(img=>img.onclick=()=>modal(`<img src="${img.dataset.zoom}" style="width:100%;border-radius:12px">`));
+    $("#ad").querySelectorAll("[data-pr-ok]").forEach(b=>b.onclick=async()=>{
+      const r=reqs.find(x=>x.id===b.dataset.prOk);if(!r)return;
+      const days=r.duration==="semester"?120:30;
+      const expMs=N()+days*864e5;
+      const expStr=new Date(expMs).toLocaleDateString(L==="ar"?"ar-JO":"en-US");
+      const batch=writeBatch(db);
+      batch.update(doc(db,"users",r.uid),{plan:r.plan,planExpiresAt:Timestamp.fromMillis(expMs)});
+      batch.update(doc(db,"paymentRequests",r.id),{status:"approved",receipt:deleteField(),reviewedBy:user.uid,reviewedAt:serverTimestamp()});
+      await batch.commit();
+      await sendPlanMsg(r.uid,r.name||"",t("plans.adm_msg_ok",{p:t("plans.names."+r.plan),d:expStr}));
+      audit("plan_approved",r.uid,{plan:r.plan,dur:r.duration,ref:r.refCode});
+      toast(t("saved"));openAdminPage("plans");
+    });
+    $("#ad").querySelectorAll("[data-pr-no]").forEach(b=>b.onclick=async()=>{
+      const r=reqs.find(x=>x.id===b.dataset.prNo);if(!r)return;
+      const reason=await ask(t("plans.adm_rej_ph"),{input:1,req:1});if(!reason)return;
+      await updateDoc(doc(db,"paymentRequests",r.id),{status:"rejected",reason,receipt:deleteField(),reviewedBy:user.uid,reviewedAt:serverTimestamp()});
+      await sendPlanMsg(r.uid,r.name||"",t("plans.adm_msg_no",{r:reason}));
+      audit("plan_rejected",r.uid,{reason,ref:r.refCode});
+      toast(t("saved"));openAdminPage("plans");
+    });
+    const allU=await rows("users",limit(80));
+    const drawU=()=>{
+      const q=($("#ap-us").value||"").trim().toLowerCase();
+      const f=q?allU.filter(u=>`${u.first||""} ${u.last||""} ${u.email||""}`.toLowerCase().includes(q)):allU.slice(0,12);
+      $("#ap-ul").innerHTML=f.map(u=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap">
+        <span class="sm"><b>${esc(((u.first||"")+" "+(u.last||"")).trim())}</b> (${esc(getEffectivePlan(u))})</span>
+        <div style="display:flex;gap:4px">
+          <select id="up-${esc(u.id)}" style="font-size:12px">${pOpts}</select>
+          <button type="button" class="btn sm" data-ugr="${esc(u.id)}">${esc(t("plans.adm_grant"))}</button>
+          <button type="button" class="btn sec sm" data-urv="${esc(u.id)}">${esc(t("plans.adm_revoke"))}</button>
+        </div>
+      </div>`).join("");
+      $("#ap-ul").querySelectorAll("[data-ugr]").forEach(b=>b.onclick=async()=>{
+        const uid=b.dataset.ugr,pl=$("#up-"+uid).value;
+        const exp=pl==="free"?deleteField():Timestamp.fromMillis(N()+30*864e5);
+        await updateDoc(doc(db,"users",uid),{plan:pl,planExpiresAt:exp});
+        audit("plan_manual_grant",uid,{plan:pl});
+        toast(t("saved"));openAdminPage("plans");
+      });
+      $("#ap-ul").querySelectorAll("[data-urv]").forEach(b=>b.onclick=async()=>{
+        const uid=b.dataset.urv;
+        await updateDoc(doc(db,"users",uid),{plan:"free",planExpiresAt:deleteField()});
+        audit("plan_manual_revoke",uid);
+        toast(t("saved"));openAdminPage("plans");
+      });
+    };
+    $("#ap-us").oninput=drawU;drawU();
+    $("#cfg-save").onclick=async()=>{
+      const nextCfg={cliqAlias:$("#cfg-cliq").value.trim(),whatsapp:$("#cfg-wa").value.trim(),plans:{}};
+      for(const k of PLAN_ORDER){
+        nextCfg.plans[k]={
+          monthly:Number($("#cp-m-"+k).value||0),
+          semester:Number($("#cp-s-"+k).value||0),
+          quizMax:Number($("#cp-q-"+k).value||10),
+          textDay:Number($("#cp-t-"+k).value||8),
+          podcastWk:Number($("#cp-p-"+k).value||1),
+          transcribeMin:Number($("#cp-tr-"+k).value||10)
+        };
+      }
+      await setDoc(doc(db,"config","plans"),nextCfg,{merge:true});
+      PLANS_CFG=nextCfg;_plansLoaded=true;
+      audit("plans_cfg_updated","config/plans");
+      toast(t("saved"));
+    };
+  }else if(sub==="summaries"){
+    const allSums=(await rows("summaries",orderBy("createdAt","desc"),limit(100))).sort((a,b)=>(b.reports||0)-(a.reports||0));
+    ad(allSums.length?allSums.map(s=>`<div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="min-width:0;flex:1">
+          <b dir="auto">${esc(s.subject||s.title||"")}</b>
+          <div class="muted sm">${esc(s.doctor||"")} · ${esc(s.major||"")} · ${esc(s.uploaderName||"")}</div>
+          <a class="link inline sm" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(t("sum.open_link"))}</a>
+        </div>
+        ${(s.reports||0)>0?`<span class="tag s-rej">${esc(t("sum.adm_reports",{n:s.reports}))}</span>`:""}
+      </div>
+      <div class="chips" style="margin-top:8px">
+        <button type="button" class="chip" data-sd="${esc(s.id)}">${esc(t("del"))}</button>
+        ${s.uploaderUid?`<button type="button" class="chip" data-sban="${esc(s.uploaderUid)}">${esc(t("sum.adm_ban"))}</button>`:""}
+      </div>
+    </div>`).join(""):`<p class="muted">${esc(t("sum.adm_empty"))}</p>`);
+    $("#ad").querySelectorAll("[data-sd]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"summaries",b.dataset.sd));toast(t("saved"));openAdminPage("summaries")});
+    $("#ad").querySelectorAll("[data-sban]").forEach(b=>b.onclick=async()=>{await modAct(b.dataset.sban);openAdminPage("summaries")});
+  }else if(sub==="courses"||sub==="quizzes"){
     await loadCatalog();
     const cols=CATALOG?.colleges||[];
     let aColId=ambOnly?getUserColId(prof):(cols[0]?.id||"");
@@ -6695,7 +9075,7 @@ async function migrateSchemaV2(){
 }
 
 /* ---------- Boot ---------- */
-for(const k of["home","study","library","match","msgs","conf","me"])views[k]=guard(views[k],k);
+for(const k of["home","study","library","community","msgs","me"])views[k]=guard(views[k],k);
 
 async function boot(u){
   user=u;
@@ -6730,8 +9110,9 @@ async function boot(u){
         priv.notices.forEach(n=>{const k=map[n.t];if(k)toast(t(k)+(n.note?": "+n.note:""))});
         updateDoc(doc(db,"users_private",u.uid),{notices:[]}).catch(()=>{});
       }
-      try{const qp=new URLSearchParams(location.search).get("post");if(qp)tab="home";else tab="home"}catch{tab="home"}
+      try{const qp=new URLSearchParams(location.search).get("post");if(qp){communityTab="posts";tab="community"}else tab="home"}catch{tab="home"}
       home();
+      openPendingChallengeIfAny();
       // Legacy bio prompt (once per user if missing bio >=20 chars)
       if((!prof.bio||prof.bio.trim().length<20)&&!localStorage.getItem("bio_prompted_"+u.uid)){
         try{localStorage.setItem("bio_prompted_"+u.uid,"1")}catch{}
