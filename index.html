@@ -837,6 +837,151 @@ body.kb-open .comm-ov .comm-bar{padding-bottom:8px}
 .adm-plan-req{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
 .adm-rcpt-img{max-width:140px;max-height:140px;border-radius:10px;border:1px solid var(--bd);cursor:zoom-in;object-fit:cover}
 
+
+/* ---------- UniLink Enhancements (Items 1-12) ---------- */
+.subj-page-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;margin:10px 0 12px;color:#fff;box-shadow:0 4px 16px rgba(15,45,94,.14)}
+.subj-page-hd h2{margin:0;font-size:20px;font-weight:800;line-height:1.3;word-break:break-word;color:inherit}
+.subj-page-hd .subj-meta{font-size:12px;opacity:.9;margin-top:2px}
+.subj-page-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.subj-page-acts .btn{flex:1;min-width:130px}
+.subj-back-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+/* 3D Horizontal Flip Flashcards filled with subject color */
+.fc-wrap{perspective:1100px;margin:12px 0;width:100%}
+.fc-inner{position:relative;width:100%;min-height:240px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.61,.36,1);cursor:pointer;border-radius:16px}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(15,45,94,.16);border:2px solid rgba(255,255,255,.25);overflow:auto}
+.fc-face.fc-back-face{transform:rotateY(180deg);filter:brightness(.94)}
+.fc-subj-top{font-size:12px;font-weight:800;letter-spacing:.2px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.18);color:inherit;align-self:center;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-face .fc-badge{background:rgba(255,255,255,.22);color:inherit;border:1px solid rgba(255,255,255,.32)}
+.fc-face .fc-body{font-size:17px;font-weight:600;line-height:1.65;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.fc-face .fc-side-lbl{font-size:11.5px;opacity:.82;color:inherit;text-align:center}
+
+/* YouTube button on Home */
+.st-src-btn.yt{border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.06);color:#B91C1C}
+[data-theme="dark"] .st-src-btn.yt{color:#FCA5A5;border-color:rgba(248,113,113,.35)}
+
+/* Podcast locked button */
+.lec-btn.locked{opacity:.78;border-style:dashed;color:var(--ink-2)}
+.lec-btn.locked svg{width:14px;height:14px;flex:none}
+
+/* Upgrade Plans Tier Colors & Selected State */
+.plan-card{transition:transform .22s cubic-bezier(.22,.61,.36,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease;cursor:pointer}
+.plan-card.pl-free{border-color:#94A3B8}
+.plan-card.pl-bronze{border-color:#B45309;background:rgba(180,83,9,.06)}
+.plan-card.pl-bronze .pl-price,.plan-card.pl-bronze .pl-name{color:#92400E}
+.plan-card.pl-silver{border-color:#64748B;background:rgba(100,116,139,.08)}
+.plan-card.pl-silver .pl-price,.plan-card.pl-silver .pl-name{color:#334155}
+.plan-card.pl-gold{border-color:#CA8A04;background:rgba(234,179,8,.10)}
+.plan-card.pl-gold .pl-price,.plan-card.pl-gold .pl-name{color:#854D0E}
+.plan-card.pl-platinum{border-color:#4F46E5;background:rgba(79,70,229,.08)}
+.plan-card.pl-platinum .pl-price,.plan-card.pl-platinum .pl-name{color:#3730A3}
+[data-theme="dark"] .plan-card.pl-bronze .pl-price,[data-theme="dark"] .plan-card.pl-bronze .pl-name{color:#FCD34D}
+[data-theme="dark"] .plan-card.pl-silver .pl-price,[data-theme="dark"] .plan-card.pl-silver .pl-name{color:#E2E8F0}
+[data-theme="dark"] .plan-card.pl-gold .pl-price,[data-theme="dark"] .plan-card.pl-gold .pl-name{color:#FDE047}
+[data-theme="dark"] .plan-card.pl-platinum .pl-price,[data-theme="dark"] .plan-card.pl-platinum .pl-name{color:#C7D2FE}
+
+.plan-card.selected{transform:scale(1.028);box-shadow:0 10px 28px rgba(15,23,42,.24);color:#fff !important;border-width:2px;z-index:2}
+.plan-card.selected .pl-price,.plan-card.selected .pl-name,.plan-card.selected ul,.plan-card.selected li{color:#fff !important}
+.plan-card.selected.pl-free{background:linear-gradient(135deg,#64748B,#475569);border-color:#334155}
+.plan-card.selected.pl-bronze{background:linear-gradient(135deg,#CD7F32,#92400E);border-color:#78350F}
+.plan-card.selected.pl-silver{background:linear-gradient(135deg,#94A3B8,#475569);border-color:#334155}
+.plan-card.selected.pl-gold{background:linear-gradient(135deg,#EAB308,#A16207);border-color:#854D0E}
+.plan-card.selected.pl-platinum{background:linear-gradient(135deg,#6366F1,#312E81);border-color:#1E1B4B}
+.plan-card.selected .btn{background:#fff !important;color:#0F172A !important;border:0}
+.pl-tier-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;flex:none}
+
+/* Bottom-Sheet Plans Picker */
+.plans-sheet-ov{position:fixed;inset:0;z-index:1300;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;animation:fadeInSheet .2s ease}
+.plans-sheet{width:100%;max-width:560px;max-height:86dvh;background:var(--card);border-radius:20px 20px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;box-shadow:0 -10px 34px rgba(0,0,0,.22);animation:slideUpSheet .28s cubic-bezier(.22,.61,.36,1)}
+.plans-sheet-handle{width:44px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+@keyframes fadeInSheet{from{opacity:0}to{opacity:1}}
+@keyframes slideUpSheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* Confession 6 Background Colors */
+.conf-bg-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0 4px}
+.conf-swatch{height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .16s ease,border-color .16s ease;font-size:12px;font-weight:700}
+.conf-swatch[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.08);box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.conf-swatch.locked::after{content:"🔒";font-size:12px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.conf-story-body.has-bg{border-radius:0 0 var(--r-md) var(--r-md)}
+.conf-story-body.has-bg .conf-text{color:inherit !important;font-weight:600}
+.conf-story-body.has-bg .conf-ft .link,.conf-story-body.has-bg .conf-ft .muted{color:inherit !important;opacity:.92}
+.conf-story-body.has-bg .ph2 b{color:inherit !important}
+
+/* Lab Dropdown Arrows & Number Stepper */
+.lab-sel-wrap{position:relative;padding-inline-end:0 !important}
+.lab-sel-wrap select{width:100%;appearance:none;-webkit-appearance:none;background-color:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding-inline-end:26px;cursor:pointer;min-height:40px}
+.lab-sel-wrap::after{content:"";position:absolute;top:50%;inset-inline-end:10px;width:10px;height:10px;margin-top:-5px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat}
+[data-theme="dark"] .lab-sel-wrap::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.lab-cnt-stepper{display:flex;align-items:center;gap:6px;background:var(--bg-2);border:1.5px solid var(--line);border-radius:12px;padding:4px}
+.lab-cnt-stepper button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.lab-cnt-stepper button:active{transform:scale(.95)}
+.lab-cnt-stepper input{flex:1;min-width:0;text-align:center;border:0;background:transparent;font-size:16px;font-weight:800;color:var(--ink);outline:0;-moz-appearance:textfield}
+.lab-cnt-stepper input::-webkit-outer-spin-button,.lab-cnt-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* Calm 2-Minute Start Full Screen, Fixed Top Timer & In-Flow Summary Reminder */
+.two-min-fs{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;height:100vh;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:hidden;animation:fade .2s ease}
+.two-min-fs-hd{flex:none;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;z-index:5}
+.two-min-fs-top{display:flex;align-items:center;gap:8px;max-width:600px;margin:0 auto;width:100%}
+.two-min-fs-top h2{margin:0;font-size:18px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two-min-fs-hd .two-min-bar-wrap{max-width:600px;margin:10px auto 2px;width:100%}
+.two-min-fs-main{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.two-min-fs-inner{max-width:600px;margin:0 auto;width:100%;display:flex;flex-direction:column}
+.tm-reminder-slot{width:100%}
+.tm-reminder-slot[hidden]{display:none !important}
+.tm-summary-reminder{position:relative;display:flex;flex-direction:column;max-height:33vh;max-height:33dvh;margin:0 0 12px;border-radius:14px;border:1.5px solid #0EA5E9;background:#EFF6FF;color:#0F172A;overflow:hidden;box-shadow:0 2px 10px rgba(14,165,233,.12)}
+[data-theme="dark"] .tm-summary-reminder{background:#12243A;border-color:#38BDF8;color:#F1F5F9;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.tm-summary-reminder-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px 7px 12px;border-bottom:1px solid rgba(14,165,233,.25);font-size:13.5px;font-weight:700;color:#0369A1}
+[data-theme="dark"] .tm-summary-reminder-hd{color:#7DD3FC;border-bottom-color:rgba(56,189,248,.28)}
+.tm-summary-reminder-title{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-summary-reminder-close{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.tm-summary-reminder-close:hover{background:rgba(128,128,128,.16)}
+.tm-summary-reminder-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 12px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit}
+
+.two-min-bar-wrap{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.two-min-bar{flex:1;height:7px;border-radius:999px;background:var(--bg-3);overflow:hidden}
+.two-min-bar i{display:block;height:100%;background:linear-gradient(90deg,#16A34A,#0EA5E9);border-radius:999px;transition:width .9s linear}
+.two-min-time{font-size:12.5px;font-weight:700;color:var(--ink-2);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.two-min-pick-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.two-min-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+.two-min-chip[aria-pressed="true"]{color:#fff;border-color:transparent}
+.two-min-opt{display:block;width:100%;text-align:start;padding:11px 12px;margin:6px 0;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s}
+.two-min-opt.ok{border-color:#15803D;background:#DCFCE7;color:#14532D}
+.two-min-opt.bad{border-color:#B91C1C;background:#FEE2E2;color:#7F1D1D}
+[data-theme="dark"] .two-min-opt.ok{border-color:#32D583;background:#103322;color:#D1FAE5}
+[data-theme="dark"] .two-min-opt.bad{border-color:#F97066;background:#3B1618;color:#FEE2E2}
+
+/* Full-background distinct colors for question cards (Light & Dark) */
+.q-card{color:var(--ink);border-width:1.5px;border-style:solid;border-radius:var(--r-md);transition:background-color .2s,border-color .2s}
+.q-card .muted{color:var(--ink-2)}
+.q-card .quiz-opt,.q-card .two-min-opt{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.18);color:#121826}
+[data-theme="dark"] .q-card .quiz-opt,[data-theme="dark"] .q-card .two-min-opt{background:rgba(14,14,15,.55);border-color:rgba(255,255,255,.18);color:#F5F6F8}
+.q-card .quiz-opt[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--ink)}
+.q-card .quiz-opt.correct,.q-card .two-min-opt.ok{border-color:#15803D !important;background:#DCFCE7 !important;color:#14532D !important}
+.q-card .quiz-opt.wrong,.q-card .two-min-opt.bad{border-color:#B91C1C !important;background:#FEE2E2 !important;color:#7F1D1D !important}
+[data-theme="dark"] .q-card .quiz-opt.correct,[data-theme="dark"] .q-card .two-min-opt.ok{border-color:#32D583 !important;background:#103322 !important;color:#D1FAE5 !important}
+[data-theme="dark"] .q-card .quiz-opt.wrong,[data-theme="dark"] .q-card .two-min-opt.bad{border-color:#F97066 !important;background:#3B1618 !important;color:#FEE2E2 !important}
+.q-card .banner.ok{background:#DCFCE7;color:#14532D;border:1px solid #86EFAC}
+[data-theme="dark"] .q-card .banner.ok{background:#103322;color:#D1FAE5;border:1px solid #166534}
+.q-card.q-tone-0{background:#E8F3FF;border-color:#93C5FD}
+.q-card.q-tone-1{background:#E7F8F0;border-color:#6EE7B7}
+.q-card.q-tone-2{background:#FFF6E0;border-color:#FCD34D}
+.q-card.q-tone-3{background:#F3ECFF;border-color:#C4B5FD}
+.q-card.q-tone-4{background:#FDEEEF;border-color:#FDA4AF}
+.q-card.q-tone-5{background:#E4F7F8;border-color:#67E8F9}
+[data-theme="dark"] .q-card.q-tone-0{background:#14253B;border-color:#2B5282}
+[data-theme="dark"] .q-card.q-tone-1{background:#122B24;border-color:#24634F}
+[data-theme="dark"] .q-card.q-tone-2{background:#2C2412;border-color:#6B5320}
+[data-theme="dark"] .q-card.q-tone-3{background:#241A38;border-color:#533B82}
+[data-theme="dark"] .q-card.q-tone-4{background:#2E1920;border-color:#6E3345}
+[data-theme="dark"] .q-card.q-tone-5{background:#12292E;border-color:#225E6B}
+
+@media(max-width:480px){
+  .lab-sel-grid{grid-template-columns:1fr !important}
+  .conf-bg-picker{grid-template-columns:repeat(6,1fr);gap:6px}
+  .conf-swatch{height:34px}
+}
+
 </style>
 </head>
 <body>
@@ -855,6 +1000,7 @@ body.kb-open .comm-ov .comm-bar{padding-bottom:8px}
   <symbol id="i-me-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 12.3a4.3 4.3 0 100-8.6 4.3 4.3 0 000 8.6zm-7.5 7.2c.7-3.6 3.7-5.5 7.5-5.5s6.8 1.9 7.5 5.5a1.2 1.2 0 01-1.2 1.5H5.7a1.2 1.2 0 01-1.2-1.5z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4.5 4.5 0 00-4.5-4.5h-7A4.5 4.5 0 004 19v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 018 0V11"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -1463,7 +1609,7 @@ ar:{
     report_confirm:"الإبلاغ عن هذا الملخص لمراجعته من الإدارة؟",
     reported:"تم إرسال البلاغ",
     added:"تم نشر الملخص لطلاب تخصصك",
-    empty:"لا توجد ملخصات منشورة في تخصصك بعد.",
+    empty:"لا توجد ملخصات منشورة.",
     by:"بواسطة {n}",
     adm_reports:"بلاغات: {n}",
     adm_ban:"حظر الناشر",
@@ -2234,6 +2380,125 @@ function playSound(kind="app"){
   }catch{}
 }
 let HAP=(()=>{try{return localStorage.getItem("haptics")!=="0"}catch{return true}})();
+
+
+/* ---------- Extra Bilingual Strings (Items 1-12) ---------- */
+Object.assign(S.ar.tools, {
+  subj_fc_btn: "بطاقات المادة",
+  subj_lecs_count: "{n} محاضرة",
+  subj_fc_count: "{n} بطاقة",
+  all_subjects_back: "كل المواد",
+  add_youtube: "يوتيوب",
+  yt_title: "إضافة مقطع يوتيوب",
+  yt_url_lbl: "رابط مقطع يوتيوب",
+  yt_url_ph: "https://www.youtube.com/watch?v=...",
+  yt_fetch: "جلب المحتوى وحفظ",
+  yt_fetching: "جاري جلب النص…",
+  yt_need_url: "أدخل رابط يوتيوب أولاً",
+  yt_fail: "تعذّر جلب نص الفيديو. يمكنك لصق النص يدوياً.",
+  podcast_locked_msg: "ميزة البودكاست متاحة للخطتين الذهبية والبلاتينية فقط.",
+  podcast_gold_only: "ذهبي+",
+  no_subj_cards: "لا توجد بطاقات مراجعة لهذه المادة بعد.",
+  two_min_title: "ابدأ بدقيقتين",
+  two_min_pick_sub: "اختر مادة أو أكثر للبدء بجلسة هادئة لمدة دقيقتين:",
+  two_min_start: "ابدأ الآن",
+  two_min_need_subj: "اختر مادة واحدة على الأقل",
+  two_min_no_content: "لا توجد أسئلة أو بطاقات محفوظة للمواد المختارة. أضف محاضرة وولّد أسئلة أو بطاقات أولاً.",
+  two_min_easy: "سؤال خفيف",
+  two_min_explain: "تذكير سريع من الملخص",
+  two_min_card: "بطاقة مراجعة",
+  two_min_next: "التالي",
+  two_min_reveal: "اعرض الإجابة",
+  two_min_knew: "عرفتها",
+  two_min_didnt: "لسه",
+  two_min_time_up: "خلصت الدقيقتين! شو رأيك؟",
+  two_min_plus2: "+ دقيقتين",
+  two_min_plus5: "+ 5 دقائق",
+  two_min_stop: "بكفي لهلأ",
+  two_min_done: "مبروك، خلصت!",
+  two_min_stats: "جاوبت على {t} سؤال، الصحيح منها {c}.",
+  two_min_review_wrong: "راجع أخطائك",
+  two_min_wrong_t: "مراجعة الأخطاء",
+});
+Object.assign(S.en.tools, {
+  subj_fc_btn: "Subject Cards",
+  subj_lecs_count: "{n} lectures",
+  subj_fc_count: "{n} cards",
+  all_subjects_back: "All subjects",
+  add_youtube: "YouTube",
+  yt_title: "Add YouTube Video",
+  yt_url_lbl: "YouTube URL",
+  yt_url_ph: "https://www.youtube.com/watch?v=...",
+  yt_fetch: "Fetch & Save",
+  yt_fetching: "Fetching transcript…",
+  yt_need_url: "Enter a YouTube URL first",
+  yt_fail: "Could not fetch video transcript. You can paste the text manually.",
+  podcast_locked_msg: "Podcast is available on Gold and Platinum plans only.",
+  podcast_gold_only: "Gold+",
+  no_subj_cards: "No flashcards for this subject yet.",
+  two_min_title: "Start in 2 Minutes",
+  two_min_pick_sub: "Pick one or more subjects for a calm 2-minute session:",
+  two_min_start: "Start now",
+  two_min_need_subj: "Select at least one subject",
+  two_min_no_content: "No saved questions or flashcards for the selected subjects. Add a lecture and generate some first.",
+  two_min_easy: "Easy warm-up",
+  two_min_explain: "Quick summary note",
+  two_min_card: "Flashcard",
+  two_min_next: "Next",
+  two_min_reveal: "Show answer",
+  two_min_knew: "Got it",
+  two_min_didnt: "Not yet",
+  two_min_time_up: "2 minutes are up! What next?",
+  two_min_plus2: "+ 2 min",
+  two_min_plus5: "+ 5 min",
+  two_min_stop: "Enough for now",
+  two_min_done: "Congrats, you finished!",
+  two_min_stats: "You answered {t} questions, {c} correct.",
+  two_min_review_wrong: "Review mistakes",
+  two_min_wrong_t: "Mistakes Review",
+});
+Object.assign(S.ar.conf, {
+  bg_lbl: "لون خلفية المنشور",
+  bg_paid_only: "متاح للخطط المدفوعة — اضغط للترقية",
+  bg_locked_msg: "ألوان خلفية الصراحة متاحة للخطط المدفوعة.",
+});
+Object.assign(S.en.conf, {
+  bg_lbl: "Post background color",
+  bg_paid_only: "Paid plans only — tap to upgrade",
+  bg_locked_msg: "Confession background colors are available on paid plans.",
+});
+Object.assign(S.ar.lab, {
+  title_lbl: "انشئ اختبار",
+  title_req_err: "أدخل اسم الاختبار (اسم المادة أو الشابتر) أولاً",
+  review_weak: "مراجعة",
+  weak_review_title: "مراجعة الأسئلة الخاطئة",
+  no_reviewable_weak: "لا توجد أسئلة خاطئة محفوظة مع خياراتها للمراجعة.",
+  friend_during_quiz: "اختبر مع صديق",
+  diff_lbl: "الصعوبة",
+  type_lbl: "النوع",
+  lang_lbl: "اللغة",
+});
+Object.assign(S.en.lab, {
+  title_lbl: "Quiz name (required) — subject or chapter",
+  title_req_err: "Please enter a quiz name (subject or chapter) first",
+  review_weak: "Review",
+  weak_review_title: "Missed Questions Review",
+  no_reviewable_weak: "No saved missed questions with options to review.",
+  friend_during_quiz: "Test with a friend",
+  diff_lbl: "Difficulty",
+  type_lbl: "Type",
+  lang_lbl: "Language",
+});
+Object.assign(S.ar.plans, {
+  sheet_title: "اختر خطتك",
+  sheet_sub: "اضغط على أي خطة لاختيارها والمتابعة للدفع",
+  selected_badge: "مختارة",
+});
+Object.assign(S.en.plans, {
+  sheet_title: "Choose your plan",
+  sheet_sub: "Tap any plan to select it and continue to payment",
+  selected_badge: "Selected",
+});
 
 const t=(path,vars)=>{
   const parts=path.split(".");
@@ -4045,7 +4310,7 @@ async function showProfile(id,opts={}){
     $("#fp-like").onclick=async()=>{
       if(opts.onLike){goBack();opts.onLike();return}
       const r=await sendReq(id,opts.src||"profile","",true);
-      if(r.ok&&r.mutual)showMutualMatch(d,r.convoId);else if(r.ok)toast(t("match.sent_toast"));
+      if(r.ok&&r.mutual)showMutualMatch(d,r.convoId);
     };
     $("#fp-skip").onclick=()=>{if(opts.onSkip){goBack();opts.onSkip()}else goBack()};
     $("#fp-share").onclick=async()=>{
@@ -4597,28 +4862,49 @@ function openFlashcardsModal(lec, onUpdate, onRegen = null, startFilter = "all")
     if (idx < 0) idx = filtered.length - 1;
     const { c, origIdx } = filtered[idx];
     const tp = ["mcq", "qa", "explain", "summary", "list"].includes(c.type) ? c.type : "qa";
+    const fcBg = getSubjectColor(lec.subject || lec.title || "default");
+    const fcFg = getContrastColor(fcBg);
     stage.innerHTML = `<div class="muted sm tnum" style="text-align:center;margin-top:4px">${idx + 1} / ${filtered.length}</div>
       <div class="fc-wrap">
-        <div class="fc-card fc-${tp}" id="fc-tap">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="fc-badge">${esc(t("tools.fc_types." + tp))}</span>
-            <span class="fc-side-lbl">${flipped ? t("tools.back_side") : t("tools.front")}</span>
+        <div class="fc-inner ${flipped ? "flipped" : ""}" id="fc-tap">
+          <div class="fc-face" style="background:${fcBg};color:${fcFg}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="fc-badge">${esc(t("tools.fc_types." + tp))}</span>
+              <span class="fc-side-lbl">${t("tools.front")}</span>
+            </div>
+            <div class="fc-subj-top" dir="auto">${esc(lec.subject || "")}</div>
+            <div class="fc-body" dir="auto">${esc(c.front)}</div>
+            <div class="fc-side-lbl">${t("tools.flip_hint")}</div>
           </div>
-          <div class="fc-body" dir="auto">${esc(flipped ? c.back : c.front)}</div>
-          <div class="fc-side-lbl">${t("tools.flip_hint")}</div>
+          <div class="fc-face fc-back-face" style="background:${fcBg};color:${fcFg}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="fc-badge">${esc(t("tools.fc_types." + tp))}</span>
+              <span class="fc-side-lbl">${t("tools.back_side")}</span>
+            </div>
+            <div class="fc-subj-top" dir="auto">${esc(lec.subject || "")}</div>
+            <div class="fc-body" dir="auto">${esc(c.back)}</div>
+            <div class="fc-side-lbl">${t("tools.flip_hint")}</div>
+          </div>
         </div>
       </div>
-      ${flipped ? `<div class="fc-srs-row">
+      <div class="fc-srs-row" id="fc-srs" ${flipped ? "" : "hidden"}>
         <button type="button" class="btn sec sm" data-srs="hard">${t("tools.srs_hard")}</button>
         <button type="button" class="btn sec sm" data-srs="good">${t("tools.srs_good")}</button>
         <button type="button" class="btn sm" data-srs="easy">${t("tools.srs_easy")}</button>
-      </div>` : ""}
+      </div>
       <div class="row2" style="margin-top:10px">
         <button type="button" class="btn sec sm" id="fc-prev">${t("back")}</button>
         <button type="button" class="btn sec sm" id="fc-next">${t("next")}</button>
       </div>`;
 
-    stage.querySelector("#fc-tap").onclick = () => { flipped = !flipped; vib(6); draw(); };
+    const fcInner = stage.querySelector("#fc-tap");
+    fcInner.onclick = () => {
+      flipped = !flipped;
+      vib(6);
+      fcInner.classList.toggle("flipped", flipped);
+      const srsEl = stage.querySelector("#fc-srs");
+      if (srsEl) srsEl.hidden = !flipped;
+    };
     stage.querySelector("#fc-prev").onclick = () => { idx--; flipped = false; draw(); };
     stage.querySelector("#fc-next").onclick = () => { idx++; flipped = false; draw(); };
     stage.querySelectorAll("[data-srs]").forEach(btn => btn.onclick = async () => {
@@ -4762,6 +5048,580 @@ async function openLectureRecorderModal(existingSubjects, onCreated) {
 let homeFeedCache={posts:null,fetchedAt:0};
 let stFilterSubj = "";
 
+
+/* ---------- UniLink Helper Utilities (Items 1-12) ---------- */
+const SUBJECT_PALETTE = [
+  "#0F2D5E", "#1D4ED8", "#0F766E", "#7C3AED", "#BE123C",
+  "#B45309", "#15803D", "#0369A1", "#9333EA", "#C2410C"
+];
+function getSubjectColor(name) {
+  const s = String(name || "default").trim().toLowerCase();
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+  return SUBJECT_PALETTE[Math.abs(h) % SUBJECT_PALETTE.length];
+}
+function getContrastColor(hex) {
+  const c = String(hex || "#0F2D5E").replace("#", "");
+  if (c.length !== 6) return "#FFFFFF";
+  const r = parseInt(c.slice(0, 2), 16);
+  const g = parseInt(c.slice(2, 4), 16);
+  const b = parseInt(c.slice(4, 6), 16);
+  return ((r * 299 + g * 587 + b * 114) / 1000) > 155 ? "#0F172A" : "#FFFFFF";
+}
+function fmtDateDMY(ts) {
+  const d = new Date(ts || N());
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = String(d.getFullYear());
+  return `${dd}/${mm}/${yyyy}`;
+}
+function canUsePodcast(u) {
+  const p = getEffectivePlan(u);
+  return p === "gold" || p === "platinum";
+}
+const CONF_BG_COLORS = [
+  { id: "navy",   bg: "#0F2D5E", fg: "#FFFFFF" },
+  { id: "rose",   bg: "#9F1239", fg: "#FFFFFF" },
+  { id: "teal",   bg: "#115E59", fg: "#FFFFFF" },
+  { id: "purple", bg: "#5B21B6", fg: "#FFFFFF" },
+  { id: "amber",  bg: "#92400E", fg: "#FFFFFF" },
+  { id: "slate",  bg: "#1E293B", fg: "#FFFFFF" }
+];
+const getConfBg = (hex) => CONF_BG_COLORS.find(x => x.bg.toLowerCase() === String(hex || "").toLowerCase()) || null;
+let _prevPlansCtx = null;
+const PLAN_TIER_DOT = { free: "#94A3B8", bronze: "#B45309", silver: "#64748B", gold: "#EAB308", platinum: "#4F46E5" };
+
+function openPlansBottomSheet(reasonMsg = "", dur = "monthly") {
+  document.querySelectorAll(".plans-sheet-ov").forEach(el => el.remove());
+  let dKey = dur;
+  let picked = "gold";
+  const ov = document.createElement("div");
+  ov.className = "plans-sheet-ov";
+  const draw = () => {
+    const curPlan = getEffectivePlan(prof);
+    ov.innerHTML = `<div class="plans-sheet" role="dialog" aria-modal="true">
+      <div class="plans-sheet-handle"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:18px">${esc(t("plans.sheet_title"))}</h2>
+        <button type="button" class="ib ghost sm" id="ps-close" aria-label="${esc(t("close"))}">${ic("close")}</button>
+      </div>
+      ${reasonMsg ? `<div class="banner warn sm" style="margin:8px 0">${esc(reasonMsg)}</div>` : `<p class="muted sm" style="margin:4px 0 8px">${esc(t("plans.sheet_sub"))}</p>`}
+      <div class="plan-toggle" id="ps-tog">
+        <button type="button" data-d="monthly" class="${dKey === "monthly" ? "on" : ""}">${esc(t("plans.monthly"))}</button>
+        <button type="button" data-d="semester" class="${dKey === "semester" ? "on" : ""}">${esc(t("plans.semester"))}</button>
+      </div>
+      <div class="plan-grid">
+        ${PLAN_ORDER.filter(k => k !== "free").map(k => {
+          const pc = PLANS_CFG.plans[k];
+          const price = dKey === "semester" ? pc.semester : pc.monthly;
+          const isSel = picked === k;
+          const isCur = curPlan === k;
+          const showPod = k === "gold" || k === "platinum";
+          return `<div class="plan-card pl-${k} ${isCur ? "active" : ""} ${isSel ? "selected" : ""}" data-ps-card="${k}" tabindex="0">
+            <div class="pl-hd">
+              <b class="pl-name" style="font-size:16px;display:flex;align-items:center"><span class="pl-tier-dot" style="background:${PLAN_TIER_DOT[k]}"></span>${esc(t("plans.names." + k))}</b>
+              <span class="pl-price tnum">${esc(`${price} ${t(dKey === "semester" ? "plans.per_sem" : "plans.per_mo")}`)}</span>
+            </div>
+            <ul>
+              <li>${esc(t("plans.feat_text", { n: pc.textDay }))}</li>
+              ${showPod ? `<li>${esc(t("plans.feat_pod", { n: pc.podcastWk }))}</li>` : ""}
+              <li>${esc(t("plans.feat_tr", { n: pc.transcribeMin }))}</li>
+              <li>${esc(t("plans.feat_q", { n: pc.quizMax }))}</li>
+            </ul>
+            <button type="button" class="btn sm" data-ps-buy="${k}" style="margin-top:4px">${esc(t("plans.choose"))}</button>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+    ov.querySelector("#ps-close").onclick = () => ov.remove();
+    ov.querySelector("#ps-tog").querySelectorAll("[data-d]").forEach(b => b.onclick = () => { dKey = b.dataset.d; draw(); });
+    ov.querySelectorAll("[data-ps-card]").forEach(card => card.onclick = e => {
+      if (e.target.closest("[data-ps-buy]")) return;
+      picked = card.dataset.psCard;
+      draw();
+    });
+    ov.querySelectorAll("[data-ps-buy]").forEach(btn => btn.onclick = () => {
+      const pk = btn.dataset.psBuy;
+      ov.remove();
+      openCliqPaymentModal(pk, dKey);
+    });
+  };
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  document.body.appendChild(ov);
+  loadPlansConfig().then(draw).catch(draw);
+  draw();
+}
+
+function openSubjectFlashcardsModal(subjectName, lectures, onUpdate) {
+  const subjLecs = lectures.filter(l => l.subject === subjectName && Array.isArray(l.flashcards) && l.flashcards.length);
+  const items = [];
+  for (const l of subjLecs) {
+    l.flashcards.forEach((c, origIdx) => items.push({ c, lec: l, origIdx }));
+  }
+  if (!items.length) return toast(t("tools.no_subj_cards"));
+  const bg = getSubjectColor(subjectName);
+  const fg = getContrastColor(bg);
+  let idx = 0, flipped = false;
+  const m = modal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline-end:36px">
+      <h2 style="margin:0" dir="auto">${esc(subjectName)} · ${esc(t("tools.b_cards"))}</h2>
+    </div>
+    <div id="sfc-stage"></div>`);
+  const draw = () => {
+    if (idx >= items.length) idx = 0;
+    if (idx < 0) idx = items.length - 1;
+    const { c, lec, origIdx } = items[idx];
+    const tp = ["mcq", "qa", "explain", "summary", "list"].includes(c.type) ? c.type : "qa";
+    const stage = m.querySelector("#sfc-stage");
+    stage.innerHTML = `<div class="muted sm tnum" style="text-align:center;margin-top:6px">${idx + 1} / ${items.length}</div>
+      <div class="fc-wrap">
+        <div class="fc-inner ${flipped ? "flipped" : ""}" id="sfc-tap">
+          <div class="fc-face" style="background:${bg};color:${fg}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="fc-badge">${esc(t("tools.fc_types." + tp))}</span>
+              <span class="fc-side-lbl">${esc(t("tools.front"))}</span>
+            </div>
+            <div class="fc-subj-top" dir="auto">${esc(subjectName)}</div>
+            <div class="fc-body" dir="auto">${esc(c.front)}</div>
+            <div class="fc-side-lbl">${esc(t("tools.flip_hint"))}</div>
+          </div>
+          <div class="fc-face fc-back-face" style="background:${bg};color:${fg}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span class="fc-badge">${esc(t("tools.fc_types." + tp))}</span>
+              <span class="fc-side-lbl">${esc(t("tools.back_side"))}</span>
+            </div>
+            <div class="fc-subj-top" dir="auto">${esc(subjectName)}</div>
+            <div class="fc-body" dir="auto">${esc(c.back)}</div>
+            <div class="fc-side-lbl">${esc(t("tools.flip_hint"))}</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-srs-row" id="sfc-srs" ${flipped ? "" : "hidden"}>
+        <button type="button" class="btn sec sm" data-srs="hard">${t("tools.srs_hard")}</button>
+        <button type="button" class="btn sec sm" data-srs="good">${t("tools.srs_good")}</button>
+        <button type="button" class="btn sm" data-srs="easy">${t("tools.srs_easy")}</button>
+      </div>
+      <div class="row2" style="margin-top:10px">
+        <button type="button" class="btn sec sm" id="sfc-prev">${t("back")}</button>
+        <button type="button" class="btn sec sm" id="sfc-next">${t("next")}</button>
+      </div>`;
+    const inner = stage.querySelector("#sfc-tap");
+    inner.onclick = () => {
+      flipped = !flipped;
+      vib(6);
+      inner.classList.toggle("flipped", flipped);
+      const srs = stage.querySelector("#sfc-srs");
+      if (srs) srs.hidden = !flipped;
+    };
+    stage.querySelector("#sfc-prev").onclick = () => { idx--; flipped = false; draw(); };
+    stage.querySelector("#sfc-next").onclick = () => { idx++; flipped = false; draw(); };
+    stage.querySelectorAll("[data-srs]").forEach(btn => btn.onclick = async () => {
+      const k = btn.dataset.srs;
+      const addMs = k === "hard" ? 10 * 60 * 1000 : k === "good" ? 2 * 86400 * 1000 : 5 * 86400 * 1000;
+      lec.flashcards[origIdx].nextReviewAt = N() + addMs;
+      await studyDB.put("lectures", lec);
+      if (onUpdate) onUpdate();
+      idx++; flipped = false; draw();
+    });
+  };
+  draw();
+}
+
+function openTwoMinStartModal(lectures, onDone) {
+  const subjects = [...new Set(lectures.map(l => l.subject).filter(Boolean))];
+  if (!subjects.length) return toast(t("tools.mini_task_empty"));
+  const selected = new Set(stFilterSubj && subjects.includes(stFilterSubj) ? [stFilterSubj] : [subjects[0]]);
+
+  const prevFocus = document.activeElement;
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  const m = document.createElement("div");
+  m.className = "two-min-fs";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.setAttribute("aria-label", t("tools.two_min_title"));
+  m.innerHTML = `<header class="two-min-fs-hd">
+      <div class="two-min-fs-top">
+        <button type="button" class="ib ghost" id="tm-back" aria-label="${esc(t("back"))}">${ic("back","flip")}</button>
+        <h2>${esc(t("tools.two_min_title"))}</h2>
+      </div>
+      <div id="tm-hd-bar" hidden></div>
+    </header>
+    <main class="two-min-fs-main" id="tm-scroll">
+      <div class="two-min-fs-inner">
+        <div id="tm-reminder-slot" class="tm-reminder-slot" hidden></div>
+        <div id="tm-body"></div>
+      </div>
+    </main>`;
+  document.body.appendChild(m);
+
+  let timerIv = null;
+  const clearSummaryReminder = () => {
+    const slot = m.querySelector("#tm-reminder-slot");
+    if (slot) {
+      slot.innerHTML = "";
+      slot.hidden = true;
+    }
+  };
+  const showSummaryReminder = (text, subject) => {
+    const slot = m.querySelector("#tm-reminder-slot");
+    if (!slot || !text) return;
+    slot.innerHTML = `<div class="tm-summary-reminder" role="region" aria-label="${esc(t("tools.two_min_explain"))}">
+      <div class="tm-summary-reminder-hd">
+        <span class="tm-summary-reminder-title">${esc(t("tools.two_min_explain"))}${subject ? ` · <span dir="auto">${esc(subject)}</span>` : ""}</span>
+        <button type="button" class="tm-summary-reminder-close" id="tm-rem-close" aria-label="${esc(t("close"))}">${ic("close","sm")}</button>
+      </div>
+      <div class="tm-summary-reminder-body" dir="auto">${esc(text)}</div>
+    </div>`;
+    slot.hidden = false;
+    slot.querySelector("#tm-rem-close").onclick = clearSummaryReminder;
+    const sc = m.querySelector("#tm-scroll");
+    if (sc) sc.scrollTop = 0;
+  };
+
+  const onKeyDown = (e) => { if (e.key === "Escape") stopAll(); };
+  document.addEventListener("keydown", onKeyDown);
+
+  const stopAll = () => {
+    if (timerIv) { clearInterval(timerIv); timerIv = null; }
+    document.removeEventListener("keydown", onKeyDown);
+    document.body.style.overflow = prevOverflow;
+    m.remove();
+    try { prevFocus?.focus?.(); } catch {}
+  };
+  m.querySelector("#tm-back").onclick = stopAll;
+
+  const renderPicker = () => {
+    clearSummaryReminder();
+    const hdBar = m.querySelector("#tm-hd-bar");
+    if (hdBar) { hdBar.hidden = true; hdBar.innerHTML = ""; }
+    const body = m.querySelector("#tm-body");
+    body.innerHTML = `<p class="muted sm" style="margin:6px 0">${esc(t("tools.two_min_pick_sub"))}</p>
+      <div class="two-min-pick-grid" id="tm-subjs">${subjects.map(s => {
+        const bg = getSubjectColor(s);
+        const on = selected.has(s);
+        return `<button type="button" class="two-min-chip" data-ts="${esc(s)}" aria-pressed="${on}" style="${on ? `background:${bg};color:${getContrastColor(bg)}` : ""}" dir="auto">${esc(s)}</button>`;
+      }).join("")}</div>
+      <div class="err" id="tm-err"></div>
+      <button type="button" class="btn" id="tm-go" style="width:100%;margin-top:12px">${esc(t("tools.two_min_start"))}</button>`;
+    body.querySelectorAll("[data-ts]").forEach(btn => btn.onclick = () => {
+      const s = btn.dataset.ts;
+      if (selected.has(s)) selected.delete(s); else selected.add(s);
+      renderPicker();
+    });
+    body.querySelector("#tm-go").onclick = () => {
+      if (!selected.size) {
+        body.querySelector("#tm-err").innerHTML = `${ic("alert","sm")}<span>${esc(t("tools.two_min_need_subj"))}</span>`;
+        return;
+      }
+      startSession();
+    };
+  };
+
+  const shuffle = arr => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  const startSession = () => {
+    const chosenLecs = lectures.filter(l => selected.has(l.subject));
+    const qItems = [];
+    const cItems = [];
+    const sItems = [];
+
+    for (const l of chosenLecs) {
+      const lecSummary = (l.summary || "").trim();
+      if (Array.isArray(l.questions) && l.questions.length) {
+        l.questions.forEach(q => {
+          if (q?.question) {
+            qItems.push({ kind: "q", subject: l.subject, title: l.title, summary: lecSummary, q });
+          }
+        });
+      }
+      if (Array.isArray(l.flashcards) && l.flashcards.length) {
+        l.flashcards.forEach(c => {
+          if (c?.front) {
+            cItems.push({ kind: "card", subject: l.subject, title: l.title, summary: lecSummary, card: c });
+          }
+        });
+      }
+      if (lecSummary.length > 20) {
+        const clean = lecSummary.replace(/\s+/g, " ");
+        const parts = clean.match(/.{1,180}(?:\s|$)/g) || [clean.slice(0, 180)];
+        parts.slice(0, 3).forEach(snippet => {
+          sItems.push({ kind: "explain", subject: l.subject, title: l.title, text: snippet.trim() });
+        });
+      }
+    }
+
+    // Saved questions first (no AI calls); fall back to flashcards if none exist
+    let pool = qItems.length ? shuffle(qItems) : shuffle(cItems);
+    if (!pool.length) {
+      toast(t("tools.two_min_no_content"));
+      return;
+    }
+
+    // Ensure first item is easy (prefer explicit easy, or shorter text)
+    if (pool.length > 1) {
+      const easyIdx = pool.findIndex(it => {
+        const d = String(it.q?.difficulty || it.card?.difficulty || "").toLowerCase();
+        return d === "easy" || d === "سهل";
+      });
+      if (easyIdx > 0) {
+        const [ez] = pool.splice(easyIdx, 1);
+        pool.unshift(ez);
+      } else {
+        pool.sort((a, b) => ((a.q?.question || a.card?.front || "").length) - ((b.q?.question || b.card?.front || "").length));
+        const first = pool.shift();
+        pool = [first, ...shuffle(pool)];
+      }
+    }
+
+    // Interleave short explanations from summaries every 2 questions
+    const queue = [];
+    const expPool = shuffle(sItems);
+    let ei = 0;
+    pool.forEach((it, idx) => {
+      queue.push(it);
+      if ((idx + 1) % 2 === 0 && ei < expPool.length && idx < pool.length - 1) {
+        queue.push(expPool[ei++]);
+      }
+    });
+
+    let totalSec = 120;
+    let remSec = 120;
+    let timeExpired = false;
+    let pos = 0;
+    let answeredCount = 0;
+    let correctCount = 0;
+    const wrongList = [];
+
+    const fmtMMSS = s => {
+      const ss = Math.max(0, s);
+      return `${String(Math.floor(ss / 60)).padStart(2, "0")}:${String(ss % 60).padStart(2, "0")}`;
+    };
+
+    const mountHeaderBar = () => {
+      const hdBar = m.querySelector("#tm-hd-bar");
+      if (!hdBar) return;
+      hdBar.hidden = false;
+      hdBar.innerHTML = `<div class="two-min-bar-wrap">
+        <div class="two-min-bar"><i id="tm-bar-fill" style="width:${Math.max(0, (remSec / totalSec) * 100)}%"></i></div>
+        <span class="two-min-time" id="tm-time-lbl">${fmtMMSS(remSec)}</span>
+      </div>`;
+    };
+
+    const startTimer = (sec) => {
+      totalSec = sec;
+      remSec = sec;
+      timeExpired = false;
+      mountHeaderBar();
+      if (timerIv) clearInterval(timerIv);
+      timerIv = setInterval(() => {
+        remSec--;
+        const fill = m.querySelector("#tm-bar-fill");
+        const tmLbl = m.querySelector("#tm-time-lbl");
+        if (fill) fill.style.width = `${Math.max(0, (remSec / totalSec) * 100)}%`;
+        if (tmLbl) tmLbl.textContent = fmtMMSS(remSec);
+        if (remSec <= 0) {
+          clearInterval(timerIv);
+          timerIv = null;
+          timeExpired = true;
+        }
+      }, 1000);
+    };
+
+    const showTimeUpPrompt = () => {
+      clearSummaryReminder();
+      const body = m.querySelector("#tm-body");
+      body.innerHTML = `<div class="panel soft" style="text-align:center;margin-top:8px">
+          <h3 style="margin:0 0 8px">${esc(t("tools.two_min_time_up"))}</h3>
+          <p class="muted sm">${esc(t("tools.two_min_stats", { t: answeredCount, c: correctCount }))}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <button type="button" class="btn sm" id="tm-p2">${esc(t("tools.two_min_plus2"))}</button>
+            <button type="button" class="btn sec sm" id="tm-p5">${esc(t("tools.two_min_plus5"))}</button>
+            <button type="button" class="btn sec sm" id="tm-stop">${esc(t("tools.two_min_stop"))}</button>
+          </div>
+        </div>`;
+      body.querySelector("#tm-p2").onclick = () => { startTimer(120); renderStep(); };
+      body.querySelector("#tm-p5").onclick = () => { startTimer(300); renderStep(); };
+      body.querySelector("#tm-stop").onclick = () => { stopAll(); if (onDone) onDone(); };
+    };
+
+    const showWrongReview = () => {
+      clearSummaryReminder();
+      const body = m.querySelector("#tm-body");
+      body.innerHTML = `<h3 style="margin:6px 0 10px">${esc(t("tools.two_min_wrong_t"))}</h3>
+        <div>
+          ${wrongList.map((w, i) => `<div class="weak-item q-card q-tone-${i % 6}" style="padding:12px;margin:8px 0">
+            <div class="muted sm" dir="auto">${esc(w.subject)}</div>
+            <div style="font-weight:700;margin:2px 0" dir="auto">${i + 1}. ${esc(w.prompt)}</div>
+            <div class="sm" style="color:var(--ok)" dir="auto">${esc(t("tools.q_answer"))}: ${esc(w.answer)}</div>
+          </div>`).join("")}
+        </div>
+        <button type="button" class="btn sm" id="tm-close-final" style="width:100%;margin-top:10px">${esc(t("done"))}</button>`;
+      body.querySelector("#tm-close-final").onclick = () => { stopAll(); if (onDone) onDone(); };
+    };
+
+    const showDone = () => {
+      clearSummaryReminder();
+      if (timerIv) { clearInterval(timerIv); timerIv = null; }
+      const body = m.querySelector("#tm-body");
+      body.innerHTML = `<div class="panel soft" style="text-align:center;margin-top:8px">
+          <h2 style="margin:0 0 6px;color:var(--primary)">${esc(t("tools.two_min_done"))}</h2>
+          <p style="font-size:15px;font-weight:700;margin:6px 0">${esc(t("tools.two_min_stats", { t: answeredCount, c: correctCount }))}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+            ${wrongList.length ? `<button type="button" class="btn sm" id="tm-rev-w">${esc(t("tools.two_min_review_wrong"))} (${wrongList.length})</button>` : ""}
+            <button type="button" class="btn sec sm" id="tm-finish">${esc(t("done"))}</button>
+          </div>
+        </div>`;
+      if (body.querySelector("#tm-rev-w")) body.querySelector("#tm-rev-w").onclick = showWrongReview;
+      body.querySelector("#tm-finish").onclick = () => { stopAll(); if (onDone) onDone(); };
+    };
+
+    const goNext = () => {
+      clearSummaryReminder();
+      pos++;
+      if (pos >= queue.length) return showDone();
+      if (timeExpired) return showTimeUpPrompt();
+      renderStep();
+    };
+
+    const renderStep = () => {
+      clearSummaryReminder();
+      if (pos >= queue.length) return showDone();
+      const it = queue[pos];
+      const bg = getSubjectColor(it.subject);
+      const fg = getContrastColor(bg);
+      const toneCls = `q-card q-tone-${pos % 6}`;
+      const body = m.querySelector("#tm-body");
+      const sc = m.querySelector("#tm-scroll");
+      if (sc) sc.scrollTop = 0;
+
+      if (it.kind === "explain") {
+        body.innerHTML = `<div class="panel ${toneCls}">
+            <div class="muted sm" style="margin-bottom:4px">${esc(t("tools.two_min_explain"))} · <span dir="auto">${esc(it.subject)}</span></div>
+            <p style="margin:0;line-height:1.7;font-size:14.5px" dir="auto">${esc(it.text)}</p>
+          </div>
+          <button type="button" class="btn sm" id="tm-nx" style="width:100%;margin-top:10px">${esc(t("tools.two_min_next"))}</button>`;
+        body.querySelector("#tm-nx").onclick = goNext;
+        return;
+      }
+
+      if (it.kind === "card") {
+        body.innerHTML = `<div style="background:${bg};color:${fg};border-radius:14px;padding:16px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="fc-badge" style="background:rgba(255,255,255,.22);color:${fg}">${pos === 0 ? esc(t("tools.two_min_easy")) : esc(t("tools.two_min_card"))}</span>
+              <span style="font-size:12px;font-weight:700" dir="auto">${esc(it.subject)}</span>
+            </div>
+            <div class="fc-body" style="color:${fg}" dir="auto">${esc(it.card.front)}</div>
+          </div>
+          <button type="button" class="btn sec sm" id="tm-rev" style="width:100%;margin-top:10px">${esc(t("tools.two_min_reveal"))}</button>
+          <div id="tm-ans-box" hidden style="margin-top:10px">
+            <div class="panel soft" dir="auto">${esc(it.card.back)}</div>
+            <div class="row2" style="margin-top:8px">
+              <button type="button" class="btn sec sm" id="tm-no">${esc(t("tools.two_min_didnt"))}</button>
+              <button type="button" class="btn sm" id="tm-yes">${esc(t("tools.two_min_knew"))}</button>
+            </div>
+          </div>`;
+        body.querySelector("#tm-rev").onclick = e => {
+          e.currentTarget.hidden = true;
+          body.querySelector("#tm-ans-box").hidden = false;
+        };
+        body.querySelector("#tm-yes").onclick = () => { answeredCount++; correctCount++; goNext(); };
+        body.querySelector("#tm-no").onclick = () => {
+          answeredCount++;
+          wrongList.push({ subject: it.subject, prompt: it.card.front, answer: it.card.back });
+          goNext();
+        };
+        return;
+      }
+
+      // Saved question
+      const q = it.q;
+      const hasOpts = Array.isArray(q.options) && q.options.length >= 2;
+      body.innerHTML = `<div class="panel ${toneCls}">
+          <div class="muted sm" style="display:flex;justify-content:space-between;gap:6px;margin-bottom:6px">
+            <span>${pos === 0 ? esc(t("tools.two_min_easy")) : esc(t("tools.b_questions"))}</span>
+            <span dir="auto">${esc(it.subject)}</span>
+          </div>
+          <div style="font-weight:700;font-size:15px;line-height:1.55;margin-bottom:8px" dir="auto">${esc(q.question)}</div>
+          ${hasOpts ? `<div id="tm-opts">${q.options.map((o, oi) => `<button type="button" class="two-min-opt" data-oi="${oi}" dir="auto">${esc(o)}</button>`).join("")}</div>` : `
+            <button type="button" class="btn sec sm" id="tm-rev" style="width:100%">${esc(t("tools.two_min_reveal"))}</button>
+            <div id="tm-ans-box" hidden style="margin-top:10px">
+              <div class="panel soft" dir="auto"><b>${esc(t("tools.q_answer"))}:</b> ${esc(q.answer || "")}${q.explanation ? "<br>" + esc(q.explanation) : ""}</div>
+              <div class="row2" style="margin-top:8px">
+                <button type="button" class="btn sec sm" id="tm-no">${esc(t("tools.two_min_didnt"))}</button>
+                <button type="button" class="btn sm" id="tm-yes">${esc(t("tools.two_min_knew"))}</button>
+              </div>
+            </div>`}
+          <div id="tm-exp" hidden class="banner ok sm" style="margin-top:8px" dir="auto"></div>
+        </div>
+        <button type="button" class="btn sm" id="tm-nx" hidden style="width:100%;margin-top:10px">${esc(t("tools.two_min_next"))}</button>`;
+
+      if (hasOpts) {
+        let locked = false;
+        body.querySelectorAll("[data-oi]").forEach(ob => ob.onclick = () => {
+          if (locked) return;
+          locked = true;
+          const oi = +ob.dataset.oi;
+          const chosen = String(q.options[oi] || "");
+          const ansTxt = String(q.answer || "");
+          const isCorrect = (ansTxt && (chosen.trim() === ansTxt.trim() || chosen.trim().startsWith(ansTxt.trim()) || ansTxt.trim().startsWith(chosen.trim())))
+            || (typeof q.correctIndex === "number" && oi === q.correctIndex);
+          answeredCount++;
+          if (isCorrect) {
+            correctCount++;
+            ob.classList.add("ok");
+            if (q.explanation) {
+              const ex = body.querySelector("#tm-exp");
+              ex.textContent = q.explanation;
+              ex.hidden = false;
+            }
+          } else {
+            ob.classList.add("bad");
+            const correctAnswer = ansTxt || q.options[q.correctIndex] || "";
+            wrongList.push({ subject: it.subject, prompt: q.question, answer: correctAnswer });
+            body.querySelectorAll("[data-oi]").forEach((el, k) => {
+              const txt = String(q.options[k] || "");
+              if ((ansTxt && txt.trim() === ansTxt.trim()) || (typeof q.correctIndex === "number" && k === q.correctIndex)) {
+                el.classList.add("ok");
+              }
+            });
+            const remParts = [];
+            if (q.explanation) remParts.push(q.explanation.trim());
+            if (it.summary) remParts.push(it.summary.trim());
+            const remText = remParts.join("\n\n") || (correctAnswer ? `${t("tools.q_answer")}: ${correctAnswer}` : "");
+            if (remText) showSummaryReminder(remText, it.subject);
+          }
+          body.querySelector("#tm-nx").hidden = false;
+        });
+        body.querySelector("#tm-nx").onclick = goNext;
+      } else {
+        body.querySelector("#tm-rev").onclick = e => {
+          e.currentTarget.hidden = true;
+          body.querySelector("#tm-ans-box").hidden = false;
+        };
+        body.querySelector("#tm-yes").onclick = () => { answeredCount++; correctCount++; goNext(); };
+        body.querySelector("#tm-no").onclick = () => {
+          answeredCount++;
+          wrongList.push({ subject: it.subject, prompt: q.question, answer: q.answer || "" });
+          goNext();
+        };
+      }
+    };
+
+    startTimer(120);
+    renderStep();
+  };
+
+  renderPicker();
+}
+
 views.home = async () => {
   const [lecturesRaw, pendingRecs] = await Promise.all([
     studyDB.all("lectures"),
@@ -4782,6 +5642,11 @@ views.home = async () => {
   }
 
   await loadPlansConfig();
+  const subjFcCount = stFilterSubj ? shown.reduce((s, l) => s + (Array.isArray(l.flashcards) ? l.flashcards.length : 0), 0) : 0;
+  const subjColor = stFilterSubj ? getSubjectColor(stFilterSubj) : "";
+  const subjFg = stFilterSubj ? getContrastColor(subjColor) : "#fff";
+  const podcastAllowed = canUsePodcast(prof);
+
   pg(`${expiryBannerHtml(prof)}<div class="st-top-row">
       <select class="st-subj-dd" id="st-subj-dd" aria-label="${t("tools.all_subjects")}">
         <option value="">${t("tools.all_subjects")}</option>
@@ -4789,6 +5654,18 @@ views.home = async () => {
       </select>
       <div style="display:flex;align-items:center;gap:6px"><span class="st-quota-pill tnum" id="st-quota-pill">${AI_QUOTA.remaining ? t("ai.quota_left", { n: AI_QUOTA.remaining.text }) : esc(t("ai.plan_lbl", { p: t("ai.plans." + getEffectivePlan(prof)) }))}</span><button type="button" class="upgrade-pill-btn" data-open-plans="1">${esc(t("plans.upgrade_short"))}</button></div>
     </div>
+
+    ${stFilterSubj ? `<div class="subj-page-hd" style="background:${subjColor};color:${subjFg}">
+      <div style="min-width:0;flex:1">
+        <h2 dir="auto">${esc(stFilterSubj)}</h2>
+        <div class="subj-meta tnum">${esc(t("tools.subj_lecs_count", { n: shown.length }))} · ${esc(t("tools.subj_fc_count", { n: subjFcCount }))}</div>
+      </div>
+      <button type="button" class="subj-back-btn" id="st-subj-back">${ic("back","flip sm")}<span>${esc(t("tools.all_subjects_back"))}</span></button>
+    </div>
+    <div class="subj-page-acts">
+      <button type="button" class="btn sm" id="st-subj-add">${ic("plus","sm")}<span>${esc(t("tools.add_lecture"))}</span></button>
+      <button type="button" class="btn sec sm" id="st-subj-fc">${ic("book","sm")}<span>${esc(t("tools.subj_fc_btn"))} (${subjFcCount})</span></button>
+    </div>` : ""}
 
     <div class="st-quick-grid">
       <button type="button" class="st-mini-card" id="st-due-btn">
@@ -4809,6 +5686,7 @@ views.home = async () => {
         <button type="button" class="st-src-btn" id="st-add-txt">${ic("edit","sm")}<span>${t("tools.paste_text")}</span></button>
         <button type="button" class="st-src-btn" id="st-add-pdf">${ic("book","sm")}<span>${t("tools.upload_pdf")}</span></button>
         <button type="button" class="st-src-btn" id="st-add-pptx">${ic("library","sm")}<span>${t("tools.upload_pptx")}</span></button>
+        <button type="button" class="st-src-btn yt" id="st-add-yt">${ic("play","sm")}<span>${t("tools.add_youtube")}</span></button>
         <button type="button" class="st-src-btn rec" id="st-add-rec">${ic("mic","sm")}<span>${t("tools.record_audio")} <span class="beta-badge">${t("tools.beta")}</span></span></button>
       </div>
       <input type="file" id="st-pdf-in" accept=".pdf,application/pdf" hidden>
@@ -4828,7 +5706,7 @@ views.home = async () => {
       </div>`).join("")}` : ""}
 
     <div id="st-lecs">${shown.length ? shown.map(l => {
-      const dt = new Date(l.createdAt || N()).toLocaleDateString(L === "ar" ? "ar-JO" : "en-US", { month: "short", day: "numeric" });
+      const dt = fmtDateDMY(l.createdAt || N());
       return `<article class="lec-card" data-lid="${esc(l.id)}">
         <div class="lec-hd">
           <div style="min-width:0;flex:1">
@@ -4844,13 +5722,16 @@ views.home = async () => {
           <button type="button" class="lec-btn ${l.summary ? "ready" : ""}" data-la="summary" data-lid="${esc(l.id)}">${t("tools.b_summary")}</button>
           <button type="button" class="lec-btn ${l.flashcards?.length ? "ready" : ""}" data-la="flashcards" data-lid="${esc(l.id)}">${t("tools.b_cards")}</button>
           <button type="button" class="lec-btn ${l.questions?.length ? "ready" : ""}" data-la="questions" data-lid="${esc(l.id)}">${t("tools.b_questions")}</button>
-          <button type="button" class="lec-btn ${l.podcast?.lines?.length ? "ready" : ""}" data-la="podcast" data-lid="${esc(l.id)}">${t("tools.b_podcast")}</button>
+          <button type="button" class="lec-btn ${!podcastAllowed ? "locked" : (l.podcast?.lines?.length ? "ready" : "")}" data-la="podcast" data-lid="${esc(l.id)}">${!podcastAllowed ? `${ic("lock","sm")}<span>${t("tools.b_podcast")}</span>` : t("tools.b_podcast")}</button>
         </div>
       </article>`;
     }).join("") : `<div class="empty"><i>${ic("book")}</i><p>${t("tools.no_lectures")}</p></div>`}</div>`);
 
   bindPlansButtons(app);
   $("#st-subj-dd").onchange = e => { stFilterSubj = e.target.value; views.home(); };
+  if ($("#st-subj-back")) $("#st-subj-back").onclick = () => { stFilterSubj = ""; views.home(); };
+  if ($("#st-subj-add")) $("#st-subj-add").onclick = () => openAddLectureModal();
+  if ($("#st-subj-fc")) $("#st-subj-fc").onclick = () => openSubjectFlashcardsModal(stFilterSubj, lectures, () => views.home());
 
   // Today's review modal
   $("#st-due-btn").onclick = () => {
@@ -4859,28 +5740,8 @@ views.home = async () => {
     openFlashcardsModal(firstDue.lec, () => views.home());
   };
 
-  // Can't start (2-min micro task)
-  $("#st-cant-btn").onclick = () => {
-    if (!lectures.length) return toast(t("tools.mini_task_empty"));
-    const pick = dueCards[0]?.card || lectures.find(l => l.flashcards?.length)?.flashcards?.[0];
-    if (pick) {
-      const m = modal(`<h2>${t("tools.mini_task_t")}</h2>
-        <div class="fc-card fc-${esc(pick.type || "qa")}" style="cursor:default;min-height:150px;margin:12px 0">
-          <span class="fc-badge">${esc(t("tools.fc_types." + (pick.type || "qa")))}</span>
-          <div class="fc-body" dir="auto">${esc(pick.front)}</div>
-        </div>
-        <button type="button" class="btn sec sm" id="mt-rev" style="width:100%">${t("tools.q_show")}</button>
-        <div id="mt-ans" hidden class="panel soft" style="margin-top:10px" dir="auto">${esc(pick.back)}</div>
-        <div class="row"><button type="button" class="btn" id="mt-done">${t("tools.mark_done")}</button></div>`);
-      m.querySelector("#mt-rev").onclick = () => { m.querySelector("#mt-ans").hidden = false; };
-      m.querySelector("#mt-done").onclick = () => { m.remove(); toast(t("tools.mini_task_done")); };
-    } else {
-      const lec = lectures[0];
-      const snippet = (lec.text || "").slice(0, 260) + ((lec.text || "").length > 260 ? "…" : "");
-      const m = modal(`<h2>${t("tools.mini_task_t")}</h2><p class="muted sm">${esc(lec.title)}</p><div class="panel" dir="auto">${esc(snippet)}</div><button type="button" class="btn" id="mt-done">${t("tools.mark_done")}</button>`);
-      m.querySelector("#mt-done").onclick = () => { m.remove(); toast(t("tools.mini_task_done")); };
-    }
-  };
+  // Start in 2 minutes (new interactive session)
+  $("#st-cant-btn").onclick = () => openTwoMinStartModal(lectures, () => views.home());
 
   // Add lecture modal (text / extracted file)
   const openAddLectureModal = (prefillText = "", prefillTitle = "", source = "text") => {
@@ -4907,6 +5768,34 @@ views.home = async () => {
   $("#st-add-txt").onclick = () => openAddLectureModal();
   $("#st-add-pdf").onclick = () => $("#st-pdf-in").click();
   $("#st-add-pptx").onclick = () => $("#st-pptx-in").click();
+  $("#st-add-yt").onclick = () => {
+    const m = modal(`<h2>${esc(t("tools.yt_title"))}</h2>
+      <div class="f"><label>${esc(t("tools.yt_url_lbl"))}</label><div class="fp"><input id="h-yt-url" type="url" dir="ltr" placeholder="${esc(t("tools.yt_url_ph"))}"></div></div>
+      <div class="err" id="h-yt-e"></div>
+      <div class="row"><button type="button" class="btn" id="h-yt-go">${esc(t("tools.yt_fetch"))}</button></div>`);
+    m.querySelector("#h-yt-go").onclick = async () => {
+      const url = m.querySelector("#h-yt-url").value.trim();
+      const errEl = m.querySelector("#h-yt-e");
+      const btn = m.querySelector("#h-yt-go");
+      if (!url) {
+        errEl.innerHTML = `${ic("alert","sm")}<span>${esc(t("tools.yt_need_url"))}</span>`;
+        return;
+      }
+      btn.disabled = true; btn.textContent = t("tools.yt_fetching");
+      try {
+        const ytRes = await callAI("youtube", { url });
+        const txt = String(ytRes.transcript || ytRes.text || "").trim();
+        const ttl = String(ytRes.title || "").trim();
+        m.remove();
+        if (!txt) toast(t("tools.yt_fail"));
+        openAddLectureModal(txt, ttl, "youtube");
+      } catch (e) {
+        m.remove();
+        toast(t("tools.yt_fail"));
+        openAddLectureModal("", "", "youtube");
+      }
+    };
+  };
   $("#st-add-rec").onclick = () => openLectureRecorderModal(subjects, () => views.home());
 
   $("#st-pdf-in").onchange = async e => {
@@ -4955,6 +5844,9 @@ views.home = async () => {
 
   // Lecture AI Actions (summary / flashcards / questions / podcast)
   const runAction = async (lec, action, forceRegen = false, btnEl = null) => {
+    if (action === "podcast" && !canUsePodcast(prof)) {
+      return openPlansBottomSheet(t("tools.podcast_locked_msg"));
+    }
     if (!forceRegen) {
       if (action === "summary" && lec.summary) {
         const m = modal(`<h2>${t("tools.b_summary")}</h2><p class="muted sm">${esc(lec.title)}</p><div class="panel" style="white-space:pre-wrap;line-height:1.75" dir="auto">${esc(lec.summary)}</div><button type="button" class="btn sec sm" id="sm-rg">${t("ai.regen")}</button>`);
@@ -4966,7 +5858,7 @@ views.home = async () => {
       }
       if (action === "questions" && lec.questions?.length) {
         const m = modal(`<h2>${t("tools.b_questions")}</h2><p class="muted sm">${esc(lec.title)}</p>
-          <div style="max-height:58dvh;overflow:auto">${lec.questions.map((q, i) => `<div class="panel">
+          <div style="max-height:58dvh;overflow:auto">${lec.questions.map((q, i) => `<div class="panel q-card q-tone-${i % 6}">
             <b dir="auto">${i + 1}. ${esc(q.question)}</b>
             ${q.options?.length ? `<ul style="padding-inline-start:18px;margin:6px 0">${q.options.map(o => `<li dir="auto">${esc(o)}</li>`).join("")}</ul>` : ""}
             <details style="margin-top:6px"><summary class="link sm" style="min-height:28px;cursor:pointer">${t("tools.q_show")}</summary><div class="banner ok sm" dir="auto"><b>${t("tools.q_answer")}:</b> ${esc(q.answer)}${q.explanation ? "\n" + esc(q.explanation) : ""}</div></details>
@@ -5247,8 +6139,10 @@ async function compressReceipt200KB(file) {
 }
 
 async function openPlansPage(dur = "monthly") {
+  _prevPlansCtx = { tab: tab || "home", communityTab, libTab };
   await loadPlansConfig();
   const curPlan = getEffectivePlan(prof);
+  let selectedPlan = curPlan || "gold";
   const expStr = prof?.planExpiresAt && curPlan !== "free"
     ? new Date(ms(prof.planExpiresAt)).toLocaleDateString(L === "ar" ? "ar-JO" : "en-US")
     : "";
@@ -5268,15 +6162,17 @@ async function openPlansPage(dur = "monthly") {
           const pc = PLANS_CFG.plans[k];
           const price = dKey === "semester" ? pc.semester : pc.monthly;
           const isCur = curPlan === k;
+          const isSel = selectedPlan === k;
+          const showPod = k === "gold" || k === "platinum";
           const priceTxt = k === "free" ? t("plans.free_lbl") : `${price} ${t(dKey === "semester" ? "plans.per_sem" : "plans.per_mo")}`;
-          return `<div class="plan-card ${isCur ? "active" : ""} ${k === "silver" ? "pop" : ""}">
+          return `<div class="plan-card pl-${k} ${isCur ? "active" : ""} ${isSel ? "selected" : ""}" data-plan-card="${k}" tabindex="0">
             <div class="pl-hd">
-              <b style="font-size:17px">${esc(t("plans.names." + k))}</b>
+              <b class="pl-name" style="font-size:17px;display:flex;align-items:center"><span class="pl-tier-dot" style="background:${PLAN_TIER_DOT[k] || "#94A3B8"}"></span>${esc(t("plans.names." + k))}</b>
               <span class="pl-price tnum">${esc(priceTxt)}</span>
             </div>
             <ul>
               <li>${esc(t("plans.feat_text", { n: pc.textDay }))}</li>
-              <li>${esc(t("plans.feat_pod", { n: pc.podcastWk }))}</li>
+              ${showPod ? `<li>${esc(t("plans.feat_pod", { n: pc.podcastWk }))}</li>` : ""}
               <li>${esc(t("plans.feat_tr", { n: pc.transcribeMin }))}</li>
               <li>${esc(t("plans.feat_q", { n: pc.quizMax }))}</li>
             </ul>
@@ -5284,8 +6180,23 @@ async function openPlansPage(dur = "monthly") {
           </div>`;
         }).join("")}
       </div>`, true);
-    $("#pl-bk").onclick = () => go(tab || "me");
+    $("#pl-bk").onclick = () => {
+      if (_prevPlansCtx) {
+        tab = _prevPlansCtx.tab || "home";
+        communityTab = _prevPlansCtx.communityTab;
+        libTab = _prevPlansCtx.libTab;
+        _prevPlansCtx = null;
+      } else {
+        tab = tab || "home";
+      }
+      home();
+    };
     $("#pl-tog").querySelectorAll("[data-d]").forEach(b => b.onclick = () => draw(b.dataset.d));
+    app.querySelectorAll("[data-plan-card]").forEach(card => card.onclick = e => {
+      if (e.target.closest("[data-pick-plan]")) return;
+      selectedPlan = card.dataset.planCard;
+      draw(dKey);
+    });
     app.querySelectorAll("[data-pick-plan]").forEach(b => b.onclick = () => openCliqPaymentModal(b.dataset.pickPlan, dKey));
   };
   draw(dur);
@@ -5621,7 +6532,7 @@ async function openChallengeRunner(challengeId) {
   const answers = new Array(qs.length).fill(-1);
   shell(`<div class="subhd"><button type="button" class="ib ghost" id="ch-bk" aria-label="${t("back")}">${ic("back","flip")}</button><h1>${esc(ch.quizTitle || t("chal.card_title"))}</h1></div>
     <div class="muted sm" style="margin-bottom:10px">${esc(ch.subject || "")} · ${esc(t("lab.diff_" + (ch.difficulty || "medium")))}</div>
-    <div id="ch-qbox">${qs.map((q, qi) => `<div class="panel">
+    <div id="ch-qbox">${qs.map((q, qi) => `<div class="panel q-card q-tone-${qi % 6}">
       <div class="muted sm tnum">${qi + 1} / ${qs.length}</div>
       <h3 style="margin:6px 0 10px" dir="auto">${esc(q.text)}</h3>
       <div>${(q.options || []).map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}" aria-pressed="false" dir="auto">${esc(opt)}</button>`).join("")}</div>
@@ -5654,7 +6565,7 @@ function renderWrongReviewHtml(qs, answers) {
     if (ua !== q.correctIndex) wrong.push({ q, i, ua });
   });
   if (!wrong.length) return `<div class="banner ok"><b>${esc(t("lab.all_correct"))}</b></div>`;
-  return wrong.map(({ q, i, ua }) => `<div class="panel">
+  return wrong.map(({ q, i, ua }) => `<div class="panel q-card q-tone-${i % 6}">
     <div class="muted sm tnum">#${i + 1}</div>
     <h3 style="margin:4px 0 8px" dir="auto">${esc(q.text)}</h3>
     <p class="sm" style="color:var(--danger);margin:2px 0"><b>${esc(t("lab.your_ans"))}:</b> ${ua >= 0 ? esc(q.options?.[ua] || "") : esc(t("lab.unanswered"))}</p>
@@ -5757,7 +6668,7 @@ async function renderLabView(container) {
         <button type="button" class="chip" data-src="pdf" aria-pressed="false">${esc(t("lab.src_pdf"))}</button>
         <button type="button" class="chip" data-src="yt" aria-pressed="false">${esc(t("lab.src_yt"))}</button>
       </div>
-      <div class="f" style="margin-top:0"><div class="fp"><input id="lq-title" placeholder="${esc(t("lab.title_ph"))}" dir="auto"></div></div>
+      <div class="f" style="margin-top:0"><label for="lq-title" style="font-weight:700">${esc(t("lab.title_lbl"))} <span style="color:var(--danger)">*</span></label><div class="fp"><input id="lq-title" required placeholder="${esc(t("lab.title_ph"))}" dir="auto"></div></div>
       <div class="f"><div class="fp"><input id="lq-subj" placeholder="${esc(t("lab.subj_ph"))}" dir="auto"></div></div>
       <div id="lq-src-text"><textarea id="lq-txt" rows="5" placeholder="${esc(t("lab.text_ph"))}" dir="auto" style="width:100%"></textarea></div>
       <div id="lq-src-pdf" hidden>
@@ -5768,11 +6679,18 @@ async function renderLabView(container) {
         <div class="fp"><input id="lq-yt" type="url" dir="ltr" placeholder="${esc(t("lab.yt_ph"))}"></div>
         <div class="muted sm" id="lq-yt-st" style="margin-top:6px"></div>
       </div>
-      <div class="f"><label>${esc(t("lab.count", { m: planMaxQ }))}</label><div class="fp"><input id="lq-cnt" type="number" min="1" max="${planMaxQ}" value="${Math.min(10, planMaxQ)}"></div></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px">
-        <div class="fp"><select id="lq-diff"><option value="easy">${esc(t("lab.diff_easy"))}</option><option value="medium" selected>${esc(t("lab.diff_medium"))}</option><option value="hard">${esc(t("lab.diff_hard"))}</option></select></div>
-        <div class="fp"><select id="lq-type"><option value="mcq">${esc(t("lab.type_mcq"))}</option><option value="tf">${esc(t("lab.type_tf"))}</option><option value="mixed" selected>${esc(t("lab.type_mixed"))}</option></select></div>
-        <div class="fp"><select id="lq-lang"><option value="ar" ${L === "ar" ? "selected" : ""}>العربية</option><option value="en" ${L === "en" ? "selected" : ""}>English</option></select></div>
+      <div class="f">
+        <label for="lq-cnt">${esc(t("lab.count", { m: planMaxQ }))}</label>
+        <div class="lab-cnt-stepper">
+          <button type="button" id="lq-cnt-dec" aria-label="−">−</button>
+          <input id="lq-cnt" type="number" inputmode="numeric" min="1" max="${planMaxQ}" value="${Math.min(10, planMaxQ)}">
+          <button type="button" id="lq-cnt-inc" aria-label="+">+</button>
+        </div>
+      </div>
+      <div class="lab-sel-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px">
+        <div class="f" style="margin:0"><label class="sm muted" for="lq-diff">${esc(t("lab.diff_lbl"))}</label><div class="fp lab-sel-wrap"><select id="lq-diff"><option value="easy">${esc(t("lab.diff_easy"))}</option><option value="medium" selected>${esc(t("lab.diff_medium"))}</option><option value="hard">${esc(t("lab.diff_hard"))}</option></select></div></div>
+        <div class="f" style="margin:0"><label class="sm muted" for="lq-type">${esc(t("lab.type_lbl"))}</label><div class="fp lab-sel-wrap"><select id="lq-type"><option value="mcq">${esc(t("lab.type_mcq"))}</option><option value="tf">${esc(t("lab.type_tf"))}</option><option value="mixed" selected>${esc(t("lab.type_mixed"))}</option></select></div></div>
+        <div class="f" style="margin:0"><label class="sm muted" for="lq-lang">${esc(t("lab.lang_lbl"))}</label><div class="fp lab-sel-wrap"><select id="lq-lang"><option value="ar" ${L === "ar" ? "selected" : ""}>العربية</option><option value="en" ${L === "en" ? "selected" : ""}>English</option></select></div></div>
       </div>
       <button type="button" class="btn" id="lq-gen" style="width:100%;margin-top:14px">${esc(t("lab.generate"))}</button>
     </div>`;
@@ -5799,11 +6717,28 @@ async function renderLabView(container) {
       }
     };
 
+    const cntIn = inner.querySelector("#lq-cnt");
+    const clampCnt = () => {
+      let v = parseInt(cntIn.value || "1", 10);
+      if (isNaN(v)) v = 1;
+      v = Math.max(1, Math.min(planMaxQ, v));
+      cntIn.value = v;
+      return v;
+    };
+    inner.querySelector("#lq-cnt-dec").onclick = () => { cntIn.value = Math.max(1, (parseInt(cntIn.value || "1", 10) || 1) - 1); clampCnt(); };
+    inner.querySelector("#lq-cnt-inc").onclick = () => { cntIn.value = Math.min(planMaxQ, (parseInt(cntIn.value || "1", 10) || 1) + 1); clampCnt(); };
+    cntIn.onchange = clampCnt;
+
     inner.querySelector("#lq-gen").onclick = async () => {
       const btn = inner.querySelector("#lq-gen");
-      const title = inner.querySelector("#lq-title").value.trim() || t("lab.new_quiz");
+      const rawTitle = inner.querySelector("#lq-title").value.trim();
+      if (!rawTitle || rawTitle === t("lab.new_quiz") || rawTitle === "إنشاء اختبار" || rawTitle === "Create Quiz") {
+        inner.querySelector("#lq-title").focus();
+        return toast(t("lab.title_req_err"));
+      }
+      const title = rawTitle;
       const subject = inner.querySelector("#lq-subj").value.trim();
-      const count = Math.max(1, Math.min(planMaxQ, parseInt(inner.querySelector("#lq-cnt").value || "10", 10)));
+      const count = clampCnt();
       const difficulty = inner.querySelector("#lq-diff").value;
       const qType = inner.querySelector("#lq-type").value;
       const lang = inner.querySelector("#lq-lang").value;
@@ -5940,24 +6875,76 @@ async function renderLabView(container) {
         </div>
       </div>
       <div class="panel">
-        <b style="display:block;margin-bottom:8px">${esc(t("lab.weak_points"))}</b>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <b>${esc(t("lab.weak_points"))}</b>
+          ${weak.length ? `<button type="button" class="btn sm" id="weak-rev-btn">${esc(t("lab.review_weak"))}</button>` : ""}
+        </div>
         ${weak.length ? weak.map(w => `<div class="weak-item">
           <div class="muted sm">${esc(w.subject)}</div>
           <div dir="auto" style="font-weight:700">${esc(w.text)}</div>
           <div class="sm" style="color:var(--ok);margin-top:2px">${esc(t("lab.correct_ans"))}: ${esc(w.correct || "")}</div>
         </div>`).join("") : `<p class="muted sm">${esc(t("lab.no_weak"))}</p>`}
       </div>`;
+
+    const weakBtn = inner.querySelector("#weak-rev-btn");
+    if (weakBtn) weakBtn.onclick = () => {
+      const seen = new Set();
+      const reviewQs = [];
+      for (const a of attempts) {
+        const srcQuiz = quizzes.find(q => q.id === a.quizId);
+        for (const w of (a.missed || [])) {
+          const key = String(w.text || "").trim().toLowerCase();
+          if (!key || seen.has(key)) continue;
+          seen.add(key);
+          if (Array.isArray(w.options) && w.options.length >= 2) {
+            reviewQs.push({
+              text: w.text,
+              options: w.options,
+              correctIndex: Number(w.correctIndex ?? 0),
+              explanation: w.explanation || ""
+            });
+          } else if (srcQuiz?.questions?.length) {
+            const matchQ = srcQuiz.questions.find(sq => String(sq.text || "").trim().toLowerCase() === key);
+            if (matchQ) reviewQs.push({ ...matchQ });
+          }
+        }
+      }
+      if (!reviewQs.length) {
+        // Fallback: display plain list modal of all missed questions across all attempts
+        const allMissed = [];
+        const msSeen = new Set();
+        for (const a of attempts) {
+          for (const w of (a.missed || [])) {
+            const key = String(w.text || "").trim().toLowerCase();
+            if (!key || msSeen.has(key)) continue;
+            msSeen.add(key);
+            allMissed.push({ ...w, subject: a.subject || a.quizTitle || "" });
+          }
+        }
+        modal(`<h2>${esc(t("lab.weak_review_title"))}</h2><div style="max-height:58dvh;overflow:auto">${allMissed.map((w, i) => `<div class="weak-item"><div class="muted sm" dir="auto">${esc(w.subject)}</div><div dir="auto" style="font-weight:700">${i + 1}. ${esc(w.text)}</div><div class="sm" style="color:var(--ok);margin-top:2px" dir="auto">${esc(t("lab.correct_ans"))}: ${esc(w.correct || "")}</div></div>`).join("")}</div>`);
+        return;
+      }
+      runLocalQuiz(container, {
+        id: "review_weak_" + N(),
+        title: t("lab.weak_review_title"),
+        subject: "",
+        questions: reviewQs
+      });
+    };
   }
 }
 
 function runLocalQuiz(container, quiz) {
   const qs = quiz.questions || [];
   const answers = new Array(qs.length).fill(-1);
-  container.innerHTML = `<div class="panel soft" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <div><b dir="auto">${esc(quiz.title)}</b><div class="muted sm">${esc(quiz.subject || "")}</div></div>
-      <button type="button" class="btn sec sm" id="qz-bk">${esc(t("back"))}</button>
+  container.innerHTML = `<div class="panel soft" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div style="min-width:0;flex:1"><b dir="auto">${esc(quiz.title)}</b><div class="muted sm">${esc(quiz.subject || "")}</div></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="btn sm" id="qz-chal-in">${esc(t("lab.friend_during_quiz"))}</button>
+        <button type="button" class="btn sec sm" id="qz-bk">${esc(t("back"))}</button>
+      </div>
     </div>
-    ${qs.map((q, qi) => `<div class="panel">
+    ${qs.map((q, qi) => `<div class="panel q-card q-tone-${qi % 6}">
       <div class="muted sm tnum">${qi + 1} / ${qs.length}</div>
       <h3 style="margin:6px 0 10px" dir="auto">${esc(q.text)}</h3>
       <div>${(q.options || []).map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}" aria-pressed="false" dir="auto">${esc(opt)}</button>`).join("")}</div>
@@ -5965,6 +6952,7 @@ function runLocalQuiz(container, quiz) {
     <button type="button" class="btn" id="qz-sub" style="width:100%;margin:10px 0">${esc(t("lab.submit"))}</button>`;
 
   container.querySelector("#qz-bk").onclick = () => renderLabView(container);
+  if (container.querySelector("#qz-chal-in")) container.querySelector("#qz-chal-in").onclick = () => openPickFriendForChallenge(quiz, null);
   container.querySelectorAll("[data-qi]").forEach(b => b.onclick = () => {
     const qi = +b.dataset.qi, oi = +b.dataset.oi;
     answers[qi] = oi;
@@ -5975,7 +6963,7 @@ function runLocalQuiz(container, quiz) {
     const missed = [];
     qs.forEach((q, i) => {
       if (answers[i] === q.correctIndex) score++;
-      else missed.push({ text: q.text, correct: q.options?.[q.correctIndex] || "" });
+      else missed.push({ text: q.text, correct: q.options?.[q.correctIndex] || "", options: q.options || [], correctIndex: q.correctIndex, explanation: q.explanation || "" });
     });
     const pct = qs.length ? Math.round((score / qs.length) * 100) : 0;
     await studyDB.put("attempts", {
@@ -6629,7 +7617,7 @@ views.match=async()=>{
     if(!res.ok){if(cardEl){cardEl.classList.remove("fr");cardEl.style.transform=""}return}
     queue.shift();
     if(res.mutual){renderStage();showMutualMatch(item.u,res.convoId)}
-    else{playSound("app");spawnHearts($("#m-stage"));toast(t("match.sent_toast"));setTimeout(renderStage,260)}
+    else{playSound("app");spawnHearts($("#m-stage"));setTimeout(renderStage,260)}
   };
 
 
@@ -7208,7 +8196,7 @@ views.conf=async()=>{
         <span class="sm tnum">${confIdx+1} / ${pub.length}</span>
         <span class="sm tnum">${hrsLeft}h</span>
       </div>
-      <div class="conf-story-body">
+      <div class="conf-story-body${p.bgColor ? " has-bg" : ""}" style="${p.bgColor ? `background:${esc(p.bgColor)};color:${getContrastColor(p.bgColor)}` : ""}">
         <div class="conf-tap-zones" id="conf-tap"><div data-dir="-1"></div><div data-dir="1"></div></div>
         <div class="conf-content">
           <span class="conf-pill" style="background:${pill.bg};color:${pill.fg}">#${esc(t("conf_ext.pills."+pill.id))}</span>
@@ -7280,9 +8268,16 @@ views.conf=async()=>{
   renderStory();
 
   $("#wc").onclick=()=>{
-    let kind="confession",allowReply=true,postAnon=true;
+    const isPaidConf = getEffectivePlan(prof) !== "free";
+    let kind="confession",allowReply=true,postAnon=true,bgColor="";
     const m=modal(`<h2>${t("conf.modal_t")}</h2>
       <div class="f"><label>${t("conf.type_lbl")}</label><div class="chips" id="ck-g">${CONF_PILLS.map(pl=>`<button type="button" class="chip" data-k="${pl.id}" aria-pressed="${kind===pl.id}" style="${kind===pl.id?`background:${pl.bg};color:${pl.fg}`:""}">#${esc(t("conf_ext.pills."+pl.id))}</button>`).join("")}</div></div>
+      <div class="f">
+        <label>${esc(t("conf.bg_lbl"))} ${!isPaidConf ? `<span class="muted sm">(${esc(t("conf.bg_paid_only"))})</span>` : ""}</label>
+        <div class="conf-bg-picker" id="c-bg-g">
+          ${CONF_BG_COLORS.map(sw=>`<button type="button" class="conf-swatch ${!isPaidConf?"locked":""}" data-bg="${sw.bg}" aria-pressed="false" style="background:${sw.bg};color:${sw.fg}" title="${esc(sw.id)}"></button>`).join("")}
+        </div>
+      </div>
       <div class="f"><textarea id="ct" maxlength="500" placeholder="${t("conf.ph")}" dir="auto"></textarea><div class="muted cnt" id="ctc">0/500</div></div>
       <label class="sw" style="justify-content:space-between;margin:8px 0"><span>${t("conf_ext.post_anon")}</span><input type="checkbox" id="c-anon" checked><i></i></label>
       <label class="sw" style="justify-content:space-between;margin:8px 0"><span>${t("conf_ext.allow_reply")}</span><input type="checkbox" id="c-ar" checked><i></i></label>
@@ -7298,6 +8293,19 @@ views.conf=async()=>{
         x.style.background=on?pl.bg:"";x.style.color=on?pl.fg:"";
       });
     };
+    m.querySelector("#c-bg-g").onclick=e=>{
+      const sw=e.target.closest("[data-bg]");if(!sw)return;
+      if(!isPaidConf){
+        openPlansBottomSheet(t("conf.bg_locked_msg"));
+        return;
+      }
+      const next=sw.dataset.bg;
+      bgColor=(bgColor===next)?"":next;
+      m.querySelectorAll("#c-bg-g [data-bg]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg===bgColor));
+      const ta=m.querySelector("#ct");
+      if(bgColor){ta.style.background=bgColor;ta.style.color=getContrastColor(bgColor);}
+      else{ta.style.background="";ta.style.color="";}
+    };
     m.querySelector("#c-anon").onchange=e=>{postAnon=e.target.checked};
     m.querySelector("#c-ar").onchange=e=>{allowReply=e.target.checked};
     m.querySelector("#ct").oninput=e=>m.querySelector("#ctc").textContent=e.target.value.length+"/500";
@@ -7305,7 +8313,9 @@ views.conf=async()=>{
       const txt=m.querySelector("#ct").value.trim(),er=x=>{m.querySelector("#cg").innerHTML=`${ic("alert","sm")}<span>${esc(x)}</span>`};
       if(!txt||!kind)return er(t("conf.err_empty"));
       if(mine.filter(x=>N()-ms(x.createdAt)<864e5).length>=3)return er(t("conf.err_lim"));
-      await addDoc(col("confessions"),{uid:user.uid,name:myName(),photo:postAnon?"":(prof.photo||""),badges:postAnon?[]:getUserBadges(prof),college:prof.college||"",collegeId:getUserColId(prof),text:txt,kind,allowReply,mode:postAnon?"anon":"named",status:"pending",createdAt:serverTimestamp()});
+      const payload={uid:user.uid,name:myName(),photo:postAnon?"":(prof.photo||""),badges:postAnon?[]:getUserBadges(prof),college:prof.college||"",collegeId:getUserColId(prof),text:txt,kind,allowReply,mode:postAnon?"anon":"named",status:"pending",createdAt:serverTimestamp()};
+      if(isPaidConf&&bgColor)payload.bgColor=bgColor;
+      await addDoc(col("confessions"),payload);
       m.remove();toast(t("conf.sent"));views.conf();
     };
   };
@@ -7898,7 +8908,7 @@ async function openAdminPage(sub="q"){
       p.querySelector("[data-ok]").onclick=async()=>{
         const tx=[...p.querySelectorAll(".w>*")].map(w=>w.dataset.c?"█".repeat(w.textContent.length):w.textContent).join(" ");
         const expAt=N()+86400000;
-        const o={text:tx,kind:c.kind||"confession",allowReply:c.allowReply!==false,mode:c.mode||"anon",authorHandle:randHandle(),authorIcon:randAvIcon(),at:serverTimestamp(),approvedAt:serverTimestamp(),expiresAt:expAt};
+        const o={text:tx,kind:c.kind||"confession",allowReply:c.allowReply!==false,mode:c.mode||"anon",authorHandle:randHandle(),authorIcon:randAvIcon(),at:serverTimestamp(),approvedAt:serverTimestamp(),expiresAt:expAt,...(c.bgColor?{bgColor:c.bgColor}:{})};
         if(c.mode==="named"){o.name=c.name;o.photo=c.photo||"";o.badges=getUserBadges(c);o.authorUid=c.uid;}
         await setDoc(doc(db,"pub_conf",c.id),o);await fin("published",{textPublished:tx,expiresAt:expAt});
       };
