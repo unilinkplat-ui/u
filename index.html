@@ -4589,6 +4589,7 @@ async function callAI(type, payload = {}) {
     if (type === "youtube") throw new Error(data.error || t("ai.youtube_fail"));
     throw new Error(data.error || t("ai.busy"));
   }
+  if (type !== "status") addDoc(col("ai_logs"), { uid: user.uid, type, day: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Amman" }), title: String(payload.title || payload.url || "").slice(0, 120), durationSec: Number(payload.durationSec) || 0, at: serverTimestamp() }).catch(e => console.warn("ai_logs", e));
   return data;
 }
 
