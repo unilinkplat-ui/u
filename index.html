@@ -7112,7 +7112,7 @@ views.study=async()=>{
   const typeKeys=["partner","explain","lost","can"];
   const typeIcons={partner:"users",explain:"help",lost:"bulb",can:"book"};
 
-  pg(`<div class="study-hd" id="st-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><h1 style="margin:0">${t("study.hello",{n:first})}</h1><p class="muted sm" style="margin:2px 0 0">${t("study.sub")}</p></div><div style="display:flex;gap:8px"><button type="button" class="ib" id="st-q-match" aria-label="${t("nav.match")}" title="${t("nav.match")}">${ic("match")}</button><button type="button" class="ib" id="st-q-conf" aria-label="${t("nav.conf")}" title="${t("nav.conf")}">${ic("conf")}</button></div></div>
+  pg(`<div class="study-hd" id="st-hd" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><h1 style="margin:0">${t("study.hello",{n:first})}</h1><p class="muted sm" style="margin:2px 0 0">${t("study.sub")}</p></div></div>
     ${user.emailVerified?"":`<div class="banner warn"><div class="banner-hd">${ic("alert","sm")}<span>${t("study.verify_ban")}</span></div><div><button type="button" class="link inline" id="rs">${t("study.resend")}</button> · <button type="button" class="link inline" id="vf">${t("study.verified")}</button></div></div>`}
 
     ${sg.length?`<div class="stories">${sg.map(({u})=>`<button type="button" class="story" data-pf="${u.id}"><span class="ring">${av(u,58)}</span><span style="display:flex;align-items:center;justify-content:center;max-width:72px;min-width:0">${nameWithBadge({name:u.first,badge:u.badge,badges:u.badges},14)}</span></button>`).join("")}</div>`:""}
@@ -7145,8 +7145,6 @@ views.study=async()=>{
     const iv=setInterval(()=>{curN=Math.min(targetSes,curN+step);if(sn)sn.textContent=curN;if(curN>=targetSes)clearInterval(iv)},30);
   }else if(sn)sn.textContent="0";
 
-  if($("#st-q-match"))$("#st-q-match").onclick=()=>openCommunity("match");
-  if($("#st-q-conf"))$("#st-q-conf").onclick=()=>openCommunity("conf");
   if($("#st-more"))$("#st-more").onclick=()=>{studyLimit+=25;views.study()};
   if($("#pc"))$("#pc").onclick=()=>{tab="msgs";home()};
   if($("#rs")){
