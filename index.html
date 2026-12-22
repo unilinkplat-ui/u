@@ -7017,8 +7017,8 @@ async function renderSummariesPeerView(container) {
       return true;
     });
     container.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:10px">
-        <div class="fp" style="flex:1"><input id="sp-q" placeholder="${esc(t("sum.search_ph"))}" value="${esc(sumFilterQ)}" dir="auto"></div>
-        <button type="button" class="btn sm" id="sp-up">${esc(t("sum.upload"))}</button>
+        <div class="fp" style="flex:1;min-width:0"><input id="sp-q" placeholder="${esc(t("sum.search_ph"))}" value="${esc(sumFilterQ)}" dir="auto"></div>
+        <button type="button" class="btn sm" id="sp-up" style="flex:none;white-space:nowrap">${esc(t("sum.upload"))}</button>
       </div>
       ${subjects.length ? `<div class="chips" style="margin-bottom:10px" id="sp-subjs">
         <button type="button" class="chip" data-ss="" aria-pressed="${!sumFilterSubj}">${esc(t("sum.all_subj"))}</button>
