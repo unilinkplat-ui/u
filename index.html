@@ -829,6 +829,10 @@ body.kb-open .comm-ov .comm-bar{padding-bottom:8px}
 .cliq-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
 .exp-banner{background:rgba(242,107,33,.12);border:1px solid #F26B21;color:#7a3106;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:10px}
 .upgrade-pill-btn{background:#F26B21;color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.vol-pill-btn{background:#0F2D5E;color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+[data-theme="dark"] .vol-pill-btn{background:#2563EB;color:#fff}
+.st-top-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+@media(max-width:420px){.st-top-row{gap:6px;flex-wrap:nowrap}.st-subj-dd{min-width:0;flex:1;max-width:none;padding:0 8px;font-size:13px}.st-quota-pill{font-size:11px;padding:4px 7px;flex-shrink:0}.upgrade-pill-btn,.vol-pill-btn{padding:6px 9px;font-size:11.5px;flex-shrink:0}}
 .quiz-item-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
 .quiz-item-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .quiz-item-actions{display:flex;flex-wrap:wrap;gap:6px}
@@ -5653,7 +5657,7 @@ views.home = async () => {
         <option value="">${t("tools.all_subjects")}</option>
         ${subjects.map(s => `<option value="${esc(s)}" ${s === stFilterSubj ? "selected" : ""}>${esc(s)}</option>`).join("")}
       </select>
-      <div style="display:flex;align-items:center;gap:6px"><span class="st-quota-pill tnum" id="st-quota-pill">${AI_QUOTA.remaining ? t("ai.quota_left", { n: AI_QUOTA.remaining.text }) : esc(t("ai.plan_lbl", { p: t("ai.plans." + getEffectivePlan(prof)) }))}</span><button type="button" class="upgrade-pill-btn" data-open-plans="1">${esc(t("plans.upgrade_short"))}</button></div>
+      <div class="st-top-acts"><span class="st-quota-pill tnum" id="st-quota-pill">${AI_QUOTA.remaining ? t("ai.quota_left", { n: AI_QUOTA.remaining.text }) : esc(t("ai.plan_lbl", { p: t("ai.plans." + getEffectivePlan(prof)) }))}</span><button type="button" class="vol-pill-btn" id="vol-top-btn">تطوّع</button><button type="button" class="upgrade-pill-btn" data-open-plans="1">${esc(t("plans.upgrade_short"))}</button></div>
     </div>
 
     ${stFilterSubj ? `<div class="subj-page-hd" style="background:${subjColor};color:${subjFg}">
@@ -5729,6 +5733,7 @@ views.home = async () => {
     }).join("") : `<div class="empty"><i>${ic("book")}</i><p>${t("tools.no_lectures")}</p></div>`}</div>`);
 
   bindPlansButtons(app);
+  if ($("#vol-top-btn")) $("#vol-top-btn").onclick = openVolunteer;
   $("#st-subj-dd").onchange = e => { stFilterSubj = e.target.value; views.home(); };
   if ($("#st-subj-back")) $("#st-subj-back").onclick = () => { stFilterSubj = ""; views.home(); };
   if ($("#st-subj-add")) $("#st-subj-add").onclick = () => openAddLectureModal();
@@ -5850,11 +5855,10 @@ views.home = async () => {
     }
     if (!forceRegen) {
       if (action === "summary" && lec.summary) {
-        const m = modal(`<h2>${t("tools.b_summary")}</h2><p class="muted sm">${esc(lec.title)}</p><div class="panel" style="white-space:pre-wrap;line-height:1.75" dir="auto">${esc(lec.summary)}</div><button type="button" class="btn sec sm" id="sm-rg">${t("ai.regen")}</button>`);
-        m.querySelector("#sm-rg").onclick = async () => { if (await ask(t("ai.regen_confirm"))) { m.remove(); runAction(lec, "summary", true, btnEl); } };
-        return;
-      }
-      if (action === "flashcards" && lec.flashcards?.length) {
+openSummaryPage(lec, () => runAction(lec, "summary", true, btnEl));
+return;
+}
+if (action === "flashcards" && lec.flashcards?.length) {
         return openFlashcardsModal(lec, () => views.home(), async () => { if (await ask(t("ai.regen_confirm"))) runAction(lec, "flashcards", true, btnEl); });
       }
       if (action === "questions" && lec.questions?.length) {
@@ -8886,8 +8890,8 @@ async function openVerifyFlow(step=1){
 async function openAdminPage(sub="q"){
   const ambOnly=!isMod()&&isAmbassador(prof);
   if(ambOnly&&!["courses","quizzes","summaries"].includes(sub))sub="courses";
-  const allTabs=[["q","admin.tabs.q"],["r","admin.tabs.r"],["m","media.admin_chats"],["v","admin.tabs.v"],["c","admin.tabs.c"],["u","admin.tabs.u"],["titles","lib.adm_titles"],["posting","lib.adm_posting"],["courses","lib.adm_courses"],["quizzes","lib.adm_quizzes"],["summaries","lib.adm_summaries"],["plans","plans.adm_tab"],["cat","admin.tabs.cat"],["s","admin.tabs.s"],["f","admin.tabs.f"],["g","admin.tabs.g"],["p","admin.tabs.p"],["a","admin.tabs.a"]];
-  const visibleTabs=ambOnly?allTabs.filter(([k])=>["courses","quizzes","summaries"].includes(k)):allTabs.filter(([k])=>(k!=="g"&&k!=="p")||isOwner());
+  const allTabs=[["vol","admin.tabs.vol"],["q","admin.tabs.q"],["r","admin.tabs.r"],["m","media.admin_chats"],["v","admin.tabs.v"],["c","admin.tabs.c"],["u","admin.tabs.u"],["titles","lib.adm_titles"],["posting","lib.adm_posting"],["courses","lib.adm_courses"],["quizzes","lib.adm_quizzes"],["summaries","lib.adm_summaries"],["plans","plans.adm_tab"],["cat","admin.tabs.cat"],["s","admin.tabs.s"],["f","admin.tabs.f"],["g","admin.tabs.g"],["p","admin.tabs.p"],["a","admin.tabs.a"]];
+  const visibleTabs=ambOnly?allTabs.filter(([k])=>["courses","quizzes","summaries"].includes(k)):allTabs.filter(([k])=>(k!=="g"&&k!=="p"&&k!=="vol")||isOwner());
 
   shell(`<div class="subhd"><button type="button" class="ib ghost" id="ad-bk" aria-label="${t("back")}">${ic("back","flip")}</button><h1>${t("admin.title")}</h1></div>
     <div class="chips tabs-h">${visibleTabs.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===sub}">${t(l)}</button>`).join("")}</div>
@@ -8897,7 +8901,8 @@ async function openAdminPage(sub="q"){
   app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>openAdminPage(b.dataset.k));
   const ad=h=>{$("#ad").innerHTML=h};
 
-  if(sub==="q"){
+  if(sub==="vol")return renderVolAdmin(ad);
+if(sub==="q"){
     const q=(await rows("confessions",where("status","==","pending"))).sort((a,b)=>ms(a.createdAt)-ms(b.createdAt));
     ad(q.map(c=>`<div class="panel" data-id="${c.id}"><div class="banner" style="margin-top:0">${t("admin.writer_only")} ${esc(c.name)} · ${esc(resolveColLabel(c))} · ${c.mode==="named"?t("conf.as_named"):t("conf.anon")}</div><div class="muted sm">${t("admin.blur_tip")}</div><p class="w">${c.text.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<button type="button" class="link inline" data-w style="text-decoration:none;color:var(--ink)">${esc(w)}</button>`).join("")}</p><div class="chips"><button type="button" class="chip" data-ok>${t("publish")}</button><button type="button" class="chip" data-rj>${t("msgs.reject")}</button><button type="button" class="chip" data-sh>${t("admin.reject_sup")}</button></div></div>`).join("")||`<p class="muted">—</p>`);
     $("#ad").querySelectorAll(".panel[data-id]").forEach(p=>{
@@ -10191,6 +10196,173 @@ if(window.visualViewport){
 }
 window.addEventListener("pagehide",()=>{if(activeCall)endActiveCall("ended")});
 
+
+/* ═════ Select-to-explain + Volunteer ═════ */
+const xPage=(title,body)=>{
+  const p=document.createElement("div");p.className="xpg";p.dir="rtl";
+  p.innerHTML=`<div class="xin"><div class="subhd"><button type="button" class="ib ghost" data-xb aria-label="${t("back")}">${ic("back","flip")}</button><h1>${esc(title)}</h1></div>${body}</div>`;
+  p.querySelector("[data-xb]").onclick=()=>p.remove();
+  document.body.append(p);return p;
+};
+document.head.insertAdjacentHTML("beforeend",`<style>
+.xpg{position:fixed;inset:0;z-index:65;background:var(--bg);color:var(--ink);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 120px}
+.xin{max-width:640px;margin:auto}
+.xtx{white-space:pre-wrap;line-height:1.9;-webkit-user-select:text;user-select:text}
+.xbar{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:none;gap:8px;z-index:66}
+.xbar.on{display:flex}.xbar .btn{flex:1;margin:0}
+.xq{border-inline-start:4px solid var(--ink);padding:8px 12px;margin:10px 0;white-space:pre-wrap;opacity:.85}
+.xdemo{position:relative;margin:8px 0 14px}
+.xln{height:12px;border-radius:6px;background:var(--bg-3);margin:12px 0;position:relative;overflow:hidden}
+.xln.s::after{content:"";position:absolute;inset:0;background:#F59E0B;transform-origin:right;animation:xsel 4.5s infinite}
+.xcur{position:absolute;top:30px;right:0;font-size:28px;animation:xcur 4.5s infinite}
+.xops{display:flex;gap:8px;justify-content:center;animation:xops 4.5s infinite}
+.xops span{padding:8px 12px;border-radius:12px;background:var(--bg-3);font-size:13px;font-weight:700}
+@keyframes xsel{0%,10%{transform:scaleX(0)}45%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes xcur{0%,10%{right:0}45%,95%{right:calc(100% - 30px)}100%{right:0}}
+@keyframes xops{0%,48%{opacity:0;transform:translateY(8px)}60%,95%{opacity:1;transform:none}100%{opacity:0}}
+.xp-row{display:flex;align-items:center;gap:10px;cursor:pointer}
+.xp-info{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden}
+.xp-name{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp-meta{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.xp-chk{width:20px;height:20px;flex-shrink:0;margin-inline-start:auto}
+.vol-roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.vol-role-card{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.vol-role-card:hover{background:var(--bg-2)}
+.vol-role-card.on{border-color:#0F2D5E;background:var(--primary-soft);color:var(--ink);box-shadow:0 0 0 1px #0F2D5E}
+[data-theme="dark"] .vol-role-card.on{border-color:#60A5FA;box-shadow:0 0 0 1px #60A5FA}
+.vol-role-card[data-role="other"]{grid-column:1 / -1}
+#vcustom-wrap{margin:4px 0 10px}
+</style>`);
+
+const XKEY="ul_explain_tut";
+function xTutorial(){
+  const m=modal(`<h2>مش فاهم إشي؟ حدّده</h2>
+  <div class="xdemo" aria-hidden="true"><div class="xln"></div><div class="xln s"></div><div class="xln"></div><div class="xcur">👆</div></div>
+  <div class="xops" aria-hidden="true"><span>اشرحلي بالـ AI</span><span>شرح مع زميل</span></div>
+  <p class="muted">حدّد أي جزء من الملخص، واختر كيف بدك الشرح.</p>
+  <button type="button" class="btn" id="xok">فهمت</button>`,true);
+  m.querySelector("#xok").onclick=()=>{try{localStorage.setItem(XKEY,"1")}catch{}m.remove()};
+}
+
+function openSummaryPage(lec,onRegen){
+  const p=xPage(t("tools.b_summary"),`<p class="muted sm">${esc(lec.title)} · <button type="button" class="link sm" id="xhelp">؟ كيف أطلب شرح</button></p>
+  <div class="panel xtx" id="xtext" dir="auto">${esc(lec.summary)}</div>
+  <button type="button" class="btn sec sm" id="xrg">${t("ai.regen")}</button>
+  <div class="xbar"><button type="button" class="btn" data-x="ai">اشرحلي بالـ AI</button><button type="button" class="btn sec" data-x="peer">شرح مع زميل</button></div>`);
+  const bar=p.querySelector(".xbar"),box=p.querySelector("#xtext");let quote="";
+  const onSel=()=>{
+    if(!p.isConnected)return document.removeEventListener("selectionchange",onSel);
+    const s=getSelection(),txt=String(s).trim();
+    if(txt&&box.contains(s.anchorNode)&&box.contains(s.focusNode)){quote=txt;bar.classList.add("on")}
+    else if(!txt)bar.classList.remove("on");
+  };
+  document.addEventListener("selectionchange",onSel);
+  bar.onpointerdown=e=>e.preventDefault();
+  bar.querySelector('[data-x="ai"]').onclick=()=>openAiExplain(lec,quote);
+  bar.querySelector('[data-x="peer"]').onclick=()=>openPeerExplain(lec,quote);
+  p.querySelector("#xhelp").onclick=xTutorial;
+  p.querySelector("#xrg").onclick=async()=>{if(await ask(t("ai.regen_confirm"))){p.remove();onRegen()}};
+  let seen=false;try{seen=!!localStorage.getItem(XKEY)}catch{}
+  if(!seen)xTutorial();
+}
+
+async function openAiExplain(lec,quote){
+  const q=quote.slice(0,3000);
+  const p=xPage("الشرح",`<div class="xq" dir="auto">${esc(q)}</div><div class="panel xtx" id="xans" dir="auto">${SK}</div>
+  <button type="button" class="btn sec" id="xpeer">لسا مش فاهم، ابعت لزميل</button>`);
+  p.querySelector("#xpeer").onclick=()=>openPeerExplain(lec,quote);
+  const ans=p.querySelector("#xans"),base={title:lec.title,subject:lec.subject};
+  const ask_="اشرح للطالب هذا الجزء بالعربي المبسط مع مثال، ولا تلخصه:\n\n"+q;
+  try{
+    let res;
+    try{res=await callAI("explain",{...base,text:ask_})}
+    catch(e){if(e?.message===t("ai.limit_text"))throw e;res=await callAI("summary",{...base,text:ask_})}
+    ans.textContent=res.data?.text||t("ai.busy");
+  }catch(e){ans.textContent=e?.message||t("ai.busy")}
+}
+
+async function openPeerExplain(lec,quote){
+  const q=quote.slice(0,500);
+  const p=xPage("شرح مع زميل",`<div class="xq" dir="auto">${esc(q)}</div>
+  <textarea id="xmsg" rows="2" maxlength="300" dir="auto">أنا مش فاهم هاد الجزء، بتقدر تشرحلي؟</textarea>
+  <p class="muted sm">اختر لحد 5 زملاء من تخصصك</p>
+  <input id="xs" placeholder="ابحث بالاسم" dir="auto"><div id="xlist">${SK}</div>
+  <button type="button" class="btn" id="xsend" disabled>إرسال</button>`);
+  const list=p.querySelector("#xlist"),send=p.querySelector("#xsend"),picked=new Map();
+  try{
+    const [us,b1,b2]=await Promise.all([
+      prof?.majorId?rows("users",where("majorId","==",prof.majorId),limit(80)):[],
+      rows("blocks",where("by","==",user.uid)),rows("blocks",where("to","==",user.uid)),
+      loadTitles()]);
+    const hide=new Set([user.uid,...b1.map(b=>b.to),...b2.map(b=>b.by)]);
+    const peers=us.filter(u=>!hide.has(u.id)).map(u=>({...u,name:((u.first||"")+" "+(u.last||"")).trim()})).filter(u=>u.name);
+    list.innerHTML=peers.map(u=>{const b=verifiedBadges(u,16),tl=renderUserTitles(u);return`<label class="panel xp-row" data-name="${esc(u.name)}">${av(u,40)}<span class="xp-info"><span class="xp-name" dir="auto">${esc(u.name)}</span>${b||tl?`<span class="xp-meta">${b}${tl}</span>`:""}</span><input type="checkbox" class="xp-chk" value="${esc(u.id)}"></label>`}).join("")||`<p class="muted">لسا ما في زملاء من تخصصك.</p>`;
+    list.addEventListener("click",e=>{if(e.target.closest(".vbadge,.title-pill,.role-pill"))e.preventDefault()});
+    list.onchange=e=>{const c=e.target;
+      if(c.checked&&picked.size>=5){c.checked=false;return toast("الحد الأقصى 5 زملاء")}
+      c.checked?picked.set(c.value,peers.find(u=>u.id===c.value).name):picked.delete(c.value);
+      send.disabled=!picked.size};
+    p.querySelector("#xs").oninput=e=>{const term=e.target.value.trim().toLowerCase();list.querySelectorAll("label.xp-row").forEach(l=>l.style.display=(l.dataset.name||"").toLowerCase().includes(term)?"flex":"none")};
+  }catch(e){list.textContent=errMsg(e)}
+  send.onclick=async()=>{
+    send.disabled=true;
+    const note=p.querySelector("#xmsg").value.trim();
+    const text=`${note}\n\n«${q}»\n(${lec.title||""})`.slice(0,1000);
+    let ok=0,last="",err;
+    for(const [id,name] of picked){
+      try{
+        const members=[user.uid,id].sort(),cid=members.join("_"),ref=doc(db,"convos",cid);
+        const head={last:text.slice(0,60),lastFrom:user.uid,at:serverTimestamp()};
+        try{await updateDoc(ref,head)}
+        catch{await setDoc(ref,{members,names:{[user.uid]:myName(),[id]:name},...head,lastRead:{[user.uid]:serverTimestamp()}})}
+        await addDoc(collection(db,"convos",cid,"messages"),{from:user.uid,type:"text",text,at:serverTimestamp()});
+        ok++;last=cid;
+      }catch(e){err=e}
+    }
+    if(!ok){send.disabled=false;return toast(errMsg(err))}
+    toast(ok<picked.size?`انبعت لـ ${ok} من ${picked.size}`:"انبعت الطلب");
+    document.querySelectorAll(".xpg").forEach(x=>x.remove());
+    tab="msgs";home();
+    if(picked.size===1){const s=await getDoc(doc(db,"convos",last));if(s.exists())chat({id:s.id,...s.data()})}
+  };
+}
+
+/* ── Volunteer ── */
+const VROLES={amb:"سفير تخصص",writer:"كاتب",ideas:"مشارك أفكار",content:"صانع محتوى",media:"معلن ومصوّر",design:"مصمم",mod:"مشرف مجتمع",other:"غير ذلك"};
+const VROLES_OLD={tech:"مبرمج"};
+function openVolunteer(){
+  let role="";
+  const p=xPage("تطوّع معنا",`<p class="muted">انضم لفريق UniLink كمتطوع. رح نتواصل معك إذا تم قبولك.</p>
+  <label>بأي دور بتحب تساعد؟</label>
+  <div class="vol-roles" role="radiogroup" aria-label="أدوار التطوع">${Object.entries(VROLES).map(([k,v])=>`<button type="button" class="vol-role-card" data-role="${k}" role="radio" aria-checked="false">${esc(v)}</button>`).join("")}</div>
+  <div id="vcustom-wrap" hidden><label for="vcustom">شو حابب تتطوع فيه؟</label><input id="vcustom" type="text" maxlength="100" dir="auto" placeholder="شو حابب تتطوع فيه؟"></div>
+  <label>ليش بدك تنضم؟</label><textarea id="vw" rows="4" maxlength="600" dir="auto"></textarea>
+  <button type="button" class="btn" id="vs">إرسال الطلب</button>`);
+  const cwrap=p.querySelector("#vcustom-wrap"),cin=p.querySelector("#vcustom");
+  p.querySelectorAll(".vol-role-card").forEach(btn=>btn.onclick=()=>{
+    role=btn.dataset.role;
+    p.querySelectorAll(".vol-role-card").forEach(b=>{const on=b===btn;b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false")});
+    cwrap.hidden=role!=="other";
+    if(role==="other")cin.focus();
+  });
+  p.querySelector("#vs").onclick=async e=>{
+    if(!role)return toast("اختار الدور اللي حابب تتطوع فيه");
+    const custom=role==="other"?cin.value.trim():"";
+    if(role==="other"&&!custom){cin.focus();return toast("اكتب شو حابب تتطوع فيه")}
+    const why=p.querySelector("#vw").value.trim();if(!why)return toast(t("req"));
+    e.target.disabled=true;
+    try{
+      await setDoc(doc(db,"volunteer_requests",user.uid),{uid:user.uid,name:myName(),major:prof?.majorId||"",role,custom,why,status:"new",createdAt:serverTimestamp()});
+      p.remove();toast("وصلنا طلبك، شكراً إلك");
+    }catch(err){e.target.disabled=false;toast(errMsg(err))}
+  };
+}
+async function renderVolAdmin(ad){
+  const list=(await rows("volunteer_requests")).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
+  ad(list.map(v=>{const rn=VROLES[v.role]||VROLES_OLD[v.role]||v.role,rt=v.role==="other"&&v.custom?`${rn} — ${v.custom}`:rn;return`<div class="panel"><b>${esc(v.name)}</b> · ${esc(rt)}<div class="muted sm">${esc(resolveMajLabel({majorId:v.major}))}</div><p dir="auto">${esc(v.why)}</p><button type="button" class="btn sec sm" data-vd="${esc(v.id)}">حذف</button></div>`}).join("")||`<p class="muted">ما في طلبات.</p>`);
+  document.querySelectorAll("[data-vd]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"volunteer_requests",b.dataset.vd));openAdminPage("vol")});
+}
+S.ar.admin.tabs.vol="التطوع";if(S.en?.admin?.tabs)S.en.admin.tabs.vol="Volunteers";
 </script>
 </body>
 </html>
