@@ -457,6 +457,14 @@ body.kb-open .chatw.chatw-fixed .comp-wrap,body.kb-open .chatw.chatw-fixed .comp
 .call-rem-vid.on{display:block}
 .call-loc-vid{position:absolute;bottom:12px;inset-inline-end:12px;width:108px;height:152px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.35);background:#111;display:none;z-index:3}
 .call-loc-vid.on{display:block}
+.call-ov:has(.call-rem-vid.on){background:#000}
+.call-ov:has(.call-rem-vid.on) .call-stage{position:absolute;inset:0;max-width:none;margin:0;border-radius:0;background:#000;z-index:1}
+.call-ov:has(.call-rem-vid.on) .call-rem-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.call-ov .call-rem-vid.on.fill{object-fit:cover}
+.call-ov:has(.call-rem-vid.on) .call-top{position:relative;text-shadow:0 1px 4px #000;pointer-events:none}
+.call-ov:has(.call-rem-vid.on) .call-top>:not(.call-sub):not(.call-timer){display:none}
+.call-ov:has(.call-rem-vid.on) .call-ctrls{position:relative;margin-top:auto;padding:8px 12px;border-radius:40px;background:rgba(0,0,0,.45)}
+.call-ov:has(.call-rem-vid.on) .call-loc-vid{bottom:calc(112px + env(safe-area-inset-bottom));object-fit:contain}
 .call-ctrls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;z-index:2}
 .call-btn{width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
 .call-btn.off{background:rgba(255,255,255,.9);color:#111}
@@ -9544,9 +9552,7 @@ const RTC_CFG={iceServers:[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.g
 let activeCall=null,incomingCallUnsub=null;
 
 function canShareScreen(){
-  const ua=navigator.userAgent||"";
-  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  return !isIOS&&!!(navigator.mediaDevices&&typeof navigator.mediaDevices.getDisplayMedia==="function");
+  return typeof navigator.mediaDevices?.getDisplayMedia==="function";
 }
 
 function fmtCallDur(sec){
@@ -9585,7 +9591,7 @@ function showCallOverlay(st,peerName,peerPhoto,isIncoming=false){
   st.ov?.remove();
   const ov=document.createElement("div");
   ov.className="call-ov";
-  const shareBtnHtml=canShareScreen()?`<button type="button" class="call-btn" id="cl-scr" aria-label="${t("call.share_screen")}">${ic("screen")}</button>`:"";
+  const shareBtnHtml=`<button type="button" class="call-btn" id="cl-scr" aria-label="${t("call.share_screen")}">${ic("screen")}</button>`;
   ov.innerHTML=`
     <div class="call-top">
       ${av({name:peerName,photo:peerPhoto},72)}
@@ -9611,6 +9617,8 @@ function showCallOverlay(st,peerName,peerPhoto,isIncoming=false){
     </div>`;
   document.body.appendChild(ov);
   st.ov=ov;
+  const rv=ov.querySelector("#cl-rem");
+  rv.onclick=()=>rv.classList.toggle("fill");
 }
 
 function bindCallControls(st){
@@ -9691,6 +9699,10 @@ function bindCallControls(st){
   };
 
   if(scrBtn)scrBtn.onclick=async()=>{
+    if(!canShareScreen()){
+      toast(document.documentElement.lang.startsWith("en")?"This browser can't share the screen. Use a computer.":"متصفح هذا الجهاز لا يدعم مشاركة الشاشة، استخدم اللابتوب");
+      return;
+    }
     if(st.screenStream){
       st.screenStream.getTracks().forEach(tr=>{try{tr.stop()}catch{}});
       st.screenStream=null;
@@ -10209,7 +10221,9 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .xin{max-width:640px;margin:auto}
 .xtx{white-space:pre-wrap;line-height:1.9;-webkit-user-select:text;user-select:text}
 .xbar{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:none;gap:8px;z-index:66}
-.xbar.on{display:flex}.xbar .btn{flex:1;margin:0}
+.xbar.on{display:flex}
+/* Android: Google's bottom sheet and the selection handles cover a bottom bar, so pin it to the top */
+.xbar.top{top:calc(8px + env(safe-area-inset-top));bottom:auto;margin:0 auto;padding:8px;border-radius:16px;background:var(--bg);box-shadow:0 6px 24px rgba(0,0,0,.25)}.xbar .btn{flex:1;margin:0}
 .xq{border-inline-start:4px solid var(--ink);padding:8px 12px;margin:10px 0;white-space:pre-wrap;opacity:.85}
 .xdemo{position:relative;margin:8px 0 14px}
 .xln{height:12px;border-radius:6px;background:var(--bg-3);margin:12px 0;position:relative;overflow:hidden}
@@ -10248,7 +10262,7 @@ function openSummaryPage(lec,onRegen){
   const p=xPage(t("tools.b_summary"),`<p class="muted sm">${esc(lec.title)} · <button type="button" class="link sm" id="xhelp">؟ كيف أطلب شرح</button></p>
   <div class="panel xtx" id="xtext" dir="auto">${esc(lec.summary)}</div>
   <button type="button" class="btn sec sm" id="xrg">${t("ai.regen")}</button>
-  <div class="xbar"><button type="button" class="btn" data-x="ai">اشرحلي بالـ AI</button><button type="button" class="btn sec" data-x="peer">شرح مع زميل</button></div>`);
+  <div class="xbar${/Android/i.test(navigator.userAgent)?" top":""}"><button type="button" class="btn" data-x="ai">اشرحلي بالـ AI</button><button type="button" class="btn sec" data-x="peer">شرح مع زميل</button></div>`);
   const bar=p.querySelector(".xbar"),box=p.querySelector("#xtext");let quote="";
   const onSel=()=>{
     if(!p.isConnected)return document.removeEventListener("selectionchange",onSel);
